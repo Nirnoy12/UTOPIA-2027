@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   UTOPIA 2027 — HSL THEME PRESETS & SKY-LIT ELEVATION SYSTEM
+   60-30-10 color discipline. All colors derive from HSL scales.
+   ========================================================================== */
+:root,
+[data-theme="obsidian-amber"] {
+  /* Dominant Neutrals (60% canvas + 30% surfaces/ink) */
+  --bg-h: 240;
+  --bg-s: 10%;
+  --color-bg: hsl(var(--bg-h), var(--bg-s), 4%);
+  --color-surface: hsl(var(--bg-h), var(--bg-s), 7.5%);
+  --color-surface-elevated: hsl(var(--bg-h), var(--bg-s), 11%);
+
+  --color-border: hsl(var(--bg-h), 9%, 17%);
+  --color-border-strong: hsl(var(--bg-h), 9%, 26%);
+
+  --color-text: hsl(240, 10%, 96%);
+  --color-text-muted: hsl(240, 6%, 73%);
+  --color-text-subtle: hsl(240, 5%, 60%);
+
+  /* Accent Family (10% primary CTA & highlights) */
+  --accent-h: 38;
+  --accent-s: 92%;
+  --accent-l: 50%;
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-hover: hsl(var(--accent-h), 95%, 58%);
+  --color-accent-ink: hsl(var(--bg-h), 12%, 4%);
+  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.14);
+}
+
+[data-theme="midnight-crimson"] {
+  --bg-h: 230;
+  --bg-s: 16%;
+  --color-bg: hsl(var(--bg-h), var(--bg-s), 5%);
+  --color-surface: hsl(var(--bg-h), var(--bg-s), 8.5%);
+  --color-surface-elevated: hsl(var(--bg-h), var(--bg-s), 12%);
+
+  --color-border: hsl(var(--bg-h), 12%, 18%);
+  --color-border-strong: hsl(var(--bg-h), 12%, 27%);
+
+  --color-text: hsl(220, 20%, 96%);
+  --color-text-muted: hsl(225, 10%, 74%);
+  --color-text-subtle: hsl(225, 8%, 61%);
+
+  --accent-h: 350;
+  --accent-s: 88%;
+  --accent-l: 60%;
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-hover: hsl(var(--accent-h), 92%, 67%);
+  --color-accent-ink: hsl(0, 0%, 100%);
+  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.16);
+}
+
+[data-theme="slate-emerald"] {
+  --bg-h: 210;
+  --bg-s: 14%;
+  --color-bg: hsl(var(--bg-h), var(--bg-s), 4.5%);
+  --color-surface: hsl(var(--bg-h), var(--bg-s), 8%);
+  --color-surface-elevated: hsl(var(--bg-h), var(--bg-s), 11.5%);
+
+  --color-border: hsl(var(--bg-h), 11%, 17.5%);
+  --color-border-strong: hsl(var(--bg-h), 11%, 26.5%);
+
+  --color-text: hsl(200, 16%, 96%);
+  --color-text-muted: hsl(205, 8%, 73%);
+  --color-text-subtle: hsl(205, 7%, 60%);
+
+  --accent-h: 158;
+  --accent-s: 74%;
+  --accent-l: 46%;
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-hover: hsl(var(--accent-h), 78%, 54%);
+  --color-accent-ink: hsl(var(--bg-h), 16%, 5%);
+  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.15);
+}
+
+:root {
+  /* Semantic Status Colors (strictly for feedback) */
+  --color-success: hsl(146, 65%, 48%);
+  --color-warning: hsl(38, 92%, 55%);
+  --color-error: hsl(0, 80%, 63%);
+
+  /* Sky-Lit Elevation Tokens (Level 0–4: bright top edge + layered contact/ambient shadow) */
+  --elevation-0: none;
+  --elevation-1:
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.06),
+    0 1px 2px hsla(0, 0%, 0%, 0.45),
+    0 6px 16px -4px hsla(0, 0%, 0%, 0.4);
+  --elevation-2:
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.09),
+    0 2px 4px hsla(0, 0%, 0%, 0.55),
+    0 14px 32px -8px hsla(0, 0%, 0%, 0.58);
+  --elevation-3:
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.12),
+    0 4px 8px hsla(0, 0%, 0%, 0.65),
+    0 24px 52px -12px hsla(0, 0%, 0%, 0.72);
+  --elevation-4:
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.16),
+    0 8px 16px hsla(0, 0%, 0%, 0.7),
+    0 32px 72px -14px hsla(0, 0%, 0%, 0.85),
+    0 0 36px -10px var(--color-accent-soft);
+  --elevation-pressed:
+    inset 0 2px 6px hsla(0, 0%, 0%, 0.65),
+    0 1px 1px hsla(0, 0%, 100%, 0.04);
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Layout Rhythm (4/8 base) */
+  --nav-height: 4.5rem;
+  --container-max: 80rem;
+
+  /* Motion Durations & Named Easings */
+  --duration-instant: 150ms;
+  --duration-fast: 280ms;
+  --duration-base: 550ms;
+  --duration-slow: 850ms;
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-emphasized: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    color-scheme: dark;
+    overflow-x: clip;
+    scroll-padding-top: calc(var(--nav-height) + 1.5rem);
+  }
+
+  html[data-grayscale="true"] {
+    filter: grayscale(100%);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+}
+
+/* Custom pointer cursor hides native cursor only while active on fine-pointer desktop */
+@media (min-width: 1024px) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select {
+    cursor: text !important;
+  }
+}
+
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, hsla(0, 0%, 100%, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, hsla(0, 0%, 100%, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

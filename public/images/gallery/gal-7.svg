@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" fill="none">
+  <defs>
+    <radialGradient id="gg" cx="62%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#1B1B22" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#gg)"/>
+  <circle cx="558" cy="324" r="252" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="558" cy="324" r="144" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="0" y1="648" x2="900" y2="252" stroke="#F59E0B" stroke-opacity="0.28" stroke-width="2"/>
+  <text x="48" y="80" fill="#F4F4F5" fill-opacity="0.26" font-family="ui-monospace, monospace" font-size="24" letter-spacing="4">DANCE // 07</text>
+</svg>

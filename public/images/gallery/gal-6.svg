@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <defs>
+    <radialGradient id="gg" cx="62%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#1B1B22" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#gg)"/>
+  <circle cx="744" cy="288" r="224" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="744" cy="288" r="128" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="0" y1="576" x2="1200" y2="224" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="2"/>
+  <text x="48" y="80" fill="#F4F4F5" fill-opacity="0.26" font-family="ui-monospace, monospace" font-size="24" letter-spacing="4">CROWD // 06</text>
+</svg>
