@@ -1,4 +1,4 @@
-// FAKE DATA — Replace placeholder copy, metrics, dates, and URLs before launch.
+// FAKE DATA — Replace placeholder copy, dates, and URLs before launch.
 import { ENV } from "@/lib/env";
 
 // Single source of truth for all "Become a Sponsor" CTAs across the site
@@ -28,15 +28,14 @@ export const SITE_CONFIG = {
   name: "UTOPIA 2027",
   shortMark: "U'27",
   edition: "2027 Edition",
-  tagline: "Where Youth Culture, Sound & Stage Collide.",
+  tagline: "Two days of music, dance, street craft, and campus celebration.",
   description:
-    "Official website for UTOPIA 2027 — flagship annual college cultural, music, and dance festival. Partner with us to reach thousands of students and creators.",
+    "Official website for UTOPIA 2027 — an annual Indian college cultural, music, and dance festival. Tentative date: 20 January 2027.",
   url: ENV.siteUrl,
-  // Tentative date — update ISO + display string together when finalized
   tentativeDateISO: "2027-01-20T09:00:00+05:30",
   dateLabel: "20 January 2027",
   isDateTentative: true,
-  venue: "Venue TBA — Main Campus & Open-Air Amphitheatre",
+  venue: "Venue TBA — Main Courtyard & Open-Air Stage",
   venueShort: "TBA",
   isVenueTBA: true,
   themeStatus: "2027 Theme Announcing Soon",
@@ -44,18 +43,21 @@ export const SITE_CONFIG = {
   contactEmail: "partnerships@utopiafest.edu.example",
   hostInstitute: "MCKV Institute of Engineering (Placeholder Campus)",
   hero: {
-    eyebrow: "Annual Cultural, Music & Dance Festival",
+    eyebrow: "Annual College Cultural, Music & Dance Festival",
     headlineLines: ["UTOPIA", "2027"],
     subheadline:
-      "Two high-voltage days of flagship dance battles, live headliners, fashion showcases, and youth culture — built for brands that want unmissable campus presence.",
+      "Dhol and brass in the afternoon courtyard, crew dance battles under warm floodlights, acoustic baithaks at dusk, and forty-five colleges gathering under one sky.",
+    marqueeLine:
+      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • DANCE • MUSIC • FASHION • THEATRE • LITERATURE • ART",
     primaryCta: "Become a Sponsor",
-    secondaryCta: "Explore Sponsorships",
+    secondaryCta: "Explore Sponsors",
     tertiaryCta: "View Events",
+    posterCaption: "UTOPIA 2027 Print Broadsheet • Courtyard & Main Stage",
   },
   about: {
-    eyebrow: "The Opportunity",
-    heading: "A flagship campus stage engineered for high-recall youth engagement.",
-    body: "UTOPIA brings together performers, creators, and competitive college contingents across music, dance, fashion, gaming, and literary arts. With the 2027 theme currently under wraps, brand partnerships open early for Title, Platinum, and activation sponsors.",
+    eyebrow: "What UTOPIA Feels Like",
+    heading: "Hand-painted banners, packed steps, and live sound from noon past midnight.",
+    body: "Each winter, UTOPIA turns the campus into an open-air celebration of movement, song, street theatre, and craft. While the 2027 festival theme is still under wraps, brands and partners can claim early space on our stages and courtyards.",
   },
   stats: [
     {
@@ -63,32 +65,32 @@ export const SITE_CONFIG = {
       prefix: "",
       value: 15000,
       suffix: "+",
-      label: "Expected Footfall",
-      detail: "Two-day campus & external student attendance (projected)",
+      label: "Festival Footfall",
+      detail: "Students, artists & alumni across two days (projected)",
     },
     {
       id: "colleges",
       prefix: "",
       value: 45,
       suffix: "+",
-      label: "Participating Colleges",
-      detail: "Inter-college contingents across the region",
+      label: "Visiting Colleges",
+      detail: "Cultural contingents from across the city and state",
     },
     {
       id: "events",
       prefix: "",
       value: 30,
       suffix: "+",
-      label: "Curated Events",
-      detail: "Flagship pro-shows, battles & workshops",
+      label: "Live Stages & Contests",
+      detail: "Dance battles, acoustic sets, fashion & theatre",
     },
     {
       id: "prize",
       prefix: "₹",
       value: 5,
       suffix: "L+",
-      label: "Prize Pool",
-      detail: "Cash awards, trophies & partner hampers",
+      label: "Awards & Honors",
+      detail: "Cash prizes, studio time & trophies",
     },
   ] satisfies HighlightStat[],
   navItems: [

@@ -1,9 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Figtree, Space_Grotesk } from "next/font/google";
-// Optional Vercel Analytics & Speed Insights (commented-in-config; off by default):
-// import { Analytics } from "@vercel/analytics/react";
-// import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Figtree, Fraunces } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { CustomCursor } from "@/components/motion/CustomCursor";
@@ -14,10 +11,10 @@ import { SITE_CONFIG } from "@/data/site";
 import { ENV } from "@/lib/env";
 import "./globals.css";
 
-// Max 2 font families, max 3 weights each (Rule A.7)
-const spaceGrotesk = Space_Grotesk({
+// Max 2 font families, <= 3 weights each: Fraunces (cultural woodblock display) + Figtree (UI/body)
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
@@ -30,7 +27,7 @@ const figtree = Figtree({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#F6EFE2",
   width: "device-width",
   initialScale: 1,
 };
@@ -88,13 +85,20 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme={ENV.themePreset}
-      className={`${spaceGrotesk.variable} ${figtree.variable}`}
+      className={`${fraunces.variable} ${figtree.variable}`}
     >
-      <body className="min-h-screen bg-bg text-ink antialiased">
+      <body className="relative min-h-screen bg-bg text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
         />
+
+        {/* Subtle cotton-paper risograph texture across viewport */}
+        <div
+          aria-hidden="true"
+          className="paper-grain-overlay pointer-events-none fixed inset-0 z-[95] opacity-[0.045] mix-blend-multiply"
+        />
+
         <MotionProvider>
           <Suspense fallback={null}>
             <ThemeRuntime />
@@ -112,8 +116,6 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          {/* Enable after installing @vercel/analytics & @vercel/speed-insights and setting NEXT_PUBLIC_ENABLE_ANALYTICS=true */}
-          {/* {ENV.enableAnalytics && <><Analytics /><SpeedInsights /></>} */}
         </MotionProvider>
       </body>
     </html>

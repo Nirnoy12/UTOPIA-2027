@@ -32,14 +32,15 @@ type ButtonAsLink = BaseProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
+  // Woodcut ink-offset stamp feel: lifts lightly on hover, presses flush into paper on active
   primary:
-    "bg-accent text-accent-ink hover:bg-accent-hover shadow-elev-2 hover:shadow-elev-4 active:shadow-pressed border border-accent font-semibold",
+    "bg-accent text-accent-ink border border-ink shadow-[3px_3px_0_var(--color-text)] hover:bg-accent-hover hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[4px_4px_0_var(--color-text)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none font-semibold",
   secondary:
-    "bg-surface-elevated text-ink hover:border-border-strong hover:bg-surface shadow-elev-1 hover:shadow-elev-2 active:shadow-pressed border border-border font-medium",
+    "bg-surface-elevated text-ink border border-ink shadow-[2px_2px_0_var(--color-text)] hover:bg-highlight hover:text-highlight-ink active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none font-semibold",
   outline:
-    "bg-transparent text-ink border border-border-strong hover:border-accent hover:text-accent shadow-elev-1 active:shadow-pressed font-medium",
+    "bg-transparent text-ink border border-border-strong hover:border-ink hover:bg-surface active:translate-y-[1px] font-medium",
   ghost:
-    "bg-transparent text-ink-muted hover:text-ink hover:bg-surface-elevated/60 border border-transparent font-medium",
+    "bg-transparent text-ink-muted hover:text-ink hover:bg-surface border border-transparent font-medium",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -60,7 +61,7 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const classes = cn(
-    "group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-all duration-fast ease-enter active:translate-y-[1px] active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50",
+    "group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill transition-all duration-fast ease-enter disabled:pointer-events-none disabled:opacity-50",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className

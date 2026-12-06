@@ -10,8 +10,6 @@ type CursorKind = "default" | "link" | "view" | "drag" | "magnetic" | "hidden";
 export function CustomCursor() {
   const { enableCursor } = useDeviceTier();
   const rootRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
   const [kind, setKind] = useState<CursorKind>("hidden");
   const [visible, setVisible] = useState(false);
 
@@ -74,9 +72,7 @@ export function CustomCursor() {
       updateKindAtPoint(el);
     };
 
-    const onLeave = () => {
-      setVisible(false);
-    };
+    const onLeave = () => setVisible(false);
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -100,34 +96,35 @@ export function CustomCursor() {
       ref={rootRef}
       aria-hidden="true"
       className={cn(
-        "pointer-events-none fixed left-0 top-0 z-[90] transition-opacity duration-fast",
+        "pointer-events-none fixed left-0 top-0 z-[92] transition-opacity duration-fast",
         isPill ? "translate-x-3 translate-y-3" : "-translate-x-1/2 -translate-y-1/2",
         visible && kind !== "hidden" ? "opacity-100" : "opacity-0"
       )}
     >
-      <div
-        ref={ringRef}
-        className={cn(
-          "flex items-center justify-center rounded-pill border transition-all duration-fast ease-enter",
-          isPill
-            ? "h-7 min-w-[3.75rem] border-accent bg-accent/95 px-2.5 text-accent-ink shadow-elev-3"
-            : kind === "link" || kind === "magnetic"
-              ? "h-12 w-12 border-accent/70 bg-accent/10"
-              : "h-8 w-8 border-border-strong/80 bg-transparent"
-        )}
-      >
-        {isPill ? (
-          <span className="font-mono text-[10px] font-bold tracking-[0.16em]">{label}</span>
-        ) : (
+      {isPill ? (
+        <div className="flex h-7 items-center gap-1.5 rounded-pill border border-ink bg-highlight px-3 text-highlight-ink shadow-[2px_2px_0_var(--color-text)]">
+          <span className="h-1.5 w-1.5 rotate-45 bg-accent" />
+          <span className="text-[10px] font-bold uppercase tracking-[0.16em]">{label}</span>
+        </div>
+      ) : (
+        <div
+          className={cn(
+            "flex items-center justify-center rounded-full border transition-all duration-fast ease-enter",
+            kind === "link" || kind === "magnetic"
+              ? "h-10 w-10 rotate-45 rounded-sm border-accent bg-accent/15"
+              : "h-7 w-7 border-ink/40 bg-transparent"
+          )}
+        >
           <div
-            ref={dotRef}
             className={cn(
-              "rounded-full bg-accent transition-transform duration-fast",
-              kind === "link" || kind === "magnetic" ? "h-1.5 w-1.5 scale-125" : "h-1.5 w-1.5"
+              "h-2 w-2 transition-transform duration-fast",
+              kind === "link" || kind === "magnetic"
+                ? "rotate-45 bg-accent"
+                : "rounded-full bg-accent"
             )}
           />
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

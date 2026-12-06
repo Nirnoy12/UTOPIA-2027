@@ -6,9 +6,10 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { ChhapaBorder, FestivalSeal } from "@/components/motifs/FestivalMotifs";
+import { SITE_CONFIG } from "@/data/site";
 import { MOTION_TOKENS } from "@/lib/motion";
 import { useDeviceTier } from "@/lib/useDeviceTier";
-import { SITE_CONFIG } from "@/data/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,30 +31,28 @@ export function useMotionSystem() {
   return useContext(MotionContext);
 }
 
+const SESSION_KEY = "utopia27_press_seen";
+
 export function MotionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { tier, enableLenis, prefersReducedMotion, hydrated } = useDeviceTier();
 
-  // Start false on initial mount so first-visit preloader plays smoothly,
-  // then immediately resolves for repeat routes or reduced-motion.
   const [preloaderDone, setPreloaderDoneState] = useState(false);
   const [curtainPhase, setCurtainPhase] = useState<"idle" | "entering" | "leaving">("idle");
   const lenisRef = useRef<Lenis | null>(null);
-  const pendingHrefRef = useRef<string | null>(null);
 
   const setPreloaderDone = useCallback((done: boolean) => {
     setPreloaderDoneState(done);
     if (done && typeof window !== "undefined") {
       try {
-        window.sessionStorage.setItem("utopia27_preloader_seen", "1");
+        window.sessionStorage.setItem(SESSION_KEY, "1");
       } catch {
-        // Ignore storage restrictions
+        // Ignore storage access errors
       }
     }
   }, []);
 
-  // Skip preloader if reduced motion or already seen in this session
   useEffect(() => {
     if (!hydrated) return;
     if (prefersReducedMotion) {
@@ -61,7 +60,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       return;
     }
     try {
-      if (window.sessionStorage.getItem("utopia27_preloader_seen") === "1") {
+      if (window.sessionStorage.getItem(SESSION_KEY) === "1") {
         setPreloaderDoneState(true);
       }
     } catch {
@@ -100,7 +99,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     };
   }, [enableLenis]);
 
-  // Lift transition curtain once pathname completes updating
   useEffect(() => {
     if (curtainPhase === "entering") {
       const t = window.setTimeout(() => {
@@ -116,10 +114,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
 
     if (curtainPhase === "leaving") {
-      const duration = tier === "desktop" ? 460 : 240;
+      const duration = tier === "desktop" ? 440 : 220;
       const t = window.setTimeout(() => {
         setCurtainPhase("idle");
-        pendingHrefRef.current = null;
       }, duration);
       return () => window.clearTimeout(t);
     }
@@ -129,7 +126,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     (href: string) => {
       if (!href || href === pathname) return;
 
-      // Hash or external links bypass route curtain
       if (href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) {
         window.open(href, "_blank", "noopener,noreferrer");
         return;
@@ -140,10 +136,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      pendingHrefRef.current = href;
       setCurtainPhase("entering");
-
-      const coverDelay = tier === "desktop" ? 320 : 140;
+      const coverDelay = tier === "desktop" ? 300 : 140;
       window.setTimeout(() => {
         router.push(href);
       }, coverDelay);
@@ -163,12 +157,12 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       >
         {children}
 
-        {/* Cinematic Route Curtain Overlay */}
+        {/* Cotton-Sheet Broadsheet Transition Curtain */}
         <AnimatePresence>
           {curtainPhase !== "idle" && (
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none fixed inset-0 z-[65] flex items-center justify-center bg-surface"
+              className="pointer-events-none fixed inset-0 z-[70] flex flex-col justify-between bg-surface"
               initial={
                 tier === "desktop"
                   ? { clipPath: "inset(100% 0% 0% 0%)" }
@@ -185,16 +179,18 @@ export function MotionProvider({ children }: { children: ReactNode }) {
               }
               exit={{ opacity: 0 }}
               transition={{
-                duration: tier === "desktop" ? 0.36 : 0.2,
+                duration: tier === "desktop" ? 0.34 : 0.2,
                 ease: MOTION_TOKENS.easings.emphasized,
               }}
             >
+              <ChhapaBorder />
               <div className="flex flex-col items-center gap-3">
-                <div className="h-[2px] w-16 bg-accent" />
-                <span className="font-display text-sm font-semibold uppercase tracking-[0.28em] text-ink">
+                <FestivalSeal label={SITE_CONFIG.shortMark} />
+                <span className="font-display text-lg font-bold tracking-tight text-ink">
                   {SITE_CONFIG.name}
                 </span>
               </div>
+              <ChhapaBorder />
             </motion.div>
           )}
         </AnimatePresence>

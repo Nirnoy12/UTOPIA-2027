@@ -23,12 +23,18 @@ const config: Config = {
           DEFAULT: "var(--color-text)",
           muted: "var(--color-text-muted)",
           subtle: "var(--color-text-subtle)",
+          inverted: "var(--color-ink-inverted)",
         },
         accent: {
           DEFAULT: "var(--color-accent)",
           hover: "var(--color-accent-hover)",
           ink: "var(--color-accent-ink)",
           soft: "var(--color-accent-soft)",
+        },
+        highlight: {
+          DEFAULT: "var(--color-highlight)",
+          soft: "var(--color-highlight-soft)",
+          ink: "var(--color-highlight-ink)",
         },
         status: {
           success: "var(--color-success)",
@@ -37,7 +43,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
       },

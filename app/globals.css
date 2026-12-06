@@ -3,120 +3,154 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   UTOPIA 2027 — HSL THEME PRESETS & SKY-LIT ELEVATION SYSTEM
-   60-30-10 color discipline. All colors derive from HSL scales.
+   UTOPIA 2027 — HERITAGE MODERN & CULTURAL PRESETS (HSL, 60-30-10 + Highlight)
+   Default: Direction B (heritage-press) — Cotton Paper, Lampblack Ink,
+   Vermilion Accent & Sparse Marigold Youth Highlight.
    ========================================================================== */
 :root,
-[data-theme="obsidian-amber"] {
-  /* Dominant Neutrals (60% canvas + 30% surfaces/ink) */
-  --bg-h: 240;
-  --bg-s: 10%;
-  --color-bg: hsl(var(--bg-h), var(--bg-s), 4%);
-  --color-surface: hsl(var(--bg-h), var(--bg-s), 7.5%);
-  --color-surface-elevated: hsl(var(--bg-h), var(--bg-s), 11%);
+[data-theme="heritage-press"] {
+  /* 60% Warm Unbleached Cotton Paper */
+  --paper-h: 38;
+  --paper-s: 42%;
+  --color-bg: hsl(var(--paper-h), var(--paper-s), 94%);
+  --color-surface: hsl(36, 36%, 90%);
+  --color-surface-elevated: hsl(38, 48%, 97%);
 
-  --color-border: hsl(var(--bg-h), 9%, 17%);
-  --color-border-strong: hsl(var(--bg-h), 9%, 26%);
+  --color-border: hsl(30, 18%, 78%);
+  --color-border-strong: hsl(24, 18%, 54%);
 
-  --color-text: hsl(240, 10%, 96%);
-  --color-text-muted: hsl(240, 6%, 73%);
-  --color-text-subtle: hsl(240, 5%, 60%);
+  /* 30% Lampblack Print Ink (WCAG AAA on cotton paper) */
+  --ink-h: 20;
+  --ink-s: 18%;
+  --color-text: hsl(var(--ink-h), var(--ink-s), 10%);
+  --color-text-muted: hsl(22, 12%, 31%);
+  --color-text-subtle: hsl(24, 10%, 42%);
+  --color-ink-inverted: hsl(38, 42%, 94%);
 
-  /* Accent Family (10% primary CTA & highlights) */
-  --accent-h: 38;
-  --accent-s: 92%;
-  --accent-l: 50%;
+  /* 10% Vermilion Print Accent */
+  --accent-h: 8;
+  --accent-s: 76%;
+  --accent-l: 43%;
   --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --color-accent-hover: hsl(var(--accent-h), 95%, 58%);
-  --color-accent-ink: hsl(var(--bg-h), 12%, 4%);
-  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.14);
+  --color-accent-hover: hsl(var(--accent-h), 80%, 37%);
+  --color-accent-ink: hsl(38, 45%, 97%);
+  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.11);
+
+  /* Sparse Youthful Marigold Highlight (tickets, stamps, highlights) */
+  --highlight-h: 37;
+  --highlight-s: 92%;
+  --highlight-l: 52%;
+  --color-highlight: hsl(var(--highlight-h), var(--highlight-s), var(--highlight-l));
+  --color-highlight-soft: hsla(var(--highlight-h), var(--highlight-s), var(--highlight-l), 0.22);
+  --color-highlight-ink: hsl(20, 22%, 10%);
 }
 
-[data-theme="midnight-crimson"] {
-  --bg-h: 230;
-  --bg-s: 16%;
-  --color-bg: hsl(var(--bg-h), var(--bg-s), 5%);
-  --color-surface: hsl(var(--bg-h), var(--bg-s), 8.5%);
-  --color-surface-elevated: hsl(var(--bg-h), var(--bg-s), 12%);
+[data-theme="folk-canvas"] {
+  /* Direction A: Khadi Ivory + Raw Indigo Ink + Fired Terracotta */
+  --paper-h: 42;
+  --paper-s: 46%;
+  --color-bg: hsl(var(--paper-h), var(--paper-s), 95%);
+  --color-surface: hsl(40, 34%, 90%);
+  --color-surface-elevated: hsl(42, 50%, 98%);
 
-  --color-border: hsl(var(--bg-h), 12%, 18%);
-  --color-border-strong: hsl(var(--bg-h), 12%, 27%);
+  --color-border: hsl(36, 20%, 78%);
+  --color-border-strong: hsl(222, 22%, 52%);
 
-  --color-text: hsl(220, 20%, 96%);
-  --color-text-muted: hsl(225, 10%, 74%);
-  --color-text-subtle: hsl(225, 8%, 61%);
+  --ink-h: 222;
+  --ink-s: 46%;
+  --color-text: hsl(var(--ink-h), var(--ink-s), 16%);
+  --color-text-muted: hsl(222, 24%, 34%);
+  --color-text-subtle: hsl(222, 18%, 45%);
+  --color-ink-inverted: hsl(42, 46%, 95%);
 
-  --accent-h: 350;
-  --accent-s: 88%;
-  --accent-l: 60%;
+  --accent-h: 16;
+  --accent-s: 68%;
+  --accent-l: 45%;
   --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --color-accent-hover: hsl(var(--accent-h), 92%, 67%);
-  --color-accent-ink: hsl(0, 0%, 100%);
-  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.16);
+  --color-accent-hover: hsl(var(--accent-h), 74%, 39%);
+  --color-accent-ink: hsl(42, 50%, 98%);
+  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+
+  --highlight-h: 42;
+  --highlight-s: 88%;
+  --highlight-l: 54%;
+  --color-highlight: hsl(var(--highlight-h), var(--highlight-s), var(--highlight-l));
+  --color-highlight-soft: hsla(var(--highlight-h), var(--highlight-s), var(--highlight-l), 0.24);
+  --color-highlight-ink: hsl(222, 46%, 14%);
 }
 
-[data-theme="slate-emerald"] {
-  --bg-h: 210;
-  --bg-s: 14%;
-  --color-bg: hsl(var(--bg-h), var(--bg-s), 4.5%);
-  --color-surface: hsl(var(--bg-h), var(--bg-s), 8%);
-  --color-surface-elevated: hsl(var(--bg-h), var(--bg-s), 11.5%);
+[data-theme="festival-bazaar"] {
+  /* Direction C: Chalk Cream + Plum Charcoal + Peacock Teal & Marigold */
+  --paper-h: 48;
+  --paper-s: 52%;
+  --color-bg: hsl(var(--paper-h), var(--paper-s), 95%);
+  --color-surface: hsl(44, 38%, 90%);
+  --color-surface-elevated: hsl(48, 58%, 98%);
 
-  --color-border: hsl(var(--bg-h), 11%, 17.5%);
-  --color-border-strong: hsl(var(--bg-h), 11%, 26.5%);
+  --color-border: hsl(40, 22%, 77%);
+  --color-border-strong: hsl(268, 16%, 54%);
 
-  --color-text: hsl(200, 16%, 96%);
-  --color-text-muted: hsl(205, 8%, 73%);
-  --color-text-subtle: hsl(205, 7%, 60%);
+  --ink-h: 268;
+  --ink-s: 22%;
+  --color-text: hsl(var(--ink-h), var(--ink-s), 14%);
+  --color-text-muted: hsl(268, 14%, 33%);
+  --color-text-subtle: hsl(268, 10%, 44%);
+  --color-ink-inverted: hsl(48, 52%, 95%);
 
-  --accent-h: 158;
-  --accent-s: 74%;
-  --accent-l: 46%;
+  --accent-h: 190;
+  --accent-s: 76%;
+  --accent-l: 27%;
   --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --color-accent-hover: hsl(var(--accent-h), 78%, 54%);
-  --color-accent-ink: hsl(var(--bg-h), 16%, 5%);
-  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.15);
+  --color-accent-hover: hsl(var(--accent-h), 80%, 22%);
+  --color-accent-ink: hsl(48, 55%, 97%);
+  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+
+  --highlight-h: 35;
+  --highlight-s: 94%;
+  --highlight-l: 52%;
+  --color-highlight: hsl(var(--highlight-h), var(--highlight-s), var(--highlight-l));
+  --color-highlight-soft: hsla(var(--highlight-h), var(--highlight-s), var(--highlight-l), 0.24);
+  --color-highlight-ink: hsl(268, 22%, 12%);
 }
 
 :root {
-  /* Semantic Status Colors (strictly for feedback) */
-  --color-success: hsl(146, 65%, 48%);
-  --color-warning: hsl(38, 92%, 55%);
-  --color-error: hsl(0, 80%, 63%);
+  /* Semantic Status Colors */
+  --color-success: hsl(148, 58%, 32%);
+  --color-warning: hsl(36, 90%, 44%);
+  --color-error: hsl(4, 74%, 44%);
 
-  /* Sky-Lit Elevation Tokens (Level 0–4: bright top edge + layered contact/ambient shadow) */
+  /* Sky-Lit Paper Elevation Tokens (Light from above: crisp paper rim + warm umber drop) */
   --elevation-0: none;
   --elevation-1:
-    inset 0 1px 0 hsla(0, 0%, 100%, 0.06),
-    0 1px 2px hsla(0, 0%, 0%, 0.45),
-    0 6px 16px -4px hsla(0, 0%, 0%, 0.4);
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.72),
+    0 1px 2px hsla(24, 24%, 14%, 0.08),
+    0 4px 12px -4px hsla(24, 24%, 14%, 0.08);
   --elevation-2:
-    inset 0 1px 0 hsla(0, 0%, 100%, 0.09),
-    0 2px 4px hsla(0, 0%, 0%, 0.55),
-    0 14px 32px -8px hsla(0, 0%, 0%, 0.58);
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.8),
+    0 2px 4px hsla(24, 24%, 14%, 0.1),
+    0 12px 26px -8px hsla(24, 24%, 14%, 0.12);
   --elevation-3:
-    inset 0 1px 0 hsla(0, 0%, 100%, 0.12),
-    0 4px 8px hsla(0, 0%, 0%, 0.65),
-    0 24px 52px -12px hsla(0, 0%, 0%, 0.72);
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.85),
+    0 4px 8px hsla(24, 24%, 14%, 0.12),
+    0 22px 44px -12px hsla(24, 24%, 14%, 0.16);
   --elevation-4:
-    inset 0 1px 0 hsla(0, 0%, 100%, 0.16),
-    0 8px 16px hsla(0, 0%, 0%, 0.7),
-    0 32px 72px -14px hsla(0, 0%, 0%, 0.85),
-    0 0 36px -10px var(--color-accent-soft);
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.9),
+    4px 4px 0 var(--color-text),
+    0 20px 44px -14px hsla(24, 24%, 14%, 0.18);
   --elevation-pressed:
-    inset 0 2px 6px hsla(0, 0%, 0%, 0.65),
-    0 1px 1px hsla(0, 0%, 100%, 0.04);
+    inset 0 2px 5px hsla(24, 24%, 14%, 0.18),
+    0 0 0 transparent;
 
-  /* Radii */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.125rem;
-  --radius-xl: 1.5rem;
+  /* Radii (Editorial crisp print corners) */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
   --radius-pill: 9999px;
 
   /* Layout Rhythm (4/8 base) */
   --nav-height: 4.5rem;
-  --container-max: 80rem;
+  --container-max: 84rem;
 
   /* Motion Durations & Named Easings */
   --duration-instant: 150ms;
@@ -132,7 +166,7 @@
   html {
     background-color: var(--color-bg);
     color: var(--color-text);
-    color-scheme: dark;
+    color-scheme: light;
     overflow-x: clip;
     scroll-padding-top: calc(var(--nav-height) + 1.5rem);
   }
@@ -154,13 +188,27 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 3px;
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-accent-ink);
+    background-color: var(--color-highlight);
+    color: var(--color-highlight-ink);
   }
+}
+
+/* Subtle risograph cotton-paper grain overlay */
+.paper-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Subtle woven broadsheet hairline grid */
+.bg-broadsheet-grid {
+  background-image:
+    linear-gradient(to right, hsla(24, 18%, 22%, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, hsla(24, 18%, 22%, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 /* Custom pointer cursor hides native cursor only while active on fine-pointer desktop */
@@ -177,13 +225,6 @@
   html.has-custom-cursor select {
     cursor: text !important;
   }
-}
-
-.bg-editorial-grid {
-  background-image:
-    linear-gradient(to right, hsla(0, 0%, 100%, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, hsla(0, 0%, 100%, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
 }
 
 .tabular-nums-strict {

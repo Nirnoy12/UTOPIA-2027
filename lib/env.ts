@@ -1,16 +1,16 @@
-export type ThemePresetId = "obsidian-amber" | "midnight-crimson" | "slate-emerald";
+export type ThemePresetId = "heritage-press" | "folk-canvas" | "festival-bazaar";
 
 const VALID_PRESETS: ThemePresetId[] = [
-  "obsidian-amber",
-  "midnight-crimson",
-  "slate-emerald",
+  "heritage-press",
+  "folk-canvas",
+  "festival-bazaar",
 ];
 
 function normalizePreset(raw?: string): ThemePresetId {
   if (raw && VALID_PRESETS.includes(raw as ThemePresetId)) {
     return raw as ThemePresetId;
   }
-  return "obsidian-amber";
+  return "heritage-press";
 }
 
 export const ENV = {

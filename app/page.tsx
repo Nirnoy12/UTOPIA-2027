@@ -1,11 +1,9 @@
 import { HomeHero } from "@/components/hero/HomeHero";
-import { HomeShowcase } from "@/components/sections/HomeShowcase";
 
+/**
+ * PHASE 2: Preloader + Hero ONLY.
+ * Remaining pages/sections roll out one by one in Phase 3 upon inspection and approval.
+ */
 export default function HomePage() {
-  return (
-    <>
-      <HomeHero />
-      <HomeShowcase />
-    </>
-  );
+  return <HomeHero />;
 }

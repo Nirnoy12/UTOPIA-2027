@@ -41,17 +41,21 @@ export function CountdownTimer({ targetISO }: { targetISO: string }) {
   return (
     <div
       aria-label="Countdown to UTOPIA 2027 tentative date"
-      className="grid grid-cols-4 gap-2 sm:gap-3"
+      className="grid grid-cols-4 gap-2"
     >
-      {units.map((unit) => (
+      {units.map((unit, idx) => (
         <div
           key={unit.label}
-          className="flex flex-col items-center justify-center rounded-md border border-border bg-surface/85 px-3 py-2.5 backdrop-blur-md sm:px-4 sm:py-3"
+          className="flex flex-col items-center justify-center rounded-sm border border-border-strong bg-surface-elevated px-2 py-2.5 shadow-elev-1 sm:px-3"
         >
-          <span className="font-mono text-xl font-bold tabular-nums text-ink sm:text-2xl">
+          <span
+            className={`font-display text-2xl font-bold leading-none tracking-tight tabular-nums-strict sm:text-3xl ${
+              idx === 0 ? "text-accent" : "text-ink"
+            }`}
+          >
             {unit.value}
           </span>
-          <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-subtle">
+          <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
             {unit.label}
           </span>
         </div>
