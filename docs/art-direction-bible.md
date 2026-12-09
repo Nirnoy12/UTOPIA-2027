@@ -114,3 +114,171 @@ Photography and illustrated placeholders never drop raw onto paper. Every visual
   - *Campus LAN Showdown* → **Chakravyuh (Esports & Arena Cup)**
   - *Frame-by-Frame Reel Challenge* → **Chalachitra (48-Hour Campus Film)**
   - *Closing Pro-Show Headliner* → **Raat-Mehfil: Closing Headliner (TBA)**
+
+---
+
+## 9. Theme Skin System (Theme-Proof Shortlist Architecture & Logo Slot)
+
+Because the 2027 festival theme (5 shortlisted candidates) and official competition logo are still pending, all theme-specific visual, sonic, typographic, motif, and copy decisions live strictly inside **typed Skin modules** (`/lib/skins/*.ts`). Pages, routes, UI primitives, and `/data` structures remain 100% theme-neutral. Switching active themes for launch or dev preview is a **one-line config change** (`ACTIVE_SKIN_ID` in `data/site.ts`, with `?skin=` / dev switcher panel when `NEXT_PUBLIC_ENABLE_THEME_SWITCHER=true`).
+
+### A. Typed `ThemeSkin` Contract (`/lib/skins/contract.ts`)
+
+```ts
+export type ThemeSkinId =
+  | "tradition-meets-tomorrow"
+  | "beyond-the-ordinary"
+  | "echoes-of-euphoria"
+  | "retro-reimagined"
+  | "a-symphony-of-dreams";
+
+export interface ThemeSkin {
+  id: ThemeSkinId;
+  label: string;
+  tagline: string;
+
+  /** Strict max 3 core HSL color roles (60-30-10) + optional sparse highlight + grain */
+  palette: {
+    canvas: {
+      h: number; s: number; l: number;        // 60% ground paper/stone
+      surfaceL: number; elevatedL: number;
+      borderHsl: string; borderStrongHsl: string;
+    };
+    ink: {
+      h: number; s: number; l: number;        // 30% ink (>= 11:1 vs canvas)
+      mutedHsl: string; subtleHsl: string; invertedHsl: string;
+    };
+    accent: {
+      h: number; s: number; l: number;        // 10% primary CTA / focal accent
+      hoverL: number; onAccentHsl: string; softHsla: string;
+    };
+    highlight?: {
+      hsl: string; onHighlightHsl: string; softHsla: string; // Optional sparse ticket/badge accent
+    };
+    grain: {
+      enabled: boolean;
+      opacity: number;                        // 0.018 – 0.036
+      blendMode: "multiply" | "soft-light" | "overlay";
+      textureType: "cotton-risograph" | "limestone" | "linen-weave" | "halftone-pulp" | "cold-press-vellum";
+    };
+  };
+
+  /** <= 2 open-license families per skin loaded statically in lib/skins/fonts.ts */
+  fonts: {
+    displayVar: string;
+    bodyVar: string;
+    displayWeights: [number, number, number];
+    bodyWeights: [number, number, number];
+    displayLeading: number;                   // 0.86 – 0.95
+    displayTracking: string;                  // e.g. "-0.04em"
+  };
+
+  /** Swappable artwork slots (no invented festival logo inside motifs) */
+  motifs: {
+    Crest: React.ComponentType<{ className?: string }>;
+    Divider: React.ComponentType<{ className?: string }>;
+    CornerFrame: React.ComponentType<{ className?: string }>;
+    InteractiveRing: React.ComponentType<{ className?: string; reactiveEnergy?: number }>;
+    HeroArtwork: React.ComponentType<{ className?: string; interactive?: boolean }>;
+  };
+
+  /** Pluggable treatment inside <ImageWithText /> */
+  imageTreatment: {
+    frameStyle: "deckle-woodblock" | "chamfer-gallery" | "sunlit-halo" | "zine-perforation" | "vellum-mat";
+    cssFilter: string;
+    duotoneInkVar: string;
+    duotonePaperVar: string;
+  };
+
+  /** Shared-physics cultural instrument adapter (visuals + Web Audio sound kit) */
+  playable: {
+    instrumentTitle: string;
+    instrumentSubtitle: string;
+    strings: {
+      count: number;
+      labels: string[];
+      tuningHz: number[];
+      waveProfile: "plucked-tanpura-fm" | "crystalline-bell" | "warm-supersaw-pad" | "analog-tape-key" | "concert-harp";
+      strokeStyle: "spun-cotton" | "laser-hairline" | "glow-filament" | "cassette-ribbon" | "brass-wire";
+    };
+    pads: {
+      count: number;
+      labels: string[];
+      shape: "circular-drum" | "faceted-tile" | "radial-wave" | "vinyl-cue" | "key-hammer";
+      synthPreset: "tabla-dhol-membrane" | "kinetic-modular-perc" | "euphoric-sub-chime" | "lofi-break-kit" | "timpani-celesta";
+      rippleStyle: "ink-ring" | "geometric-echo" | "aurora-bloom" | "concentric-groove" | "staff-wave";
+    };
+  };
+
+  /** GPU-safe motion personality overrides mapped onto central MOTION_TOKENS */
+  motion: {
+    tempo: "measured-press" | "elastic-precision" | "buoyant-flow" | "snappy-analog" | "legato-drift";
+    weight: "heavy" | "crisp" | "weightless" | "tactile" | "lyrical";
+    durations: { fast: number; base: number; slow: number };
+    easings: { enter: readonly [number, number, number, number]; emphasized: readonly [number, number, number, number] };
+    spring: { stiffness: number; damping: number; mass: number };
+    staggerLine: number;
+    cursorShape: "seal-dot" | "crosshair-diamond" | "halo-ring" | "vinyl-needle" | "baton-tip";
+  };
+
+  /** Copy tokens kept inside skin & /data — zero copy hardcoded inside components */
+  copy: {
+    themeName: string;
+    themeBadge: string;
+    heroEyebrow: string;
+    subheadline: string;
+    marqueeLine: string;
+    sectionIntros: {
+      about: string;
+      playable: string;
+      events: string;
+      sponsors: string;
+    };
+  };
+
+  /** Central brand logo presentation config reading from data/brand.ts */
+  logoSlot: {
+    preferredPlacement: "editorial-left" | "diagonal-portal" | "orbit-center" | "broadsheet-stamp" | "stave-rest";
+    defaultVariant: "lockup" | "wordmark" | "compact" | "monogram";
+  };
+}
+```
+
+### B. Default Skin Upgrade: `"Tradition Meets Tomorrow"`
+- Preserves 100% of our approved **Heritage Modern** foundation (Cotton Paper `#F6EFE2`, Lampblack Ink `#1D1916`, Sindoor Vermilion `#C23522`, sparse Marigold ticket pulse `#F59E0B`, `Fraunces` + `Figtree`), labeled cleanly as **`Tradition Meets Tomorrow`**.
+- **Added `"Tomorrow"` Graphic & Kinetic Layer (strictly inside the skin):**
+  - *Kinetic Alignment Grid & Coordinate Spine:* Hairline `1px` phase rulers, coordinate markers (`22.6°N / 88.3°E`), and beat tick indices flanking woodblock motifs.
+  - *Generative Phase Ring:* `InteractiveRing` overlays an active GPU-animated harmonic modulation arc around the 16-beat *Taal-Chakra* synced to cursor speed and Web Audio playback amplitude.
+  - *Velocity Ticker Shear:* Marquee headlines skew lightly (`skewX` capped `<= ±4deg`) in response to desktop Lenis scroll velocity (`ScrollTrigger` `getVelocity()`).
+- **Theme-Neutral Default Copy:** Placeholder copy across `/data/site.ts` and the default fallback uses neutral fest copy (`"A celebration of culture, art and expression"`) until the final theme copy lock.
+
+### C. Theme-Proof Playable Instrument Engine & Opt-In Audio Rules
+- **Single Shared Physics Core (`/components/playables/`):** Spring-damped plucked strings (Verlet/damped-harmonic displacement on hover/drag/touch + pointer impulse) AND a velocity-reactive percussion/chord tap pad (`A–L` / `1–8` keyboard shortcuts + touch/click).
+- **Sound-Off Equality & Web Audio Discipline:** Sound starts **OFF by default**, activates **only** via explicit user gesture on `"Enter with sound"` at the Entry Gate or toggling the persistent Header `Sound` control, never autoplays, remembers choice in `sessionStorage`/`localStorage`, caps polyphony (`<= 8` voices, master limiter `-12dB`), and renders crisp synthesized/original Web Audio tones (zero external copyright samples). With sound muted or under `prefers-reduced-motion`, every string ripple, beat pulse, and amplitude meter remains 100% expressive visually.
+
+### D. Unified `<Logo />` Placeholder & Handoff Contract
+- Full specification in [`/docs/logo-integration.md`](./logo-integration.md): one `<Logo />` component reading `/data/brand.ts` renders across `Navbar`, `Preloader`, `HomeHero`, `Footer`, dynamic `icon.svg`, and `opengraph-image.tsx`. Currently uses a clearly marked `"UTOPIA 2027"` placeholder wordmark with zero invented mascot/shield.
+
+---
+
+## 10. Benchmark Integration Architecture *(Applies to Phase 2+)*
+
+Translating measurable craft lessons from our benchmark teardown (`design2027.zensciences.com`, Desktop Ch01–Ch06 audited; Mobile/Closing & live `utopia-2027.vercel.app` comparison queued upon Chrome DevTools reconnection) into UTOPIA's light editorial world without copying assets, layouts, jokes, or dark styles:
+
+1. **Chaptered Home Narrative (`01 / 06` Cadence):** Home flows across six numbered chapters printed along crisp running hairline headers and a desktop-only collapsible margin index rail:
+   - `01 / Invitation` — Preloader & Hero (`UTOPIA 2027`, Date `20 Jan 2027 • Tentative`, Venue `TBA`, Countdown, `"Become a Sponsor"`).
+   - `02 / Essence` — Tactile reading chapter: what UTOPIA feels like + student/cultural proof points.
+   - `03 / Rhythm Bench` — Full-screen interactive playable (*Spring Strings + Rhythm Pads* rendered per active `ThemeSkin`).
+   - `04 / Stages` — Curated interactive festival highlights & category showcase.
+   - `05 / Archive & Pulse` — Courtyard atmosphere strip + schedule teaser (`Venue: TBA` clarity).
+   - `06 / Patronage` — High-clarity Sponsor prospectus teaser + final `"Become a Sponsor"` conversion moment.
+2. **Real-Progress Loader + Opt-In Audio Entry Gate (`<= 2.5s`):**
+   - Loads skin fonts & initial hero vector/SVG assets deterministically (`0% → 100%`), capped cleanly (`<= 2.5s` max, skippable via Escape/Skip, `sessionStorage`-remembered per session), then presents a tactile choice: **`Enter with sound`** (unlocks Web Audio synthesizer context), **`Enter without sound`**, or **`Skip`**. Crawlers & reduced-motion bypass directly to the accessible DOM hero.
+3. **Scroll-Scrubbed Multi-Plane Depth (Desktop Home Only) & Mobile Purity:**
+   - Pinned chapter transitions and scrubbed parallax stay scoped strictly to Desktop Home (`>= 1024px`, `pointer: fine`).
+   - `Sponsors`, `Events`, `Schedule`, `Gallery`, `Team`, and `Contact` stay unpinned, direct, scannable, and conversion-focused; Mobile swaps all pinning for native touch scroll + swipe/tap playable pads; `"Become a Sponsor"` stays sticky/instant on every route at all times.
+4. **What We Deliberately Did NOT Copy From Zensciences:**
+   - Zero white/black cat illustrations, cat Mona Lisa jokes, wizard cats, owls/snitches, or AI-meme imagery.
+   - Zero 487-frame upfront WebP video-sequence payloads (which cause heavy mobile bloat); we achieve depth via GPU-light SVG stroke/mask choreography and <= 1 lazy-loaded canvas layer.
+   - Zero piano keyboard, crystal violin bow, optical discs, or retro 80s skeuomorphic synth UI — UTOPIA's playables belong authentically to each festival `ThemeSkin`.
+   - Zero hidden native cursor on touchscreens or broken focus over inputs.
+

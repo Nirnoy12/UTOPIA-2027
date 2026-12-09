@@ -1,16 +1,15 @@
 # UTOPIA 2027 — Rebuild Progress Log
 
-## Phase 1: Art Direction & Motion Bible — Complete
+## Phase 1: Art Direction, Benchmark, Skin System & Motion Treatment — Pending Approval
 - Audited 2K26 site (`utopia-rhythm-forge.vercel.app`) in `/docs/previous-site-audit.md`.
-- Authored `/docs/art-direction-bible.md`, `/docs/design-direction.md`, and `/docs/assets-needed.md`.
-- Approved Direction: **Direction B (Heritage Modern)** with `Fraunces` + `Figtree`, Cotton Paper + Lampblack Ink + Vermilion Accent + sparse Marigold Highlight, 8-room Page Personality Map, inclusive secular UI labels, and Phase 3 build order `Sponsors → Events → Schedule → Gallery → Team → Contact → 404`.
+- Authored `/docs/art-direction-bible.md`, `/docs/design-direction.md`, `/docs/assets-needed.md`, `/docs/theme-briefs.md`, `/docs/logo-integration.md`, `/docs/motion-treatment.md`, and `/docs/motion-storyboard.md`.
+- Defined the **5-Theme Skin System (`ThemeSkin`)** keeping Heritage Modern as default **`"Tradition Meets Tomorrow"`** (enhanced with a kinetic/generative tomorrow layer) plus complete 1-page briefs and audience/sponsor fit rankings for *Beyond The Ordinary*, *Echoes of Euphoria*, *Retro Reimagined*, and *A Symphony of Dreams*.
+- Defined the **Unified `<Logo />` Placeholder Slot** and 30-minute post-competition handoff checklist.
+- Defined the **Film-Directed Motion Language**: 16-beat global `BeatClock` (*Taal* heartbeat driving both visual pulse & opt-in audio), `/lib/motion` engine primitives, `?motion=debug` slow-mo HUD + easing visualizer, First 10s + 6-Chapter Home Storyboard, and distinct Short-Film storyboards per route (`Sponsors`, `Events`, `Schedule`, `Gallery`, `Team`, `Contact`, `404`).
+- Captured Desktop (`1440×900`) teardown data for benchmark `design2027.zensciences.com` through Chapter 06 (`01ea2fb5`) and queued final Mobile + live `utopia-2027.vercel.app` comparison for Chrome reconnection prior to Phase 2 build.
 
-## Phase 2: Preloader + Hero ONLY — Complete (Pending Inspection)
-- Replaced dark tech presets with 3 warm/light HSL cultural presets (`heritage-press` default, `folk-canvas`, `festival-bazaar`) + subtle risograph cotton-paper grain overlay in `app/globals.css`.
-- Built 6 original secular inline SVG motifs (`TaalChakra`, `ChhapaBorder`, `ToranFrame`, `FestivalSeal`, `KundGrid`, `CourtyardPosterArt`) in `components/motifs/FestivalMotifs.tsx`.
-- Built `Preloader` (`~1.6s` desktop / `~0.95s` mobile, skippable, `sessionStorage`-gated, `stroke-dashoffset` self-drawing `TaalChakra` + upward cotton-sheet peel) and `HomeHero` (`SplitType` masked lines, pointer parallax, upgraded Courtyard woodblock stage illustration, live Countdown, scroll-scrubbed Marigold marquee).
-- Updated Navbar & Footer with solid Heritage Modern paper/ink contrast, persistent `"Sponsor ↗"` mobile top pill + scroll-activated bottom Sponsor bar, and drawer-internal `X` close header.
-- Completed 2 live browser critique iterations at `1440×900` and `390×844` (documented in `/docs/wow-audit.md`; `100` Accessibility / Best Practices / SEO, `0` console errors, `LCP ~809–824 ms`).
+## Phase 2: `/lib/motion` Engine + Dev Tools + Skin System + Preloader/Entry Gate/Hero ONLY (Awaiting Approval)
+- Pending user sign-off on Theme Briefs, Skin Contract, Motion Treatment, and Home Storyboard before writing code or running Dailies Review (`1440×900` & `390×844` frame captures every `100–250ms`, FPS/long-task checks, `wow-audit.md` scoring).
 
 ## Phase 3: Remaining Rooms (Queued — Builds One Page at a Time on `"next"`)
 1. [ ] **Sponsors (`/sponsors`)** — Split broadsheet prospectus, plain-language reach proof, stepped tier pedestals, comparison ledger, brochure, FAQ.
