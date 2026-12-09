@@ -20,7 +20,10 @@ const LAYER_LABELS: Array<{ key: keyof MotionLayersState; label: string }> = [
 export function MotionDebugHUD() {
   const searchParams = useSearchParams();
   const debugQuery = searchParams.get("motion") === "debug";
-  const allowed = process.env.NODE_ENV !== "production" || ENV.enableThemeSwitcher;
+  const allowed =
+    process.env.NODE_ENV !== "production" ||
+    process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" ||
+    ENV.enableThemeSwitcher;
 
   const { skin } = useSkin();
   const { beatSnapshot, layers, toggleLayer, soundEnabled, toggleSound } = useMotionSystem();

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMotionSystem } from "@/components/motion/MotionProvider";
+import { cn } from "@/lib/utils";
 
 interface TimeLeft {
   days: number;
@@ -20,6 +22,7 @@ function computeTimeLeft(targetMs: number): TimeLeft {
 }
 
 export function CountdownTimer({ targetISO }: { targetISO: string }) {
+  const { beatSnapshot } = useMotionSystem();
   const targetMs = new Date(targetISO).getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
@@ -43,23 +46,30 @@ export function CountdownTimer({ targetISO }: { targetISO: string }) {
       aria-label="Countdown to UTOPIA 2027 tentative date"
       className="grid grid-cols-4 gap-2"
     >
-      {units.map((unit, idx) => (
-        <div
-          key={unit.label}
-          className="flex flex-col items-center justify-center rounded-sm border border-border-strong bg-surface-elevated px-2 py-2.5 shadow-elev-1 sm:px-3"
-        >
-          <span
-            className={`font-display text-2xl font-bold leading-none tracking-tight tabular-nums-strict sm:text-3xl ${
-              idx === 0 ? "text-accent" : "text-ink"
-            }`}
+      {units.map((unit, idx) => {
+        const beatPulse = idx === 3 && beatSnapshot.isAccent && !beatSnapshot.degraded;
+        return (
+          <div
+            key={unit.label}
+            className={cn(
+              "flex flex-col items-center justify-center rounded-sm border bg-surface-elevated px-2 py-2.5 shadow-elev-1 transition-colors duration-fast sm:px-3",
+              beatPulse ? "border-accent" : "border-border-strong"
+            )}
           >
-            {unit.value}
-          </span>
-          <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-            {unit.label}
-          </span>
-        </div>
-      ))}
+            <span
+              className={cn(
+                "font-display text-2xl font-bold leading-none tracking-tight tabular-nums-strict sm:text-3xl",
+                idx === 0 ? "text-accent" : "text-ink"
+              )}
+            >
+              {unit.value}
+            </span>
+            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+              {unit.label}
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }

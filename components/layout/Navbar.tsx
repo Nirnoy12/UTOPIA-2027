@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { useMotionSystem } from "@/components/motion/MotionProvider";
 import { Button } from "@/components/ui/Button";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
@@ -13,6 +14,7 @@ import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
+  const { soundEnabled, toggleSound, beatSnapshot } = useMotionSystem();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
 
@@ -88,8 +90,37 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Persistent Sponsor CTA */}
-          <div className="hidden items-center gap-3 lg:flex">
+          {/* Desktop Persistent Sound Toggle & Sponsor CTA */}
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <button
+              type="button"
+              onClick={() => void toggleSound()}
+              aria-pressed={soundEnabled}
+              aria-label={soundEnabled ? "Mute festival audio" : "Enable festival audio"}
+              className={cn(
+                "inline-flex h-9 items-center gap-1.5 rounded-pill border border-ink px-3 text-xs font-medium transition-colors",
+                soundEnabled
+                  ? "bg-highlight text-highlight-ink shadow-[2px_2px_0_var(--color-text)]"
+                  : "bg-surface-elevated text-ink-muted hover:text-ink"
+              )}
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span className="font-mono text-[10px] uppercase tracking-wider">
+                {soundEnabled ? "Sound On" : "Sound"}
+              </span>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "h-1.5 w-1.5 rounded-full transition-transform",
+                  beatSnapshot.isSam ? "scale-125 bg-accent" : "bg-ink/35"
+                )}
+              />
+            </button>
+
             <Button
               href={SPONSOR_FORM_URL}
               external
@@ -103,8 +134,24 @@ export function Navbar() {
             </Button>
           </div>
 
-          {/* Mobile Controls: Persistent Sponsor Pill + Hamburger */}
-          <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          {/* Mobile Controls: Sound Toggle + Persistent Sponsor Pill + Hamburger */}
+          <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+            <button
+              type="button"
+              onClick={() => void toggleSound()}
+              aria-pressed={soundEnabled}
+              aria-label={soundEnabled ? "Mute festival audio" : "Enable festival audio"}
+              className={cn(
+                "inline-flex h-9 w-9 items-center justify-center rounded-pill border border-ink shadow-[2px_2px_0_var(--color-text)] transition-colors active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
+                soundEnabled ? "bg-highlight text-highlight-ink" : "bg-surface-elevated text-ink"
+              )}
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
             <a
               href={SPONSOR_FORM_URL}
               {...EXTERNAL_LINK_PROPS}

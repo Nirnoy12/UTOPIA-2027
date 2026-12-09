@@ -2,22 +2,26 @@
 
 import { useEffect, useRef } from "react";
 import { Mesh, Program, Renderer, Triangle } from "ogl";
+import { useSkin } from "@/components/skins/SkinProvider";
 
-function hexToRgbTuple(hex: string): [number, number, number] {
-  const clean = hex.trim().replace("#", "");
-  if (clean.length === 3) {
-    const r = parseInt(clean[0] + clean[0], 16) / 255;
-    const g = parseInt(clean[1] + clean[1], 16) / 255;
-    const b = parseInt(clean[2] + clean[2], 16) / 255;
-    return [r, g, b];
-  }
-  if (clean.length >= 6) {
-    const r = parseInt(clean.slice(0, 2), 16) / 255;
-    const g = parseInt(clean.slice(2, 4), 16) / 255;
-    const b = parseInt(clean.slice(4, 6), 16) / 255;
-    return [r, g, b];
-  }
-  return [0.96, 0.62, 0.04];
+function hslToRgbTuple(h: number, sPct: number, lPct: number): [number, number, number] {
+  const s = sPct / 100;
+  const l = lPct / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  let r = 0;
+  let g = 0;
+  let b = 0;
+
+  if (h < 60) [r, g, b] = [c, x, 0];
+  else if (h < 120) [r, g, b] = [x, c, 0];
+  else if (h < 180) [r, g, b] = [0, c, x];
+  else if (h < 240) [r, g, b] = [0, x, c];
+  else if (h < 300) [r, g, b] = [x, 0, c];
+  else [r, g, b] = [c, 0, x];
+
+  return [r + m, g + m, b + m];
 }
 
 const VERTEX = /* glsl */ `
@@ -47,22 +51,18 @@ const FRAGMENT = /* glsl */ `
     vec2 m = (uMouse - 0.5) * vec2(aspect, 1.0);
     float dMouse = length(p - m);
 
-    float waveA = sin(p.x * 3.1 + uTime * 0.42 + cos(p.y * 2.3 - uTime * 0.25));
-    float waveB = cos(p.y * 4.2 - uTime * 0.34 + sin(p.x * 2.8 + uTime * 0.18));
-    float ribbon = exp(-abs(waveA + waveB) * 3.8);
+    float waveA = sin(p.x * 2.4 + uTime * 0.32 + cos(p.y * 1.9 - uTime * 0.22));
+    float waveB = cos(p.y * 3.1 - uTime * 0.26 + sin(p.x * 2.2 + uTime * 0.14));
+    float wash = smoothstep(-1.0, 1.4, waveA + waveB) * 0.065;
+    float halo = exp(-dMouse * 2.4) * 0.095;
 
-    float halo = exp(-dMouse * 2.6) * 0.42;
-    float vignette = smoothstep(1.35, 0.18, length(p));
-
-    vec3 col = uBg;
-    col += uAccent * (ribbon * 0.19 + halo * 0.28) * vignette;
-    col += vec3(0.06, 0.06, 0.08) * ribbon * 0.35;
-
+    vec3 col = mix(uBg, uAccent, clamp(wash + halo, 0.0, 0.14));
     gl_FragColor = vec4(col, 1.0);
   }
 `;
 
 export function HeroWebGLCanvas() {
+  const { skin } = useSkin();
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -75,15 +75,14 @@ export function HeroWebGLCanvas() {
     try {
       renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio, 1.5), alpha: false });
       const gl = renderer.gl;
-      gl.clearColor(0.035, 0.035, 0.043, 1);
+      const bgRgb = hslToRgbTuple(skin.palette.canvas.h, skin.palette.canvas.s, skin.palette.canvas.l);
+      const accentRgb = hslToRgbTuple(skin.palette.accent.h, skin.palette.accent.s, skin.palette.accent.l);
+
+      gl.clearColor(bgRgb[0], bgRgb[1], bgRgb[2], 1);
       container.appendChild(gl.canvas);
       gl.canvas.style.width = "100%";
       gl.canvas.style.height = "100%";
       gl.canvas.style.display = "block";
-
-      const styles = getComputedStyle(document.documentElement);
-      const bgRgb = hexToRgbTuple(styles.getPropertyValue("--color-bg") || "#09090b");
-      const accentRgb = hexToRgbTuple(styles.getPropertyValue("--color-accent") || "#f59e0b");
 
       const mouse = [0.65, 0.42];
       const targetMouse = [0.65, 0.42];
@@ -104,9 +103,7 @@ export function HeroWebGLCanvas() {
 
       const resize = () => {
         if (!renderer || !container) return;
-        const w = container.clientWidth;
-        const h = container.clientHeight;
-        renderer.setSize(w, h);
+        renderer.setSize(container.clientWidth, container.clientHeight);
         program.uniforms.uResolution.value = [gl.canvas.width, gl.canvas.height];
       };
       resize();
@@ -122,11 +119,13 @@ export function HeroWebGLCanvas() {
 
       const start = performance.now();
       const loop = (now: number) => {
-        mouse[0] += (targetMouse[0] - mouse[0]) * 0.06;
-        mouse[1] += (targetMouse[1] - mouse[1]) * 0.06;
-        program.uniforms.uTime.value = (now - start) * 0.001;
-        program.uniforms.uMouse.value = mouse;
-        renderer?.render({ scene: mesh });
+        if (!document.hidden) {
+          mouse[0] += (targetMouse[0] - mouse[0]) * 0.06;
+          mouse[1] += (targetMouse[1] - mouse[1]) * 0.06;
+          program.uniforms.uTime.value = (now - start) * 0.001;
+          program.uniforms.uMouse.value = mouse;
+          renderer?.render({ scene: mesh });
+        }
         rafId = window.requestAnimationFrame(loop);
       };
       rafId = window.requestAnimationFrame(loop);
@@ -141,10 +140,9 @@ export function HeroWebGLCanvas() {
         gl.getExtension("WEBGL_lose_context")?.loseContext();
       };
     } catch {
-      // Fallback cleanly to CSS background if WebGL context is unavailable
       return;
     }
-  }, []);
+  }, [skin]);
 
-  return <div ref={containerRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />;
+  return <div ref={containerRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />;
 }
