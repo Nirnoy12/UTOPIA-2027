@@ -18,7 +18,7 @@ interface LogoProps {
 
 /**
  * Unified <Logo /> placeholder slot backed strictly by BRAND_ASSETS (/data/brand.ts).
- * Renders an honest wordmark placeholder until the competition winner SVGs drop into /public/brand/.
+ * Uses semantic inline DOM text (no aria-label on bare <span> elements) for 100% ARIA compliance.
  */
 export function Logo({
   variant = "lockup",
@@ -40,7 +40,7 @@ export function Logo({
       : "text-ink";
 
   const mutedTextColor = isInkSurface
-    ? "text-ink-inverted/75"
+    ? "text-ink-inverted/80"
     : isAccentSurface
       ? "text-accent-ink/85"
       : "text-ink-muted";
@@ -72,7 +72,7 @@ export function Logo({
   if (variant === "monogram") {
     return (
       <span
-        aria-label={BRAND_ASSETS.placeholderAriaLabel}
+        title={BRAND_ASSETS.placeholderAriaLabel}
         className={cn(
           "relative inline-flex items-center justify-center rounded-sm border px-2 py-1 font-display text-sm font-extrabold tracking-[-0.04em]",
           isInkSurface
@@ -82,7 +82,8 @@ export function Logo({
         )}
         style={{ minWidth: BRAND_ASSETS.minWidthPx.monogram }}
       >
-        {BRAND_ASSETS.monogramText}
+        <span aria-hidden="true">{BRAND_ASSETS.monogramText}</span>
+        <span className="sr-only">{BRAND_ASSETS.placeholderAriaLabel}</span>
       </span>
     );
   }
@@ -90,7 +91,7 @@ export function Logo({
   if (variant === "wordmark") {
     return (
       <span
-        aria-label={BRAND_ASSETS.placeholderAriaLabel}
+        title={BRAND_ASSETS.placeholderAriaLabel}
         className={cn("inline-flex items-baseline gap-1.5 select-none", className)}
       >
         <span className={cn("font-display font-extrabold tracking-[-0.04em]", primaryTextColor)}>
@@ -105,7 +106,7 @@ export function Logo({
 
   return (
     <span
-      aria-label={BRAND_ASSETS.placeholderAriaLabel}
+      title={BRAND_ASSETS.placeholderAriaLabel}
       className={cn("inline-flex min-w-0 items-center gap-2.5 select-none", className)}
     >
       <Crest

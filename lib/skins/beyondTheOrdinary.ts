@@ -122,7 +122,7 @@ export const beyondTheOrdinarySkin: ThemeSkin = {
   },
   copy: {
     themeName: "Beyond The Ordinary",
-    themeBadge: "Shortlist Preview • Theme Announcing Soon",
+    themeBadge: "Theme TBD • Beyond Preview",
     heroEyebrow: "Annual College Cultural, Music & Dance Festival",
     subheadline:
       "A celebration of culture, art and expression — unexpected stage forms, bold collaborations, and original performances past the script.",

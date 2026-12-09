@@ -21,17 +21,17 @@ export const traditionMeetsTomorrowSkin: ThemeSkin = {
       h: 20,
       s: 18,
       l: 10,
-      mutedHsl: "hsl(22, 12%, 31%)",
-      subtleHsl: "hsl(24, 10%, 42%)",
+      mutedHsl: "hsl(22, 14%, 28%)",
+      subtleHsl: "hsl(24, 12%, 34%)",
       invertedHsl: "hsl(38, 42%, 94%)",
     },
     accent: {
       h: 8,
-      s: 76,
-      l: 43,
-      hoverHsl: "hsl(8, 80%, 37%)",
+      s: 80,
+      l: 37,
+      hoverHsl: "hsl(8, 84%, 32%)",
       onAccentHsl: "hsl(38, 45%, 97%)",
-      softHsla: "hsla(8, 76%, 43%, 0.11)",
+      softHsla: "hsla(8, 80%, 37%, 0.11)",
     },
     highlight: {
       h: 37,
@@ -122,7 +122,7 @@ export const traditionMeetsTomorrowSkin: ThemeSkin = {
   },
   copy: {
     themeName: "Tradition Meets Tomorrow",
-    themeBadge: "Default Skin • Theme Announcing Soon",
+    themeBadge: "Theme TBD • Tradition Preview",
     heroEyebrow: "Annual College Cultural, Music & Dance Festival",
     subheadline:
       "A celebration of culture, art and expression — hand-printed warmth meets live stage craft across forty-five visiting colleges.",

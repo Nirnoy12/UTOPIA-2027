@@ -38,10 +38,10 @@ export function Footer() {
           </div>
 
           <div className="space-y-3 md:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-highlight">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-highlight">
               Festival
-            </h3>
-            <ul className="space-y-2 text-sm text-ink-inverted/80">
+            </h2>
+            <ul className="space-y-2 text-sm text-ink-inverted/85">
               {SITE_CONFIG.navItems.slice(0, 4).map((item) => (
                 <li key={item.href}>
                   <TransitionLink href={item.href} className="transition-colors hover:text-highlight">
@@ -53,10 +53,10 @@ export function Footer() {
           </div>
 
           <div className="space-y-3 md:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-highlight">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-highlight">
               Connect
-            </h3>
-            <ul className="space-y-2 text-sm text-ink-inverted/80">
+            </h2>
+            <ul className="space-y-2 text-sm text-ink-inverted/85">
               {SITE_CONFIG.navItems.slice(4).map((item) => (
                 <li key={item.href}>
                   <TransitionLink href={item.href} className="transition-colors hover:text-highlight">
@@ -80,10 +80,10 @@ export function Footer() {
           </div>
 
           <div className="space-y-4 md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-highlight">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-highlight">
               Partner With Us
-            </h3>
-            <p className="text-sm leading-relaxed text-ink-inverted/80">
+            </h2>
+            <p className="text-sm leading-relaxed text-ink-inverted/85">
               Support student music, dance, and cultural stages while putting your brand across campus.
             </p>
             <a
@@ -97,7 +97,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-ink-inverted/15 pt-6 text-xs text-ink-inverted/70 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-ink-inverted/20 pt-6 text-xs text-ink-inverted/85 sm:flex-row sm:items-center">
           <p>© 2027 {SITE_CONFIG.name}. Placeholder build prior to theme reveal.</p>
           <p>{SITE_CONFIG.contactEmail}</p>
         </div>

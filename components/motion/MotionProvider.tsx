@@ -21,7 +21,6 @@ import { SITE_CONFIG } from "@/data/site";
 import {
   audioEngine,
   beatClock,
-  BeatSnapshot,
   MOTION_TOKENS,
   sceneTransition,
   useDeviceCapabilities,
@@ -52,7 +51,6 @@ interface MotionContextValue {
   enterWithSound: () => Promise<void>;
   enterWithoutSound: () => void;
   toggleSound: () => Promise<void>;
-  beatSnapshot: BeatSnapshot;
   navigateWithTransition: (href: string) => void;
   isTransitioning: boolean;
   layers: MotionLayersState;
@@ -66,7 +64,6 @@ const MotionContext = createContext<MotionContextValue>({
   enterWithSound: async () => {},
   enterWithoutSound: () => {},
   toggleSound: async () => {},
-  beatSnapshot: beatClock.getSnapshot(),
   navigateWithTransition: () => {},
   isTransitioning: false,
   layers: DEFAULT_LAYERS,
@@ -94,7 +91,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   const [preloaderDone, setPreloaderDoneState] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [beatSnapshot, setBeatSnapshot] = useState<BeatSnapshot>(() => beatClock.getSnapshot());
   const [curtainPhase, setCurtainPhase] = useState<"idle" | "entering" | "leaving">("idle");
   const [navDirection, setNavDirection] = useState<"forward" | "back">("forward");
   const [layers, setLayers] = useState<MotionLayersState>(DEFAULT_LAYERS);
@@ -115,6 +111,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Configure & run BeatClock synced to active ThemeSkin tempo + capability tier
+  // NOTE: Audio ticks subscribe without calling React setState on rAF frames (zero root re-renders)
   useEffect(() => {
     beatClock.configure({
       bpm: skin.motion.beatClock.bpm,
@@ -124,9 +121,10 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       lowEnd: isLowEnd,
     });
 
+    if (!soundEnabled) return;
+
     const unsub = beatClock.subscribe((snap) => {
-      setBeatSnapshot(snap);
-      if (soundEnabled && !snap.paused && !snap.degraded && snap.beat !== lastSoundBeatRef.current) {
+      if (!snap.paused && !snap.degraded && snap.beat !== lastSoundBeatRef.current) {
         lastSoundBeatRef.current = snap.beat;
         audioEngine.triggerBeatTick(snap.isSam, snap.isAccent);
       }
@@ -305,7 +303,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       enterWithSound,
       enterWithoutSound,
       toggleSound,
-      beatSnapshot,
       navigateWithTransition,
       isTransitioning: curtainPhase !== "idle",
       layers,
@@ -318,7 +315,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       enterWithSound,
       enterWithoutSound,
       toggleSound,
-      beatSnapshot,
       navigateWithTransition,
       curtainPhase,
       layers,

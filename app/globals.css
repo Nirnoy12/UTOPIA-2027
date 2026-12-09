@@ -22,15 +22,15 @@
   --ink-h: 20;
   --ink-s: 18%;
   --color-text: hsl(var(--ink-h), var(--ink-s), 10%);
-  --color-text-muted: hsl(22, 12%, 31%);
-  --color-text-subtle: hsl(24, 10%, 42%);
+  --color-text-muted: hsl(22, 14%, 28%);
+  --color-text-subtle: hsl(24, 12%, 34%);
   --color-ink-inverted: hsl(38, 42%, 94%);
 
   --accent-h: 8;
-  --accent-s: 76%;
-  --accent-l: 43%;
+  --accent-s: 80%;
+  --accent-l: 37%;
   --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --color-accent-hover: hsl(var(--accent-h), 80%, 37%);
+  --color-accent-hover: hsl(var(--accent-h), 84%, 32%);
   --color-accent-ink: hsl(38, 45%, 97%);
   --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.11);
 

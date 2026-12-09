@@ -31,7 +31,8 @@ export function splitReveal(
   const split = new SplitType(el, { types: opts?.types ?? "lines,words" });
   split.lines?.forEach((line) => {
     line.style.overflow = "hidden";
-    line.style.paddingBottom = "0.06em";
+    line.style.paddingBottom = "0.08em";
+    line.style.paddingRight = "0.06em";
   });
 
   const nodes = split.words && split.words.length > 0 ? split.words : split.lines ?? [];
@@ -205,32 +206,31 @@ export function inkSpread(target: gsap.TweenTarget, origin = "50% 50%", duration
   return clipPathReveal(target, "circle", { origin, duration, ease: NAMED_EASINGS.inkSpread.gsap });
 }
 
-/** Woodblock stamp thud: anticipation -> rapid strike -> contact micro-settle */
+/** Woodblock stamp thud: anticipation -> rapid strike -> contact micro-settle (zero hidden opacity) */
 export function stampLand(target: gsap.TweenTarget, delay = 0) {
   const tl = gsap.timeline({ delay });
   tl.fromTo(
     target,
-    { scale: 1.18, y: -6, opacity: 0 },
+    { scale: 1.07, y: -4 },
     {
       scale: 0.985,
       y: 1,
-      opacity: 1,
-      duration: 0.22,
+      duration: 0.18,
       ease: NAMED_EASINGS.press.gsap,
     }
   )
     .to(target, {
       x: 1.5,
-      duration: 0.045,
+      duration: 0.04,
       ease: "power1.inOut",
     })
     .to(target, {
       scale: 1,
       x: 0,
       y: 0,
-      duration: 0.14,
+      duration: 0.13,
       ease: NAMED_EASINGS.settle.gsap,
-      clearProps: "transform,opacity",
+      clearProps: "transform",
     });
   return tl;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useMotionSystem } from "@/components/motion/MotionProvider";
+import { useBeatClock } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface TimeLeft {
@@ -22,7 +22,7 @@ function computeTimeLeft(targetMs: number): TimeLeft {
 }
 
 export function CountdownTimer({ targetISO }: { targetISO: string }) {
-  const { beatSnapshot } = useMotionSystem();
+  const beatSnapshot = useBeatClock("accent");
   const targetMs = new Date(targetISO).getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 

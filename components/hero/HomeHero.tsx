@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUpRight, Calendar, MapPin, Sparkles } from "lucide-react";
@@ -22,6 +22,7 @@ import {
   stampLand,
   strokeDraw,
   tickerWithVelocity,
+  useBeatClock,
   useDeviceCapabilities,
 } from "@/lib/motion";
 
@@ -45,7 +46,8 @@ export function HomeHero() {
   const marqueeTrackRef = useRef<HTMLDivElement>(null);
   const statRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
-  const { preloaderDone, beatSnapshot, layers } = useMotionSystem();
+  const { preloaderDone, layers } = useMotionSystem();
+  const beatSnapshot = useBeatClock("beat");
   const { skin } = useSkin();
   const {
     isDesktopPointer,
@@ -53,6 +55,17 @@ export function HomeHero() {
     enableWebGL,
     capabilityTier,
   } = useDeviceCapabilities();
+  const [idleWebGLReady, setIdleWebGLReady] = useState(false);
+
+  // Defer WebGL shader setup until preloader closes & main thread hits idle
+  useEffect(() => {
+    if (!preloaderDone || !enableWebGL || !layers.webgl || capabilityTier !== "high") {
+      setIdleWebGLReady(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setIdleWebGLReady(true), 250);
+    return () => window.clearTimeout(timer);
+  }, [preloaderDone, enableWebGL, layers.webgl, capabilityTier]);
 
   const Divider = skin.motifs.Divider;
   const CornerFrame = skin.motifs.CornerFrame;
@@ -89,18 +102,18 @@ export function HomeHero() {
       const tl = gsap.timeline({ defaults: { ease: skin.motion.easings.gsapSettle } });
 
       if (posterCardRef.current) {
-        // Restrained Rack Focus & Slow Push-In settle on artwork card
+        // Crisp optical rack-focus & push-in settle (subtle 1.5px -> 0, zero murky fuzz)
         tl.fromTo(
           posterCardRef.current,
-          { scale: 1.035, filter: "blur(4px)" },
+          { scale: 1.028, filter: "blur(1.5px)" },
           {
             scale: 1,
             filter: "blur(0px)",
-            duration: skin.motion.durations.base,
+            duration: 0.34,
             ease: skin.motion.easings.gsapPress,
             clearProps: "filter,transform",
           },
-          0.08
+          0.02
         );
       }
 
@@ -109,10 +122,10 @@ export function HomeHero() {
         {
           y: MOTION_TOKENS.distances.revealDesktopY,
           duration: skin.motion.durations.base,
-          stagger: 0.05,
+          stagger: 0.045,
           clearProps: "transform",
         },
-        0.12
+        0.04
       );
 
       // Idle living rotation on motif ring when Ambient Idle layer is active
@@ -127,7 +140,7 @@ export function HomeHero() {
         });
       }
 
-      const stampTl = ctaStampRef.current ? stampLand(ctaStampRef.current, 0.22) : null;
+      const stampTl = ctaStampRef.current ? stampLand(ctaStampRef.current, 0.05) : null;
 
       return () => {
         tl.kill();
@@ -210,7 +223,7 @@ export function HomeHero() {
     return () => cleanups.forEach((fn) => fn());
   }, [isDesktopPointer, prefersReducedMotion, layers.parallax]);
 
-  const showWebGL = enableWebGL && layers.webgl && capabilityTier === "high";
+  const showWebGL = idleWebGLReady && enableWebGL && layers.webgl && capabilityTier === "high";
 
   return (
     <section
@@ -242,13 +255,13 @@ export function HomeHero() {
         </p>
       </aside>
 
-      <div className="relative z-10 mx-auto max-w-container px-4 pb-10 pt-5 sm:px-6 sm:pb-12 sm:pt-7 lg:px-10 lg:pb-12 lg:pt-8">
+      <div className="relative z-10 mx-auto max-w-container px-4 pb-10 pt-4 sm:px-6 sm:pb-12 sm:pt-6 lg:px-10 lg:pb-12 lg:pt-8">
         {/* Hairline Running Header + Live Taal Beat Indicator (100% readable muted) */}
-        <div className="hero-reveal-item hero-mobile-item flex flex-wrap items-center justify-between gap-2 border-b border-border-strong pb-3.5 sm:pb-4">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="hero-reveal-item hero-mobile-item flex flex-wrap items-center justify-between gap-1.5 border-b border-border-strong pb-3 sm:gap-2 sm:pb-4">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <Badge variant="accent" className="px-2.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-[11px]">
               <Calendar className="h-3 w-3" aria-hidden="true" />
-              {SITE_CONFIG.dateLabel} • Tentative
+              20 Jan 2027 • Tentative
             </Badge>
             <Badge variant="outline" className="px-2.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-[11px]">
               <MapPin className="h-3 w-3 text-accent" aria-hidden="true" />
@@ -301,21 +314,21 @@ export function HomeHero() {
               </div>
             </div>
 
-            <div className="hero-reveal-item hero-mobile-item flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-subtle">
-              <span>{BRAND_ASSETS.placeholderNotice}</span>
-            </div>
-
             <h1
               ref={headlineRef}
               aria-label={SITE_CONFIG.name}
-              className="font-display text-[clamp(3.65rem,13vw,8.75rem)] font-extrabold text-ink"
+              className="font-display font-extrabold text-ink"
               style={{
+                fontSize:
+                  skin.id === "beyond-the-ordinary"
+                    ? "clamp(2.85rem, 8.2vw, 6.2rem)"
+                    : "clamp(3.45rem, 11.8vw, 8.35rem)",
                 lineHeight: skin.fonts.displayLeading,
                 letterSpacing: skin.fonts.displayTracking,
               }}
             >
               <span className="block">{BRAND_ASSETS.wordmarkPrimary}</span>
-              <span className="block pl-[9vw] text-accent sm:pl-[6vw] lg:pl-[4.5rem]">
+              <span className="block pl-[8vw] text-accent sm:pl-[6vw] lg:pl-[4.5rem]">
                 {BRAND_ASSETS.wordmarkYear}
               </span>
             </h1>

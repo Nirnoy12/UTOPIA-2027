@@ -7,7 +7,7 @@ import { Activity, Pause, Play, SlidersHorizontal, X } from "lucide-react";
 import { MotionLayersState, useMotionSystem } from "@/components/motion/MotionProvider";
 import { useSkin } from "@/components/skins/SkinProvider";
 import { ENV } from "@/lib/env";
-import { beatClock, NAMED_EASINGS } from "@/lib/motion";
+import { beatClock, NAMED_EASINGS, useBeatClock } from "@/lib/motion";
 
 const LAYER_LABELS: Array<{ key: keyof MotionLayersState; label: string }> = [
   { key: "grain", label: "Paper Grain" },
@@ -26,7 +26,8 @@ export function MotionDebugHUD() {
     ENV.enableThemeSwitcher;
 
   const { skin } = useSkin();
-  const { beatSnapshot, layers, toggleLayer, soundEnabled, toggleSound } = useMotionSystem();
+  const { layers, toggleLayer, soundEnabled, toggleSound } = useMotionSystem();
+  const beatSnapshot = useBeatClock(debugQuery ? "beat" : "accent");
 
   const [openCurves, setOpenCurves] = useState(false);
   const [minimized, setMinimized] = useState(false);
@@ -119,7 +120,7 @@ export function MotionDebugHUD() {
   return (
     <aside
       aria-label="Motion Director Debug HUD"
-      className="fixed bottom-4 left-4 z-[85] w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-ink bg-surface-elevated p-3.5 text-xs text-ink shadow-elev-4"
+      className="fixed bottom-3 left-3 z-[85] w-[min(20.5rem,calc(100vw-1.5rem))] rounded-lg border border-ink bg-surface-elevated p-3 text-xs text-ink shadow-elev-4"
     >
       <div className="flex items-center justify-between border-b border-border pb-2">
         <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">

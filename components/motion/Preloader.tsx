@@ -75,11 +75,11 @@ export function Preloader() {
         finishOverlay();
       }, 2);
 
-      // Hard failsafe guarantee so BeatClock never delays overlay clearance
+      // Fast failsafe guarantee so cold open completes swiftly (~<=1.3s total mobile)
       window.setTimeout(() => {
         cancelBeatWait();
         finishOverlay();
-      }, 420);
+      }, tier === "desktop" ? 240 : 120);
     },
     [enterWithSound, enterWithoutSound, prefersReducedMotion, setPreloaderDone, skin, tier]
   );
@@ -103,11 +103,11 @@ export function Preloader() {
       return;
     }
 
-    const loadDur = tier === "desktop" ? 1.05 : 0.62;
+    const loadDur = tier === "desktop" ? 0.68 : 0.38;
     const strokePaths = overlay.querySelectorAll<SVGGeometryElement>(".preloader-draw");
     const drawTween = strokeDraw(strokePaths, {
       duration: loadDur * 0.85,
-      stagger: 0.02,
+      stagger: 0.015,
       ease: skin.motion.easings.gsapPress,
     });
 
@@ -161,13 +161,13 @@ export function Preloader() {
     };
   }, [hydrated, preloaderDone, prefersReducedMotion, skin, tier]);
 
-  // Phase 2: Entry Gate Auto-Continue failsafe (~1.45s after 100% if user doesn't hover/focus)
+  // Phase 2: Entry Gate Auto-Continue failsafe (~0.75s desktop / ~0.42s mobile if user doesn't hover/focus)
   useEffect(() => {
     if (!assetsReady || gateInteracted || hasExitedRef.current) return;
 
     autoLiftRef.current = window.setTimeout(() => {
       exitWithMatchCut(false);
-    }, tier === "desktop" ? 1450 : 950);
+    }, tier === "desktop" ? 760 : 420);
 
     return () => {
       if (autoLiftRef.current) window.clearTimeout(autoLiftRef.current);

@@ -9,12 +9,13 @@ import { useMotionSystem } from "@/components/motion/MotionProvider";
 import { Button } from "@/components/ui/Button";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
-import { MOTION_TOKENS } from "@/lib/motion";
+import { MOTION_TOKENS, useBeatClock } from "@/lib/motion";
 import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { soundEnabled, toggleSound, beatSnapshot } = useMotionSystem();
+  const { soundEnabled, toggleSound } = useMotionSystem();
+  const beatSnapshot = useBeatClock("accent");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
 
@@ -57,7 +58,7 @@ export function Navbar() {
           >
             <Logo
               variant="compact"
-              subtitle={`${SITE_CONFIG.dateLabel} • Tentative`}
+              subtitle="20 Jan 2027 (TBD)"
               className="min-w-0"
             />
           </TransitionLink>
@@ -96,7 +97,7 @@ export function Navbar() {
               type="button"
               onClick={() => void toggleSound()}
               aria-pressed={soundEnabled}
-              aria-label={soundEnabled ? "Mute festival audio" : "Enable festival audio"}
+              aria-label={soundEnabled ? "Sound On, click to mute audio" : "Sound Off, click to enable audio"}
               className={cn(
                 "inline-flex h-9 items-center gap-1.5 rounded-pill border border-ink px-3 text-xs font-medium transition-colors",
                 soundEnabled
@@ -140,7 +141,7 @@ export function Navbar() {
               type="button"
               onClick={() => void toggleSound()}
               aria-pressed={soundEnabled}
-              aria-label={soundEnabled ? "Mute festival audio" : "Enable festival audio"}
+              aria-label={soundEnabled ? "Sound On, click to mute audio" : "Sound Off, click to enable audio"}
               className={cn(
                 "inline-flex h-9 w-9 items-center justify-center rounded-pill border border-ink shadow-[2px_2px_0_var(--color-text)] transition-colors active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
                 soundEnabled ? "bg-highlight text-highlight-ink" : "bg-surface-elevated text-ink"
