@@ -1,33 +1,22 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Figtree, Fraunces } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Preloader } from "@/components/motion/Preloader";
 import { ThemeRuntime } from "@/components/motion/ThemeRuntime";
-import { SITE_CONFIG } from "@/data/site";
+import { SkinProvider } from "@/components/skins/SkinProvider";
+import { ACTIVE_SKIN_ID, SITE_CONFIG } from "@/data/site";
 import { ENV } from "@/lib/env";
+import { getSkinById } from "@/lib/skins";
+import { SKIN_FONT_CLASSES } from "@/lib/skins/fonts";
 import "./globals.css";
 
-// Max 2 font families, <= 3 weights each: Fraunces (cultural woodblock display) + Figtree (UI/body)
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sans",
-  display: "swap",
-});
+const defaultSkin = getSkinById(ACTIVE_SKIN_ID);
 
 export const viewport: Viewport = {
-  themeColor: "#F6EFE2",
+  themeColor: defaultSkin.palette.canvas.themeColorHex,
   width: "device-width",
   initialScale: 1,
 };
@@ -84,8 +73,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme={ENV.themePreset}
-      className={`${fraunces.variable} ${figtree.variable}`}
+      data-theme={defaultSkin.id}
+      data-skin={defaultSkin.id}
+      className={SKIN_FONT_CLASSES}
     >
       <body className="relative min-h-screen bg-bg text-ink antialiased">
         <script
@@ -93,30 +83,33 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
         />
 
-        {/* Subtle cotton-paper risograph texture across viewport */}
+        {/* Subtle paper/canvas grain overlay driven by active skin opacity */}
         <div
           aria-hidden="true"
-          className="paper-grain-overlay pointer-events-none fixed inset-0 z-[95] opacity-[0.045] mix-blend-multiply"
+          className="paper-grain-overlay pointer-events-none fixed inset-0 z-[95] mix-blend-multiply"
+          style={{ opacity: "var(--grain-opacity, 0.045)" }}
         />
 
-        <MotionProvider>
-          <Suspense fallback={null}>
-            <ThemeRuntime />
-          </Suspense>
-          <Preloader />
-          <CustomCursor />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-accent-ink"
-          >
-            Skip to main content
-          </a>
-          <Navbar />
-          <main id="main-content" className="min-h-[calc(100vh-var(--nav-height))]">
-            {children}
-          </main>
-          <Footer />
-        </MotionProvider>
+        <SkinProvider>
+          <MotionProvider>
+            <Suspense fallback={null}>
+              <ThemeRuntime />
+            </Suspense>
+            <Preloader />
+            <CustomCursor />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-accent-ink"
+            >
+              Skip to main content
+            </a>
+            <Navbar />
+            <main id="main-content" className="min-h-[calc(100vh-var(--nav-height))]">
+              {children}
+            </main>
+            <Footer />
+          </MotionProvider>
+        </SkinProvider>
       </body>
     </html>
   );

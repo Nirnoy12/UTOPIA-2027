@@ -72,7 +72,7 @@ export function ImageWithText({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at 35% 75%, hsla(240, 10%, 4%, 0.9) 0%, hsla(240, 10%, 4%, 0.55) 55%, hsla(240, 10%, 4%, 0.2) 100%)",
+              "radial-gradient(ellipse at 35% 75%, hsla(20, 18%, 10%, 0.78) 0%, hsla(20, 18%, 10%, 0.44) 55%, hsla(20, 18%, 10%, 0.14) 100%)",
           }}
         />
       )}
@@ -86,15 +86,19 @@ export function ImageWithText({
         )}
       >
         {variant === "box" ? (
-          <div className="rounded-md border border-border-strong bg-bg/90 p-4 shadow-elev-2">
+          <div className="rounded-md border border-border-strong bg-bg/92 p-4 shadow-elev-2">
             {children}
           </div>
         ) : variant === "blur" ? (
-          <div className="rounded-md border border-border-strong bg-bg/75 p-4 shadow-elev-2 backdrop-blur-md">
+          <div className="rounded-md border border-border-strong bg-bg/80 p-4 shadow-elev-2 backdrop-blur-md">
+            {children}
+          </div>
+        ) : variant === "scrim" ? (
+          <div className="text-ink-inverted [text-shadow:0_2px_10px_hsla(20,18%,8%,0.55)]">
             {children}
           </div>
         ) : (
-          <div className="[text-shadow:0_2px_10px_rgba(0,0,0,0.75)]">{children}</div>
+          <div>{children}</div>
         )}
       </div>
     </div>

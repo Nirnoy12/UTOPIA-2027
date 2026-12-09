@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   UTOPIA 2027 — HERITAGE MODERN & CULTURAL PRESETS (HSL, 60-30-10 + Highlight)
-   Default: Direction B (heritage-press) — Cotton Paper, Lampblack Ink,
-   Vermilion Accent & Sparse Marigold Youth Highlight.
+   UTOPIA 2027 — 5-THEME SHORTLIST SKINS (HSL, Max 3 Core Colors + Grain)
+   Default Skin: tradition-meets-tomorrow (Heritage Modern + Tomorrow Layer)
+   Runtime updates sync automatically from /lib/skins/index.ts.
    ========================================================================== */
 :root,
-[data-theme="heritage-press"] {
-  /* 60% Warm Unbleached Cotton Paper */
+[data-theme="tradition-meets-tomorrow"],
+[data-skin="tradition-meets-tomorrow"] {
   --paper-h: 38;
   --paper-s: 42%;
   --color-bg: hsl(var(--paper-h), var(--paper-s), 94%);
@@ -19,7 +19,6 @@
   --color-border: hsl(30, 18%, 78%);
   --color-border-strong: hsl(24, 18%, 54%);
 
-  /* 30% Lampblack Print Ink (WCAG AAA on cotton paper) */
   --ink-h: 20;
   --ink-s: 18%;
   --color-text: hsl(var(--ink-h), var(--ink-s), 10%);
@@ -27,7 +26,6 @@
   --color-text-subtle: hsl(24, 10%, 42%);
   --color-ink-inverted: hsl(38, 42%, 94%);
 
-  /* 10% Vermilion Print Accent */
   --accent-h: 8;
   --accent-s: 76%;
   --accent-l: 43%;
@@ -36,81 +34,163 @@
   --color-accent-ink: hsl(38, 45%, 97%);
   --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.11);
 
-  /* Sparse Youthful Marigold Highlight (tickets, stamps, highlights) */
   --highlight-h: 37;
   --highlight-s: 92%;
   --highlight-l: 52%;
   --color-highlight: hsl(var(--highlight-h), var(--highlight-s), var(--highlight-l));
   --color-highlight-soft: hsla(var(--highlight-h), var(--highlight-s), var(--highlight-l), 0.22);
   --color-highlight-ink: hsl(20, 22%, 10%);
+  --grain-opacity: 0.045;
+  --font-display: var(--font-display-tradition);
+  --font-sans: var(--font-sans-tradition);
 }
 
-[data-theme="folk-canvas"] {
-  /* Direction A: Khadi Ivory + Raw Indigo Ink + Fired Terracotta */
-  --paper-h: 42;
-  --paper-s: 46%;
-  --color-bg: hsl(var(--paper-h), var(--paper-s), 95%);
-  --color-surface: hsl(40, 34%, 90%);
-  --color-surface-elevated: hsl(42, 50%, 98%);
+[data-theme="beyond-the-ordinary"],
+[data-skin="beyond-the-ordinary"] {
+  --paper-h: 40;
+  --paper-s: 22%;
+  --color-bg: hsl(var(--paper-h), var(--paper-s), 93%);
+  --color-surface: hsl(38, 18%, 88%);
+  --color-surface-elevated: hsl(40, 26%, 97%);
 
-  --color-border: hsl(36, 20%, 78%);
-  --color-border-strong: hsl(222, 22%, 52%);
+  --color-border: hsl(36, 12%, 75%);
+  --color-border-strong: hsl(220, 14%, 46%);
 
-  --ink-h: 222;
-  --ink-s: 46%;
-  --color-text: hsl(var(--ink-h), var(--ink-s), 16%);
-  --color-text-muted: hsl(222, 24%, 34%);
-  --color-text-subtle: hsl(222, 18%, 45%);
-  --color-ink-inverted: hsl(42, 46%, 95%);
+  --ink-h: 220;
+  --ink-s: 12%;
+  --color-text: hsl(var(--ink-h), var(--ink-s), 11%);
+  --color-text-muted: hsl(220, 10%, 31%);
+  --color-text-subtle: hsl(220, 8%, 44%);
+  --color-ink-inverted: hsl(40, 22%, 94%);
 
-  --accent-h: 16;
-  --accent-s: 68%;
-  --accent-l: 45%;
+  --accent-h: 226;
+  --accent-s: 86%;
+  --accent-l: 44%;
   --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --color-accent-hover: hsl(var(--accent-h), 74%, 39%);
-  --color-accent-ink: hsl(42, 50%, 98%);
-  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+  --color-accent-hover: hsl(226, 88%, 38%);
+  --color-accent-ink: hsl(40, 25%, 98%);
+  --color-accent-soft: hsla(226, 86%, 44%, 0.11);
 
   --highlight-h: 42;
   --highlight-s: 88%;
   --highlight-l: 54%;
   --color-highlight: hsl(var(--highlight-h), var(--highlight-s), var(--highlight-l));
-  --color-highlight-soft: hsla(var(--highlight-h), var(--highlight-s), var(--highlight-l), 0.24);
-  --color-highlight-ink: hsl(222, 46%, 14%);
+  --color-highlight-soft: hsla(42, 88%, 54%, 0.22);
+  --color-highlight-ink: hsl(220, 14%, 11%);
+  --grain-opacity: 0.032;
+  --font-display: var(--font-display-beyond);
+  --font-sans: var(--font-sans-jakarta);
 }
 
-[data-theme="festival-bazaar"] {
-  /* Direction C: Chalk Cream + Plum Charcoal + Peacock Teal & Marigold */
-  --paper-h: 48;
-  --paper-s: 52%;
+[data-theme="echoes-of-euphoria"],
+[data-skin="echoes-of-euphoria"] {
+  --paper-h: 32;
+  --paper-s: 60%;
   --color-bg: hsl(var(--paper-h), var(--paper-s), 95%);
-  --color-surface: hsl(44, 38%, 90%);
-  --color-surface-elevated: hsl(48, 58%, 98%);
+  --color-surface: hsl(30, 48%, 90%);
+  --color-surface-elevated: hsl(32, 65%, 98%);
 
-  --color-border: hsl(40, 22%, 77%);
-  --color-border-strong: hsl(268, 16%, 54%);
+  --color-border: hsl(24, 28%, 79%);
+  --color-border-strong: hsl(18, 22%, 52%);
 
-  --ink-h: 268;
-  --ink-s: 22%;
-  --color-text: hsl(var(--ink-h), var(--ink-s), 14%);
-  --color-text-muted: hsl(268, 14%, 33%);
-  --color-text-subtle: hsl(268, 10%, 44%);
-  --color-ink-inverted: hsl(48, 52%, 95%);
+  --ink-h: 14;
+  --ink-s: 28%;
+  --color-text: hsl(var(--ink-h), var(--ink-s), 15%);
+  --color-text-muted: hsl(16, 18%, 32%);
+  --color-text-subtle: hsl(16, 14%, 44%);
+  --color-ink-inverted: hsl(32, 60%, 96%);
 
-  --accent-h: 190;
-  --accent-s: 76%;
-  --accent-l: 27%;
+  --accent-h: 350;
+  --accent-s: 82%;
+  --accent-l: 48%;
   --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --color-accent-hover: hsl(var(--accent-h), 80%, 22%);
-  --color-accent-ink: hsl(48, 55%, 97%);
-  --color-accent-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+  --color-accent-hover: hsl(350, 86%, 41%);
+  --color-accent-ink: hsl(32, 60%, 98%);
+  --color-accent-soft: hsla(350, 82%, 48%, 0.11);
 
-  --highlight-h: 35;
-  --highlight-s: 94%;
-  --highlight-l: 52%;
+  --highlight-h: 38;
+  --highlight-s: 95%;
+  --highlight-l: 56%;
   --color-highlight: hsl(var(--highlight-h), var(--highlight-s), var(--highlight-l));
-  --color-highlight-soft: hsla(var(--highlight-h), var(--highlight-s), var(--highlight-l), 0.24);
-  --color-highlight-ink: hsl(268, 22%, 12%);
+  --color-highlight-soft: hsla(38, 95%, 56%, 0.24);
+  --color-highlight-ink: hsl(14, 28%, 14%);
+  --grain-opacity: 0.03;
+  --font-display: var(--font-display-euphoria);
+  --font-sans: var(--font-sans-dm);
+}
+
+[data-theme="retro-reimagined"],
+[data-skin="retro-reimagined"] {
+  --paper-h: 43;
+  --paper-s: 52%;
+  --color-bg: hsl(var(--paper-h), var(--paper-s), 91%);
+  --color-surface: hsl(40, 42%, 85%);
+  --color-surface-elevated: hsl(44, 58%, 95%);
+
+  --color-border: hsl(34, 24%, 71%);
+  --color-border-strong: hsl(24, 24%, 44%);
+
+  --ink-h: 24;
+  --ink-s: 24%;
+  --color-text: hsl(var(--ink-h), var(--ink-s), 13%);
+  --color-text-muted: hsl(24, 16%, 30%);
+  --color-text-subtle: hsl(24, 14%, 42%);
+  --color-ink-inverted: hsl(43, 52%, 91%);
+
+  --accent-h: 18;
+  --accent-s: 84%;
+  --accent-l: 44%;
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-hover: hsl(18, 86%, 38%);
+  --color-accent-ink: hsl(44, 58%, 97%);
+  --color-accent-soft: hsla(18, 84%, 44%, 0.13);
+
+  --highlight-h: 45;
+  --highlight-s: 90%;
+  --highlight-l: 50%;
+  --color-highlight: hsl(var(--highlight-h), var(--highlight-s), var(--highlight-l));
+  --color-highlight-soft: hsla(45, 90%, 50%, 0.24);
+  --color-highlight-ink: hsl(24, 26%, 12%);
+  --grain-opacity: 0.052;
+  --font-display: var(--font-display-retro);
+  --font-sans: var(--font-sans-work);
+}
+
+[data-theme="a-symphony-of-dreams"],
+[data-skin="a-symphony-of-dreams"] {
+  --paper-h: 42;
+  --paper-s: 32%;
+  --color-bg: hsl(var(--paper-h), var(--paper-s), 95%);
+  --color-surface: hsl(40, 26%, 90%);
+  --color-surface-elevated: hsl(42, 38%, 98%);
+
+  --color-border: hsl(36, 18%, 79%);
+  --color-border-strong: hsl(236, 22%, 52%);
+
+  --ink-h: 236;
+  --ink-s: 48%;
+  --color-text: hsl(var(--ink-h), var(--ink-s), 17%);
+  --color-text-muted: hsl(236, 28%, 35%);
+  --color-text-subtle: hsl(236, 18%, 46%);
+  --color-ink-inverted: hsl(42, 32%, 95%);
+
+  --accent-h: 35;
+  --accent-s: 86%;
+  --accent-l: 43%;
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-hover: hsl(35, 88%, 37%);
+  --color-accent-ink: hsl(236, 48%, 12%);
+  --color-accent-soft: hsla(35, 86%, 43%, 0.13);
+
+  --highlight-h: 42;
+  --highlight-s: 92%;
+  --highlight-l: 54%;
+  --color-highlight: hsl(var(--highlight-h), var(--highlight-s), var(--highlight-l));
+  --color-highlight-soft: hsla(42, 92%, 54%, 0.22);
+  --color-highlight-ink: hsl(236, 48%, 14%);
+  --grain-opacity: 0.03;
+  --font-display: var(--font-display-symphony);
+  --font-sans: var(--font-sans-jakarta);
 }
 
 :root {

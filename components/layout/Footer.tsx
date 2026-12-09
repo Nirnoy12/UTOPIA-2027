@@ -1,30 +1,31 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
-import { ChhapaBorder, FestivalSeal } from "@/components/motifs/FestivalMotifs";
+import { Logo } from "@/components/brand/Logo";
+import { useSkin } from "@/components/skins/SkinProvider";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
 import { EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 export function Footer() {
+  const { skin } = useSkin();
+  const Divider = skin.motifs.Divider;
+
   return (
     <footer className="bg-ink text-ink-inverted pb-24 pt-0 lg:pb-16">
-      <ChhapaBorder className="text-highlight/70" />
+      <Divider className="text-highlight/70" />
 
       <div className="mx-auto max-w-container px-4 pt-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-5">
-            <div className="flex items-center gap-3">
-              <FestivalSeal label={SITE_CONFIG.shortMark} className="h-11 w-11 text-ink-inverted" />
-              <div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-ink-inverted">
-                  {SITE_CONFIG.name}
-                </h2>
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-highlight">
-                  {SITE_CONFIG.themeStatus}
-                </p>
-              </div>
-            </div>
+            <Logo
+              variant="lockup"
+              surface="ink"
+              subtitle={SITE_CONFIG.themeStatus}
+              showPlaceholderTag
+            />
             <p className="max-w-sm text-sm leading-relaxed text-ink-inverted/80">
-              {SITE_CONFIG.tagline}
+              {skin.tagline || SITE_CONFIG.tagline}
             </p>
             <div className="flex flex-wrap gap-2 text-xs font-medium text-ink-inverted/85">
               <span className="rounded-pill border border-ink-inverted/25 px-3 py-1">

@@ -1,22 +1,24 @@
-export type ThemePresetId = "heritage-press" | "folk-canvas" | "festival-bazaar";
+import type { ThemeSkinId } from "@/lib/skins/contract";
 
-const VALID_PRESETS: ThemePresetId[] = [
-  "heritage-press",
-  "folk-canvas",
-  "festival-bazaar",
+const VALID_SKIN_IDS: ThemeSkinId[] = [
+  "tradition-meets-tomorrow",
+  "beyond-the-ordinary",
+  "echoes-of-euphoria",
+  "retro-reimagined",
+  "a-symphony-of-dreams",
 ];
 
-function normalizePreset(raw?: string): ThemePresetId {
-  if (raw && VALID_PRESETS.includes(raw as ThemePresetId)) {
-    return raw as ThemePresetId;
+function normalizeSkinId(raw?: string): ThemeSkinId {
+  if (raw && VALID_SKIN_IDS.includes(raw as ThemeSkinId)) {
+    return raw as ThemeSkinId;
   }
-  return "heritage-press";
+  return "tradition-meets-tomorrow";
 }
 
 export const ENV = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://utopia-2027.vercel.app",
   sponsorFormUrl: process.env.NEXT_PUBLIC_SPONSOR_FORM_URL || "https://forms.gle/REPLACE_ME",
-  themePreset: normalizePreset(process.env.NEXT_PUBLIC_THEME_PRESET),
+  themePreset: normalizeSkinId(process.env.NEXT_PUBLIC_THEME_PRESET),
   enableThemeSwitcher: process.env.NEXT_PUBLIC_ENABLE_THEME_SWITCHER === "true",
   enableAnalytics: process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true",
 } as const;

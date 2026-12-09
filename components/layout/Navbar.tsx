@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { FestivalSeal } from "@/components/motifs/FestivalMotifs";
+import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
@@ -48,26 +48,16 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-[60] h-[var(--nav-height)] w-full border-b border-ink/20 bg-bg">
         <div className="mx-auto flex h-full max-w-container items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          {/* Heritage Press Wordmark */}
+          {/* Unified Brand Logo Slot (Placeholder until logo competition concludes) */}
           <TransitionLink
             href="/"
-            className="group flex min-w-0 items-center gap-2.5 rounded-sm focus-visible:outline-accent"
+            className="group flex min-w-0 items-center rounded-sm focus-visible:outline-accent"
           >
-            <FestivalSeal
-              label={SITE_CONFIG.shortMark}
-              className="h-9 w-9 shrink-0 transition-transform duration-fast group-hover:rotate-6 sm:h-10 sm:w-10"
+            <Logo
+              variant="compact"
+              subtitle={`${SITE_CONFIG.dateLabel} • Tentative`}
+              className="min-w-0"
             />
-            <div className="flex min-w-0 flex-col">
-              <span className="truncate font-display text-sm font-bold tracking-[-0.02em] text-ink sm:text-lg">
-                {SITE_CONFIG.name}
-              </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.11em] text-ink-muted sm:hidden">
-                20 Jan 2027 • Tentative
-              </span>
-              <span className="hidden text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted sm:inline">
-                {SITE_CONFIG.dateLabel} • Tentative
-              </span>
-            </div>
           </TransitionLink>
 
           {/* Desktop Navigation */}
@@ -154,12 +144,7 @@ export function Navbar() {
             <div>
               {/* Drawer Internal Header — guarantees X button stays visible at any scroll position */}
               <div className="flex h-14 items-center justify-between border-b border-border pb-3">
-                <div className="flex items-center gap-2.5">
-                  <FestivalSeal label={SITE_CONFIG.shortMark} className="h-9 w-9" />
-                  <span className="font-display text-base font-bold text-ink">
-                    {SITE_CONFIG.name}
-                  </span>
-                </div>
+                <Logo variant="compact" />
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}

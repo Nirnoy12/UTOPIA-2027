@@ -1,5 +1,9 @@
 // FAKE DATA — Replace placeholder copy, dates, and URLs before launch.
 import { ENV } from "@/lib/env";
+import type { ThemeSkinId } from "@/lib/skins/contract";
+
+// One-line skin selector (overrideable via NEXT_PUBLIC_THEME_PRESET in env)
+export const ACTIVE_SKIN_ID: ThemeSkinId = ENV.themePreset;
 
 // Single source of truth for all "Become a Sponsor" CTAs across the site
 export const SPONSOR_FORM_URL = ENV.sponsorFormUrl;
@@ -27,8 +31,9 @@ export interface SocialLink {
 export const SITE_CONFIG = {
   name: "UTOPIA 2027",
   shortMark: "U'27",
+  activeSkinId: ACTIVE_SKIN_ID,
   edition: "2027 Edition",
-  tagline: "Two days of music, dance, street craft, and campus celebration.",
+  tagline: "A celebration of culture, art and expression",
   description:
     "Official website for UTOPIA 2027 — an annual Indian college cultural, music, and dance festival. Tentative date: 20 January 2027.",
   url: ENV.siteUrl,
