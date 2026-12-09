@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { useMotionSystem } from "@/components/motion/MotionProvider";
+import { useSkin } from "@/components/skins/SkinProvider";
 import { useDeviceTier } from "@/lib/useDeviceTier";
 import { cn } from "@/lib/utils";
 
@@ -9,12 +11,17 @@ type CursorKind = "default" | "link" | "view" | "drag" | "magnetic" | "hidden";
 
 export function CustomCursor() {
   const { enableCursor } = useDeviceTier();
+  const { skin } = useSkin();
+  const { layers } = useMotionSystem();
+
   const rootRef = useRef<HTMLDivElement>(null);
   const [kind, setKind] = useState<CursorKind>("hidden");
   const [visible, setVisible] = useState(false);
 
+  const activeCursor = enableCursor && layers.customCursor;
+
   useEffect(() => {
-    if (!enableCursor) {
+    if (!activeCursor) {
       document.documentElement.classList.remove("has-custom-cursor");
       return;
     }
@@ -84,12 +91,13 @@ export function CustomCursor() {
       document.removeEventListener("mouseleave", onLeave);
       document.documentElement.classList.remove("has-custom-cursor");
     };
-  }, [enableCursor]);
+  }, [activeCursor]);
 
-  if (!enableCursor) return null;
+  if (!activeCursor) return null;
 
   const isPill = kind === "view" || kind === "drag";
   const label = kind === "view" ? "VIEW" : kind === "drag" ? "DRAG" : "";
+  const shape = skin.motion.cursorShape;
 
   return (
     <div
@@ -102,28 +110,25 @@ export function CustomCursor() {
       )}
     >
       {isPill ? (
-        <div className="flex h-7 items-center gap-1.5 rounded-pill border border-ink bg-highlight px-3 text-highlight-ink shadow-[2px_2px_0_var(--color-text)]">
-          <span className="h-1.5 w-1.5 rotate-45 bg-accent" />
-          <span className="text-[10px] font-bold uppercase tracking-[0.16em]">{label}</span>
+        <div className="flex items-center justify-center rounded-pill border border-ink bg-highlight px-3 py-1 font-mono text-[10px] font-bold tracking-[0.16em] text-highlight-ink shadow-[2px_2px_0_var(--color-text)]">
+          {label}
         </div>
       ) : (
         <div
           className={cn(
-            "flex items-center justify-center rounded-full border transition-all duration-fast ease-enter",
+            "transition-all duration-fast ease-enter",
+            shape === "crosshair-diamond" && "rotate-45",
             kind === "link" || kind === "magnetic"
-              ? "h-10 w-10 rotate-45 rounded-sm border-accent bg-accent/15"
-              : "h-7 w-7 border-ink/40 bg-transparent"
+              ? "h-8 w-8 rounded-full border-2 border-accent bg-accent/15"
+              : shape === "halo-ring"
+                ? "h-5 w-5 rounded-full border-2 border-accent bg-transparent"
+                : shape === "crosshair-diamond"
+                  ? "h-3.5 w-3.5 border-2 border-accent bg-bg"
+                  : shape === "vinyl-needle"
+                    ? "h-4 w-4 rounded-sm border border-ink bg-accent"
+                    : "h-3 w-3 rounded-full bg-accent ring-4 ring-accent/20"
           )}
-        >
-          <div
-            className={cn(
-              "h-2 w-2 transition-transform duration-fast",
-              kind === "link" || kind === "magnetic"
-                ? "rotate-45 bg-accent"
-                : "rounded-full bg-accent"
-            )}
-          />
-        </div>
+        />
       )}
     </div>
   );

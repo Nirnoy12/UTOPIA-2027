@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { CustomCursor } from "@/components/motion/CustomCursor";
+import { MotionDebugHUD } from "@/components/motion/MotionDebugHUD";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Preloader } from "@/components/motion/Preloader";
 import { ThemeRuntime } from "@/components/motion/ThemeRuntime";
@@ -94,6 +95,7 @@ export default function RootLayout({
           <MotionProvider>
             <Suspense fallback={null}>
               <ThemeRuntime />
+              <MotionDebugHUD />
             </Suspense>
             <Preloader />
             <CustomCursor />

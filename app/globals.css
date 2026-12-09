@@ -283,6 +283,10 @@
   background-size: 180px 180px;
 }
 
+html[data-layer-grain="off"] .paper-grain-overlay {
+  opacity: 0 !important;
+}
+
 /* Subtle woven broadsheet hairline grid */
 .bg-broadsheet-grid {
   background-image:

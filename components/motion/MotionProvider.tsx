@@ -1,74 +1,218 @@
 "use client";
 
-import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { ChhapaBorder, FestivalSeal } from "@/components/motifs/FestivalMotifs";
+import { Logo } from "@/components/brand/Logo";
+import { useSkin } from "@/components/skins/SkinProvider";
 import { SITE_CONFIG } from "@/data/site";
-import { MOTION_TOKENS } from "@/lib/motion";
-import { useDeviceTier } from "@/lib/useDeviceTier";
+import {
+  audioEngine,
+  beatClock,
+  BeatSnapshot,
+  MOTION_TOKENS,
+  sceneTransition,
+  useDeviceCapabilities,
+} from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
+
+export interface MotionLayersState {
+  grain: boolean;
+  idle: boolean;
+  parallax: boolean;
+  customCursor: boolean;
+  webgl: boolean;
+}
+
+const DEFAULT_LAYERS: MotionLayersState = {
+  grain: true,
+  idle: true,
+  parallax: true,
+  customCursor: true,
+  webgl: true,
+};
 
 interface MotionContextValue {
   preloaderDone: boolean;
   setPreloaderDone: (done: boolean) => void;
+  soundEnabled: boolean;
+  enterWithSound: () => Promise<void>;
+  enterWithoutSound: () => void;
+  toggleSound: () => Promise<void>;
+  beatSnapshot: BeatSnapshot;
   navigateWithTransition: (href: string) => void;
   isTransitioning: boolean;
+  layers: MotionLayersState;
+  toggleLayer: (key: keyof MotionLayersState) => void;
 }
 
 const MotionContext = createContext<MotionContextValue>({
   preloaderDone: true,
   setPreloaderDone: () => {},
+  soundEnabled: false,
+  enterWithSound: async () => {},
+  enterWithoutSound: () => {},
+  toggleSound: async () => {},
+  beatSnapshot: beatClock.getSnapshot(),
   navigateWithTransition: () => {},
   isTransitioning: false,
+  layers: DEFAULT_LAYERS,
+  toggleLayer: () => {},
 });
 
 export function useMotionSystem() {
   return useContext(MotionContext);
 }
 
-const SESSION_KEY = "utopia27_press_seen";
+const SESSION_PRELOADER_KEY = "utopia27_press_seen";
+const SESSION_SOUND_KEY = "utopia27_audio_optin";
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { tier, enableLenis, prefersReducedMotion, hydrated } = useDeviceTier();
+  const { skin } = useSkin();
+  const {
+    tier,
+    enableLenis,
+    prefersReducedMotion,
+    isLowEnd,
+    hydrated,
+  } = useDeviceCapabilities();
 
   const [preloaderDone, setPreloaderDoneState] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [beatSnapshot, setBeatSnapshot] = useState<BeatSnapshot>(() => beatClock.getSnapshot());
   const [curtainPhase, setCurtainPhase] = useState<"idle" | "entering" | "leaving">("idle");
+  const [navDirection, setNavDirection] = useState<"forward" | "back">("forward");
+  const [layers, setLayers] = useState<MotionLayersState>(DEFAULT_LAYERS);
+
   const lenisRef = useRef<Lenis | null>(null);
+  const transitionTimerRef = useRef<number | null>(null);
+  const lastSoundBeatRef = useRef<number>(0);
 
   const setPreloaderDone = useCallback((done: boolean) => {
     setPreloaderDoneState(done);
     if (done && typeof window !== "undefined") {
       try {
-        window.sessionStorage.setItem(SESSION_KEY, "1");
+        window.sessionStorage.setItem(SESSION_PRELOADER_KEY, "1");
       } catch {
-        // Ignore storage access errors
+        // Ignore private browsing storage failures
       }
     }
   }, []);
+
+  // Configure & run BeatClock synced to active ThemeSkin tempo + capability tier
+  useEffect(() => {
+    beatClock.configure({
+      bpm: skin.motion.beatClock.bpm,
+      beatsPerCycle: skin.motion.beatClock.beatsPerCycle,
+      accentBeats: skin.motion.beatClock.accentBeats,
+      reducedMotion: prefersReducedMotion,
+      lowEnd: isLowEnd,
+    });
+
+    const unsub = beatClock.subscribe((snap) => {
+      setBeatSnapshot(snap);
+      if (soundEnabled && !snap.paused && !snap.degraded && snap.beat !== lastSoundBeatRef.current) {
+        lastSoundBeatRef.current = snap.beat;
+        audioEngine.triggerBeatTick(snap.isSam, snap.isAccent);
+      }
+    });
+
+    return () => unsub();
+  }, [skin, prefersReducedMotion, isLowEnd, soundEnabled]);
 
   useEffect(() => {
     if (!hydrated) return;
     if (prefersReducedMotion) {
       setPreloaderDoneState(true);
+      audioEngine.disable();
+      setSoundEnabled(false);
       return;
     }
     try {
-      if (window.sessionStorage.getItem(SESSION_KEY) === "1") {
+      if (window.sessionStorage.getItem(SESSION_PRELOADER_KEY) === "1") {
         setPreloaderDoneState(true);
       }
+      if (window.sessionStorage.getItem(SESSION_SOUND_KEY) === "on") {
+        // Only mark visual UI hint; Web Audio remains suspended until user interaction on button
+        setSoundEnabled(false);
+      }
     } catch {
-      // Proceed normally
+      // Ignore
     }
   }, [hydrated, prefersReducedMotion]);
 
-  // Lenis smooth scroll ONLY on capable desktop devices
+  const enterWithSound = useCallback(async () => {
+    if (!prefersReducedMotion) {
+      const ok = await audioEngine.enable();
+      setSoundEnabled(ok);
+      try {
+        window.sessionStorage.setItem(SESSION_SOUND_KEY, ok ? "on" : "off");
+      } catch {
+        // Ignore
+      }
+    }
+  }, [prefersReducedMotion]);
+
+  const enterWithoutSound = useCallback(() => {
+    audioEngine.disable();
+    setSoundEnabled(false);
+    try {
+      window.sessionStorage.setItem(SESSION_SOUND_KEY, "off");
+    } catch {
+      // Ignore
+    }
+  }, []);
+
+  const toggleSound = useCallback(async () => {
+    if (prefersReducedMotion) return;
+    if (soundEnabled) {
+      enterWithoutSound();
+    } else {
+      await enterWithSound();
+    }
+  }, [soundEnabled, prefersReducedMotion, enterWithSound, enterWithoutSound]);
+
+  // Reflect layer debug flags to HTML data attributes
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute("data-layer-grain", layers.grain ? "on" : "off");
+    root.setAttribute("data-layer-idle", layers.idle ? "on" : "off");
+    root.setAttribute("data-layer-parallax", layers.parallax ? "on" : "off");
+  }, [layers]);
+
+  const toggleLayer = useCallback((key: keyof MotionLayersState) => {
+    setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  // Track browser Back/Forward for direction-aware transitions & clean scroll restoration
+  useEffect(() => {
+    const onPopState = () => {
+      setNavDirection("back");
+      if (transitionTimerRef.current) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+      setCurtainPhase("idle");
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // Lenis smooth scroll strictly on capable desktop devices
   useEffect(() => {
     if (!enableLenis) {
       lenisRef.current?.destroy();
@@ -77,10 +221,10 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
 
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.4,
     });
 
     lenisRef.current = lenis;
@@ -109,12 +253,12 @@ export function MotionProvider({ children }: { children: ReactNode }) {
           window.scrollTo({ top: 0, behavior: "auto" });
         }
         ScrollTrigger.refresh();
-      }, 90);
+      }, 85);
       return () => window.clearTimeout(t);
     }
 
     if (curtainPhase === "leaving") {
-      const duration = tier === "desktop" ? 440 : 220;
+      const duration = tier === "desktop" ? 360 : 200;
       const t = window.setTimeout(() => {
         setCurtainPhase("idle");
       }, duration);
@@ -136,61 +280,87 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      if (transitionTimerRef.current) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+
+      setNavDirection("forward");
       setCurtainPhase("entering");
-      const coverDelay = tier === "desktop" ? 300 : 140;
-      window.setTimeout(() => {
+      const coverDelay = tier === "desktop" ? 240 : 120;
+      transitionTimerRef.current = window.setTimeout(() => {
         router.push(href);
       }, coverDelay);
     },
     [pathname, prefersReducedMotion, router, tier]
   );
 
+  const Divider = skin.motifs.Divider;
+  const clipPreset = sceneTransition(skin, navDirection);
+
+  const contextValue = useMemo(
+    () => ({
+      preloaderDone,
+      setPreloaderDone,
+      soundEnabled,
+      enterWithSound,
+      enterWithoutSound,
+      toggleSound,
+      beatSnapshot,
+      navigateWithTransition,
+      isTransitioning: curtainPhase !== "idle",
+      layers,
+      toggleLayer,
+    }),
+    [
+      preloaderDone,
+      setPreloaderDone,
+      soundEnabled,
+      enterWithSound,
+      enterWithoutSound,
+      toggleSound,
+      beatSnapshot,
+      navigateWithTransition,
+      curtainPhase,
+      layers,
+      toggleLayer,
+    ]
+  );
+
   return (
     <MotionConfig reducedMotion="user">
-      <MotionContext.Provider
-        value={{
-          preloaderDone,
-          setPreloaderDone,
-          navigateWithTransition,
-          isTransitioning: curtainPhase !== "idle",
-        }}
-      >
+      <MotionContext.Provider value={contextValue}>
         {children}
 
-        {/* Cotton-Sheet Broadsheet Transition Curtain */}
+        {/* Skin-Aware Interruptible Broadsheet Transition Curtain (<= 640ms total) */}
         <AnimatePresence>
           {curtainPhase !== "idle" && (
             <motion.div
               aria-hidden="true"
               className="pointer-events-none fixed inset-0 z-[70] flex flex-col justify-between bg-surface"
-              initial={
-                tier === "desktop"
-                  ? { clipPath: "inset(100% 0% 0% 0%)" }
-                  : { opacity: 0 }
-              }
+              initial={tier === "desktop" ? clipPreset.initial : { opacity: 0 }}
               animate={
                 curtainPhase === "entering"
                   ? tier === "desktop"
-                    ? { clipPath: "inset(0% 0% 0% 0%)" }
+                    ? clipPreset.enter
                     : { opacity: 1 }
                   : tier === "desktop"
-                    ? { clipPath: "inset(0% 0% 100% 0%)" }
+                    ? clipPreset.leave
                     : { opacity: 0 }
               }
               exit={{ opacity: 0 }}
               transition={{
-                duration: tier === "desktop" ? 0.34 : 0.2,
-                ease: MOTION_TOKENS.easings.emphasized,
+                duration: tier === "desktop" ? 0.28 : 0.18,
+                ease: skin.motion.easings.whip || MOTION_TOKENS.easings.emphasized,
               }}
             >
-              <ChhapaBorder />
+              <Divider />
               <div className="flex flex-col items-center gap-3">
-                <FestivalSeal label={SITE_CONFIG.shortMark} />
+                <Logo variant="monogram" />
                 <span className="font-display text-lg font-bold tracking-tight text-ink">
                   {SITE_CONFIG.name}
                 </span>
               </div>
-              <ChhapaBorder />
+              <Divider />
             </motion.div>
           )}
         </AnimatePresence>
