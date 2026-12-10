@@ -64,7 +64,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Main Amphitheatre (TBA)",
     registrationUrl: "https://forms.gle/REPLACE_EVENT_REG",
     featured: true,
-    image: "/images/events/dance-crew.svg",
+    image: "/images/art/dance-nritya.jpg",
   },
   {
     id: "ev-2",
@@ -89,7 +89,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Main Amphitheatre (TBA)",
     registrationUrl: "https://forms.gle/REPLACE_EVENT_REG",
     featured: true,
-    image: "/images/events/battle-bands.svg",
+    image: "/images/art/music-alaap.jpg",
   },
   {
     id: "ev-3",
@@ -114,7 +114,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Main Amphitheatre (TBA)",
     registrationUrl: "https://forms.gle/REPLACE_EVENT_REG",
     featured: true,
-    image: "/images/events/fashion-runway.svg",
+    image: "/images/art/fashion-vastra.jpg",
   },
   {
     id: "ev-4",
@@ -138,7 +138,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Central Courtyard (TBA)",
     registrationUrl: "https://forms.gle/REPLACE_EVENT_REG",
     featured: false,
-    image: "/images/events/cypher-solo.svg",
+    image: "/images/art/dance-cypher.jpg",
   },
   {
     id: "ev-5",
@@ -162,7 +162,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Acoustic Lawn (TBA)",
     registrationUrl: "https://forms.gle/REPLACE_EVENT_REG",
     featured: false,
-    image: "/images/events/acoustic-stage.svg",
+    image: "/images/art/baithak-dusk.jpg",
   },
   {
     id: "ev-6",
@@ -186,7 +186,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Seminar Hall A (TBA)",
     registrationUrl: "https://forms.gle/REPLACE_EVENT_REG",
     featured: false,
-    image: "/images/events/literary-debate.svg",
+    image: "/images/art/gallery-theatre.jpg",
   },
   {
     id: "ev-7",
@@ -210,7 +210,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Esports Arena (TBA)",
     registrationUrl: "https://forms.gle/REPLACE_EVENT_REG",
     featured: false,
-    image: "/images/events/gaming-lan.svg",
+    image: "/images/art/gallery-crowd.jpg",
   },
   {
     id: "ev-8",
@@ -234,7 +234,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Media Lab (TBA)",
     registrationUrl: "https://forms.gle/REPLACE_EVENT_REG",
     featured: false,
-    image: "/images/events/creative-reel.svg",
+    image: "/images/art/gallery-craft.jpg",
   },
   {
     id: "ev-9",
@@ -257,7 +257,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "Main Amphitheatre (TBA)",
     registrationUrl: "https://forms.gle/REPLACE_EVENT_REG",
     featured: false,
-    image: "/images/events/headliner-tba.svg",
+    image: "/images/art/sponsor-stage.jpg",
     isTBA: true,
   },
 ];

@@ -1,314 +1,333 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, MoveHorizontal } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight, Expand, Sparkles } from "lucide-react";
+import { RouteIntro } from "@/components/motion/RouteIntro";
 import { SponsorBanner } from "@/components/sections/SponsorBanner";
-import { useSkin } from "@/components/skins/SkinProvider";
-import { Badge } from "@/components/ui/Badge";
-import { ImageWithText } from "@/components/ui/ImageWithText";
 import { Modal } from "@/components/ui/Modal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TabOption, Tabs } from "@/components/ui/Tabs";
 import { TBA } from "@/components/ui/TBA";
 import {
   GALLERY_CATEGORIES,
   GALLERY_DATA,
   GALLERY_YEARS,
   GalleryCategory,
+  GalleryItem,
 } from "@/data/gallery";
-import { velocityType } from "@/lib/motion";
+import { useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
+const CurvedGalleryCanvas = dynamic(
+  () => import("@/components/webgl/CurvedGalleryCanvas").then((mod) => mod.CurvedGalleryCanvas),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[440px] items-center justify-center rounded-[1.5rem] border border-[#fcf6ea]/15 bg-[#070910] font-mono text-xs uppercase tracking-[0.22em] text-[#fcf6ea]/65 lg:h-[540px]">
+        Calibrating Curved 3D Exhibition Room…
+      </div>
+    ),
+  }
+);
+
 export function GalleryArchive() {
-  const { skin } = useSkin();
-  const [yearFilter, setYearFilter] = useState<"All" | "2026" | "2025" | "2024">("All");
-  const [catFilter, setCatFilter] = useState<"All" | GalleryCategory>("All");
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [selectedYear, setSelectedYear] = useState<"All" | "2026" | "2025" | "2024">("All");
+  const [selectedCategory, setSelectedCategory] = useState<"All" | GalleryCategory>("All");
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
-  const railRef = useRef<HTMLDivElement>(null);
-  const dragStateRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
-  const Divider = skin.motifs.Divider;
+  const { isDesktopPointer, prefersReducedMotion, enableWebGL } = useDeviceCapabilities();
 
-  const yearTabs: Array<TabOption<"All" | "2026" | "2025" | "2024">> = GALLERY_YEARS.map(
-    (y) => ({ id: y, label: y === "All" ? "All Years" : y })
-  );
-
-  const catTabs: Array<TabOption<"All" | GalleryCategory>> = GALLERY_CATEGORIES.map((c) => ({
-    id: c,
-    label: c,
-  }));
-
-  const items = useMemo(
-    () =>
-      GALLERY_DATA.filter((item) => {
-        if (yearFilter !== "All" && item.year !== yearFilter) return false;
-        if (catFilter !== "All" && item.category !== catFilter) return false;
-        return true;
-      }),
-    [yearFilter, catFilter]
-  );
-
-  const activeItem = activeIndex !== null ? items[activeIndex] ?? null : null;
+  const filteredItems = useMemo(() => {
+    return GALLERY_DATA.filter((item) => {
+      const yearMatch = selectedYear === "All" || item.year === selectedYear;
+      const catMatch = selectedCategory === "All" || item.category === selectedCategory;
+      return yearMatch && catMatch;
+    });
+  }, [selectedYear, selectedCategory]);
 
   useEffect(() => {
-    if (activeIndex === null || items.length === 0) return;
+    setActiveIndex(0);
+  }, [selectedYear, selectedCategory]);
 
+  const stepLightbox = useCallback(
+    (dir: -1 | 1) => {
+      if (!lightboxItem || filteredItems.length === 0) return;
+      const idx = filteredItems.findIndex((i) => i.id === lightboxItem.id);
+      const nextIdx = (idx + dir + filteredItems.length) % filteredItems.length;
+      setLightboxItem(filteredItems[nextIdx]);
+      setActiveIndex(nextIdx);
+    },
+    [filteredItems, lightboxItem]
+  );
+
+  useEffect(() => {
+    if (!lightboxItem) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") {
-        setActiveIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
-      } else if (e.key === "ArrowLeft") {
-        setActiveIndex((prev) =>
-          prev === null ? null : (prev - 1 + items.length) % items.length
-        );
-      }
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
     };
-
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex, items.length]);
+  }, [lightboxItem, stepLightbox]);
 
-  const handleRailPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = railRef.current;
-    if (!el || e.pointerType !== "mouse") return;
-    dragStateRef.current = {
-      active: true,
-      startX: e.pageX - el.offsetLeft,
-      scrollLeft: el.scrollLeft,
-      moved: false,
-    };
-  };
-
-  const handleRailPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = railRef.current;
-    if (!el || !dragStateRef.current.active) return;
-    const x = e.pageX - el.offsetLeft;
-    const delta = x - dragStateRef.current.startX;
-    if (Math.abs(delta) > 6) dragStateRef.current.moved = true;
-    el.scrollLeft = dragStateRef.current.scrollLeft - delta * 1.15;
-    velocityType(el, delta * 20, 2.8);
-  };
-
-  const handleRailPointerEnd = () => {
-    const el = railRef.current;
-    dragStateRef.current.active = false;
-    if (el) velocityType(el, 0, 2.8);
-  };
+  const activeFrame = filteredItems[activeIndex] ?? filteredItems[0];
 
   return (
-    <div>
-      <section className="border-b border-ink bg-bg pb-12 pt-12 sm:pb-16 sm:pt-20">
-        <div className="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            as="h1"
-            eyebrow="Clothesline Exhibition • Placeholder Visuals"
-            title="Frames pulled from packed stands & open stages."
-            description="Drag horizontally across the exhibition twine on desktop, swipe strips on mobile, or select any print to inspect full-size with arrow keys."
-          />
+    <div className="overflow-x-clip bg-[#070910] text-[#fcf6ea]">
+      <RouteIntro
+        variant="iris-portal"
+        chapterCode="05"
+        label="Exhibition Cylinder"
+      />
 
-          <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <Tabs
-              items={yearTabs}
-              value={yearFilter}
-              onChange={(val) => {
-                setYearFilter(val);
-                setActiveIndex(null);
-              }}
-              layoutId="gallery-year-pill"
-              ariaLabel="Filter gallery by year"
-            />
-            <Tabs
-              items={catTabs}
-              value={catFilter}
-              onChange={(val) => {
-                setCatFilter(val);
-                setActiveIndex(null);
-              }}
-              layoutId="gallery-cat-pill"
-              ariaLabel="Filter gallery by category"
-            />
+      {/* 1. Nocturne Curved 3D Exhibition Room Header */}
+      <section className="mx-auto max-w-[1360px] px-4 pb-12 pt-28 sm:px-6 sm:pt-36 lg:px-10">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#fcf6ea]/15 pb-8 lg:flex-row lg:items-end">
+          <div className="space-y-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/40 bg-highlight/12 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              Past Editions Exhibition
+            </span>
+            <h1
+              className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#fcf6ea]"
+              style={{ fontSize: "clamp(2.6rem, 6vw, 5.4rem)" }}
+            >
+              Walk the Oval Memory Wall.
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-[#fcf6ea]/75 sm:text-base">
+              Drag horizontally across the curved 3D cylinder or scrub the archive comb below to inspect past UTOPIA stage moments, cyphers, and behind-the-scenes frames.
+            </p>
           </div>
-        </div>
-      </section>
 
-      <Divider />
-
-      <section className="mx-auto max-w-container px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        {items.length === 0 ? (
-          <TBA
-            badgeText="No Matching Frames"
-            title="No exhibition frames match that filter"
-            description="Reset a year or category tab to view all past festival frames. Real 2027 photos will populate cleanly once uploaded."
-          />
-        ) : (
-          <div className="space-y-12">
-            {/* Signature Clothesline Draggable Rail */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                <span className="inline-flex items-center gap-1.5">
-                  <MoveHorizontal className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                  Drag Exhibition Rail (Velocity Skew &amp; Rack Focus)
-                </span>
-                <span>{items.length} Prints</span>
-              </div>
-
-              <div className="relative border-t-2 border-dashed border-ink/40 pt-5">
-                <div
-                  ref={railRef}
-                  data-cursor="drag"
-                  onPointerDown={handleRailPointerDown}
-                  onPointerMove={handleRailPointerMove}
-                  onPointerUp={handleRailPointerEnd}
-                  onPointerLeave={handleRailPointerEnd}
-                  className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 select-none lg:cursor-grab lg:active:cursor-grabbing"
-                >
-                  {items.map((item, idx) => {
-                    const dimmed = hoveredId !== null && hoveredId !== item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onPointerEnter={() => setHoveredId(item.id)}
-                        onPointerLeave={() => setHoveredId(null)}
-                        onClick={() => {
-                          if (!dragStateRef.current.moved) setActiveIndex(idx);
-                        }}
-                        data-cursor="view"
-                        aria-label={`Open ${item.title} in lightbox`}
-                        className={cn(
-                          "group min-w-[78vw] shrink-0 snap-center text-left transition-all duration-fast focus-visible:outline-accent sm:min-w-[44vw] lg:min-w-[23rem]",
-                          dimmed && "opacity-70"
-                        )}
-                      >
-                        <ImageWithText
-                          src={item.src}
-                          alt={item.alt}
-                          width={item.width}
-                          height={item.height}
-                          variant="floorFade"
-                          aspectClassName={
-                            item.aspect === "portrait" ? "aspect-[4/5]" : "aspect-[4/3]"
-                          }
-                          sizes="(max-width: 640px) 80vw, 380px"
-                          className="border-2 border-ink transition-transform duration-fast group-hover:scale-[1.02]"
-                        >
-                          <div className="flex items-end justify-between gap-2">
-                            <div className="space-y-1">
-                              <Badge variant="highlight">
-                                {item.year} • {item.category}
-                              </Badge>
-                              <h2 className="font-display text-lg font-bold text-ink">
-                                {item.title}
-                              </h2>
-                            </div>
-                            <span
-                              aria-hidden="true"
-                              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-pill border border-ink bg-surface-elevated text-ink"
-                            >
-                              <Maximize2 className="h-3.5 w-3.5" />
-                            </span>
-                          </div>
-                        </ImageWithText>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Responsive Archive Grid */}
-            <div className="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
-              {items.map((item, idx) => (
+          {/* Year & Category Filters */}
+          <div className="flex flex-col items-start gap-2.5 lg:items-end">
+            <div className="flex flex-wrap gap-1.5">
+              {GALLERY_YEARS.map((y) => (
                 <button
-                  key={`${item.id}-grid`}
+                  key={y}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  data-cursor="view"
-                  aria-label={`Inspect ${item.title} in lightbox`}
-                  className="block w-full break-inside-avoid text-left focus-visible:outline-accent"
+                  onClick={() => setSelectedYear(y)}
+                  className={cn(
+                    "rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors",
+                    selectedYear === y
+                      ? "bg-[#fcf6ea] text-[#07090f]"
+                      : "border border-[#fcf6ea]/20 text-[#fcf6ea]/70 hover:text-[#fcf6ea]"
+                  )}
                 >
-                  <ImageWithText
-                    src={item.src}
-                    alt={item.alt}
-                    width={item.width}
-                    height={item.height}
-                    variant="floorFade"
-                    aspectClassName={cn(
-                      item.aspect === "portrait"
-                        ? "aspect-[4/5]"
-                        : item.aspect === "square"
-                          ? "aspect-square"
-                          : "aspect-[3/2]"
-                    )}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="border border-ink/80"
-                  >
-                    <div className="space-y-1">
-                      <Badge variant="accent">
-                        {item.year} • {item.category}
-                      </Badge>
-                      <h3 className="font-display text-lg font-bold text-ink">{item.title}</h3>
-                      <p className="text-xs text-ink-muted">{item.caption}</p>
-                    </div>
-                  </ImageWithText>
+                  {y}
                 </button>
               ))}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {GALLERY_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={cn(
+                    "rounded-full px-3 py-1 text-xs font-medium transition-colors",
+                    selectedCategory === cat
+                      ? "bg-highlight text-[#07090f] font-semibold"
+                      : "border border-[#fcf6ea]/15 bg-[#fcf6ea]/[0.04] text-[#fcf6ea]/75 hover:border-[#fcf6ea]/35"
+                  )}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Signature Interactive 3D Exhibition Cylinder (Desktop) / Swipe Filmstrip (Mobile) */}
+        {filteredItems.length > 0 && (
+          <div className="mt-10 space-y-6">
+            {isDesktopPointer && enableWebGL && !prefersReducedMotion ? (
+              <CurvedGalleryCanvas
+                items={filteredItems}
+                activeIndex={activeIndex}
+                onSelectIndex={setActiveIndex}
+                onOpenLightbox={setLightboxItem}
+              />
+            ) : (
+              <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4">
+                {filteredItems.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveIndex(idx);
+                      setLightboxItem(item);
+                    }}
+                    className="relative aspect-[4/5] w-[76vw] shrink-0 snap-center overflow-hidden rounded-3xl border border-[#fcf6ea]/20 bg-[#0d111d] text-left"
+                  >
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="76vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#070910] via-transparent to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-4">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-highlight">
+                        {item.year} · {item.category}
+                      </span>
+                      <p className="mt-0.5 font-display text-lg font-bold text-[#fcf6ea]">
+                        {item.title}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Monet-Inspired Comb Timeline Scrubber + Active Plaque Bar */}
+            <div className="rounded-2xl border border-[#fcf6ea]/15 bg-[#0d111d]/80 p-4 backdrop-blur-xl sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
+                    Frame {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                    {String(filteredItems.length).padStart(2, "0")} · {activeFrame?.year}
+                  </span>
+                  <h2 className="mt-0.5 font-display text-xl font-bold text-[#fcf6ea]">
+                    {activeFrame?.title}
+                  </h2>
+                </div>
+
+                {activeFrame && (
+                  <button
+                    type="button"
+                    onClick={() => setLightboxItem(activeFrame)}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#fcf6ea] px-4 py-2 text-xs font-semibold text-[#07090f] transition-transform hover:scale-105"
+                  >
+                    <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+                    Inspect Full Frame
+                  </button>
+                )}
+              </div>
+
+              {/* Comb Tick Timeline Selector */}
+              <div className="mt-4 flex items-end gap-1.5 overflow-x-auto pb-1">
+                {filteredItems.map((item, idx) => {
+                  const active = idx === activeIndex;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Focus ${item.title}`}
+                      className="group flex flex-1 min-w-[38px] flex-col items-center gap-1.5 py-1"
+                    >
+                      <span
+                        className={cn(
+                          "w-full rounded-full transition-all duration-300",
+                          active ? "h-5 bg-highlight" : "h-2.5 bg-[#fcf6ea]/25 group-hover:bg-[#fcf6ea]/55"
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          "font-mono text-[9px] uppercase tracking-wider",
+                          active ? "font-bold text-highlight" : "text-[#fcf6ea]/50"
+                        )}
+                      >
+                        {item.year}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         )}
       </section>
 
+      {/* 3. Exhibition Print Archive Grid */}
+      <section className="border-t border-[#fcf6ea]/15 bg-[#0a0d16] py-16 sm:py-20">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {filteredItems.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                data-cursor="view"
+                onClick={() => {
+                  setActiveIndex(idx);
+                  setLightboxItem(item);
+                }}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#fcf6ea]/15 bg-[#070910] text-left transition-all duration-300 hover:-translate-y-1 hover:border-highlight/60"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070910] via-transparent to-transparent" />
+                </div>
+                <div className="p-4">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-highlight">
+                    {item.year} · {item.category}
+                  </p>
+                  <h3 className="mt-1 font-display text-lg font-bold text-[#fcf6ea]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs text-[#fcf6ea]/70">{item.caption}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-12">
+            <TBA
+              badgeText="2027 Press Reels"
+              title="UTOPIA 2027 Real Photo Reel Coming Live In-Fest"
+              description="Our student photography and Chalachitra film crew will stream curated moments right into this 3D archive."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Accessible Lightbox Modal */}
       <Modal
-        open={activeItem !== null}
-        onClose={() => setActiveIndex(null)}
-        title={activeItem?.title || "Gallery Lightbox"}
+        open={Boolean(lightboxItem)}
+        onClose={() => setLightboxItem(null)}
+        title={lightboxItem?.title ?? "Gallery Frame"}
       >
-        {activeItem && (
-          <div className="flex flex-col">
-            <div className="relative flex max-h-[68vh] items-center justify-center bg-bg p-3">
+        {lightboxItem && (
+          <div className="space-y-4">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#070910]">
               <Image
-                src={activeItem.src}
-                alt={activeItem.alt}
-                width={activeItem.width}
-                height={activeItem.height}
-                className="max-h-[65vh] w-auto object-contain"
+                src={lightboxItem.src}
+                alt={lightboxItem.alt}
+                fill
+                sizes="(max-width: 768px) 95vw, 900px"
+                className="object-contain"
               />
             </div>
-            <div className="flex flex-col justify-between gap-4 border-t border-ink bg-surface p-5 sm:flex-row sm:items-center sm:px-6">
-              <div className="space-y-1">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-                  {activeItem.year} • {activeItem.category}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                  {lightboxItem.year} · {lightboxItem.category}
                 </p>
-                <h3 className="font-display text-lg font-bold text-ink">{activeItem.title}</h3>
-                <p className="text-sm text-ink-muted">{activeItem.caption}</p>
+                <p className="mt-1 text-sm text-ink-muted">{lightboxItem.caption}</p>
               </div>
-
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() =>
-                    setActiveIndex((prev) =>
-                      prev === null ? null : (prev - 1 + items.length) % items.length
-                    )
-                  }
-                  aria-label="Previous image"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-pill border border-ink bg-surface-elevated text-ink shadow-[2px_2px_0_var(--color-text)] transition-colors hover:text-accent"
+                  onClick={() => stepLightbox(-1)}
+                  aria-label="Previous gallery image"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/25 text-ink hover:bg-highlight"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="min-w-[3.5rem] text-center font-mono text-xs text-ink-muted tabular-nums-strict">
-                  {(activeIndex ?? 0) + 1} / {items.length}
-                </span>
                 <button
                   type="button"
-                  onClick={() =>
-                    setActiveIndex((prev) =>
-                      prev === null ? null : (prev + 1) % items.length
-                    )
-                  }
-                  aria-label="Next image"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-pill border border-ink bg-surface-elevated text-ink shadow-[2px_2px_0_var(--color-text)] transition-colors hover:text-accent"
+                  onClick={() => stepLightbox(1)}
+                  aria-label="Next gallery image"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/25 text-ink hover:bg-highlight"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>

@@ -3,332 +3,275 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Clock, MapPin, Sparkles } from "lucide-react";
-import { SponsorBanner } from "@/components/sections/SponsorBanner";
+import { Calendar, Clock, MapPin, Sparkles, Sun, Moon } from "lucide-react";
+import { RouteIntro } from "@/components/motion/RouteIntro";
 import { useSkin } from "@/components/skins/SkinProvider";
+import { SponsorBanner } from "@/components/sections/SponsorBanner";
 import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TabOption, Tabs } from "@/components/ui/Tabs";
 import { TBA } from "@/components/ui/TBA";
 import { SCHEDULE_DAYS, SCHEDULE_SLOTS } from "@/data/schedule";
-import { NAMED_EASINGS, useBeatClock, useDeviceCapabilities } from "@/lib/motion";
+import { EVENT_CATEGORIES } from "@/data/events";
+import { useBeatClock, useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function ScheduleTimeline() {
-  const { skin } = useSkin();
-  const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
-  const beatSnapshot = useBeatClock("accent");
-
   const [activeDay, setActiveDay] = useState<"day-1" | "day-2">("day-1");
   const [categoryFilter, setCategoryFilter] = useState<string>("All");
-  const [venueFilter, setVenueFilter] = useState<string>("All");
-  const [activeSlotIdx, setActiveSlotIdx] = useState(0);
+  const [activeSlotIdx, setActiveSlotIdx] = useState<number>(0);
 
-  const spineRef = useRef<HTMLDivElement>(null);
+  const dialContainerRef = useRef<HTMLDivElement>(null);
   const handRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const { skin } = useSkin();
+  const beatSnapshot = useBeatClock("beat");
+  const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
 
-  const Divider = skin.motifs.Divider;
   const InteractiveRing = skin.motifs.InteractiveRing;
 
-  const dayTabs: Array<TabOption<"day-1" | "day-2">> = SCHEDULE_DAYS.map((d) => ({
-    id: d.id,
-    label: d.label,
-    count: SCHEDULE_SLOTS.filter((s) => s.day === d.id).length,
-  }));
+  const dayMeta = SCHEDULE_DAYS.find((d) => d.id === activeDay) ?? SCHEDULE_DAYS[0];
+  const categories = useMemo(() => ["All", "Ceremony", ...EVENT_CATEGORIES.filter((c) => c !== "All")], []);
 
-  const categories = useMemo(
-    () => ["All", ...Array.from(new Set(SCHEDULE_SLOTS.map((s) => s.category)))],
-    []
-  );
-  const venues = useMemo(
-    () => ["All", ...Array.from(new Set(SCHEDULE_SLOTS.map((s) => s.venue)))],
-    []
-  );
-
-  const visibleSlots = useMemo(
-    () =>
-      SCHEDULE_SLOTS.filter((slot) => {
-        if (slot.day !== activeDay) return false;
-        if (categoryFilter !== "All" && slot.category !== categoryFilter) return false;
-        if (venueFilter !== "All" && slot.venue !== venueFilter) return false;
-        return true;
-      }),
-    [activeDay, categoryFilter, venueFilter]
-  );
-
-  const currentDayObj = SCHEDULE_DAYS.find((d) => d.id === activeDay)!;
+  const slots = useMemo(() => {
+    return SCHEDULE_SLOTS.filter((slot) => {
+      const dayMatch = slot.day === activeDay;
+      const catMatch = categoryFilter === "All" || slot.category === categoryFilter;
+      return dayMatch && catMatch;
+    });
+  }, [activeDay, categoryFilter]);
 
   useEffect(() => {
     setActiveSlotIdx(0);
-  }, [activeDay, categoryFilter, venueFilter]);
+  }, [activeDay, categoryFilter]);
 
-  // Desktop-only Almanac Dial Clock Hand & Needle ScrollTrigger
+  // Desktop sticky Astrolabe Clock Hand synced to scroll depth
   useEffect(() => {
-    const spine = spineRef.current;
-    const list = listRef.current;
-    const hand = handRef.current;
-    if (!spine || !list || !isDesktopPointer || prefersReducedMotion) return;
+    if (!isDesktopPointer || prefersReducedMotion || !dialContainerRef.current || !handRef.current) {
+      return;
+    }
 
-    const spineTween = gsap.fromTo(
-      spine,
-      { scaleY: 0 },
-      {
-        scaleY: 1,
+    const ctx = gsap.context(() => {
+      gsap.to(handRef.current, {
+        rotation: 280,
         ease: "none",
         scrollTrigger: {
-          trigger: list,
-          start: "top 68%",
-          end: "bottom 75%",
-          scrub: 0.35,
-          onUpdate: (self) => {
-            const idx = Math.min(
-              Math.max(0, Math.floor(self.progress * visibleSlots.length)),
-              Math.max(0, visibleSlots.length - 1)
-            );
-            setActiveSlotIdx(idx);
-          },
+          trigger: dialContainerRef.current,
+          start: "top 30%",
+          end: "bottom 70%",
+          scrub: 0.4,
         },
-      }
-    );
+      });
+    }, dialContainerRef);
 
-    return () => {
-      spineTween.scrollTrigger?.kill();
-      spineTween.kill();
-      if (hand) gsap.set(hand, { clearProps: "transform" });
-    };
-  }, [visibleSlots.length, isDesktopPointer, prefersReducedMotion]);
+    return () => ctx.revert();
+  }, [isDesktopPointer, prefersReducedMotion, slots]);
 
-  // Clock hand overshoots lightly whenever activeSlotIdx steps forward on desktop
-  useEffect(() => {
-    const hand = handRef.current;
-    if (!hand || !isDesktopPointer || prefersReducedMotion || visibleSlots.length <= 1) return;
-    const deg = (activeSlotIdx / Math.max(1, visibleSlots.length - 1)) * 270 - 45;
-    gsap.to(hand, {
-      rotation: deg,
-      duration: 0.45,
-      ease: NAMED_EASINGS.elasticStep.gsap,
-    });
-  }, [activeSlotIdx, visibleSlots.length, isDesktopPointer, prefersReducedMotion]);
-
-  const activeSlot = visibleSlots[activeSlotIdx];
+  const activeSlot = slots[activeSlotIdx] ?? slots[0];
+  const isEvening =
+    activeSlot &&
+    (activeSlot.time.includes("PM") &&
+      (parseInt(activeSlot.time, 10) >= 5 && parseInt(activeSlot.time, 10) !== 12 ||
+        activeSlot.time.includes("TBA")));
 
   return (
-    <div>
-      <section className="border-b border-ink bg-bg pb-12 pt-12 sm:pb-16 sm:pt-20">
-        <div className="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            as="h1"
-            eyebrow="The Stage Almanac • Tentative Timetable"
-            title="Two festival days, cleanly charted."
-            description="Switch days or filter by category and stage. Entries marked TBA lock once the winning theme and venue schedule finalize."
-          />
+    <div
+      className={cn(
+        "overflow-x-clip transition-colors duration-700",
+        isEvening ? "bg-[#070910] text-[#fcf6ea]" : "bg-[#0c111f] text-[#fcf6ea]"
+      )}
+    >
+      <RouteIntro
+        variant="orbital-dial"
+        chapterCode="04"
+        label="Solar Astrolabe"
+      />
 
-          <div className="mt-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <Tabs
-              items={dayTabs}
-              value={activeDay}
-              onChange={setActiveDay}
-              layoutId="schedule-day-pill"
-              ariaLabel="Select festival day"
-            />
-
-            <div className="flex flex-wrap gap-3" data-cursor="hide">
-              <div>
-                <label htmlFor="schedule-category-filter" className="sr-only">
-                  Filter by category
-                </label>
-                <select
-                  id="schedule-category-filter"
-                  value={categoryFilter}
-                  onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="h-11 rounded-pill border border-ink bg-surface px-4 text-sm text-ink shadow-elev-1 focus:border-accent focus:outline-none"
-                >
-                  {categories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      Category: {cat}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="schedule-venue-filter" className="sr-only">
-                  Filter by venue
-                </label>
-                <select
-                  id="schedule-venue-filter"
-                  value={venueFilter}
-                  onChange={(e) => setVenueFilter(e.target.value)}
-                  className="h-11 rounded-pill border border-ink bg-surface px-4 text-sm text-ink shadow-elev-1 focus:border-accent focus:outline-none"
-                >
-                  {venues.map((v) => (
-                    <option key={v} value={v}>
-                      Venue: {v}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Divider />
-
-      <section className="mx-auto max-w-container px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mb-10 flex flex-col justify-between gap-2 border-b border-border pb-6 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-              {currentDayObj.dateLabel}
+      <section className="mx-auto max-w-[1360px] px-4 pb-20 pt-28 sm:px-6 sm:pt-36 lg:px-10">
+        {/* Top Horizon Header */}
+        <div className="flex flex-col justify-between gap-6 border-b border-[#fcf6ea]/15 pb-8 lg:flex-row lg:items-end">
+          <div className="space-y-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/40 bg-highlight/12 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
+              {isEvening ? <Moon className="h-3 w-3" /> : <Sun className="h-3 w-3" />}
+              Tentative Timeline · {dayMeta.dateLabel}
+            </span>
+            <h1
+              className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#fcf6ea]"
+              style={{ fontSize: "clamp(2.8rem, 6.2vw, 5.4rem)" }}
+            >
+              Two Days In Sequence.
+            </h1>
+            <p className="max-w-xl text-sm leading-relaxed text-[#fcf6ea]/75 sm:text-base">
+              {dayMeta.subtitle}
             </p>
-            <h2 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
-              {currentDayObj.label} Run of Show
-            </h2>
           </div>
-          <p className="text-sm text-ink-muted">{currentDayObj.subtitle}</p>
+
+          {/* Day 01 / Day 02 Pill Switcher */}
+          <div role="tablist" aria-label="Festival days" className="flex gap-2 rounded-full border border-[#fcf6ea]/15 bg-[#0e1320] p-1.5">
+            {SCHEDULE_DAYS.map((day) => {
+              const active = day.id === activeDay;
+              return (
+                <button
+                  key={day.id}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  onClick={() => setActiveDay(day.id)}
+                  className={cn(
+                    "rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-colors",
+                    active
+                      ? "bg-highlight text-[#07090f]"
+                      : "text-[#fcf6ea]/75 hover:text-[#fcf6ea]"
+                  )}
+                >
+                  {day.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {visibleSlots.length === 0 ? (
-          <TBA
-            badgeText="No Slots Match Filters"
-            title="No scheduled items for that combination"
-            description="Reset category or venue filters to explore the full tentative timetable."
-            showSponsorCta
-          />
-        ) : (
-          <div className="grid gap-10 lg:grid-cols-12">
-            {/* Desktop Sticky Almanac Dial (Hidden strictly on Mobile so phones get a plain scannable list) */}
-            <aside className="hidden lg:col-span-4 lg:block">
-              <div className="sticky top-28 rounded-xl border-2 border-ink bg-surface p-6 shadow-elev-3">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
-                  Stage Clock Dial • Desktop Guide
-                </p>
+        {/* Category Filter Chips */}
+        <div className="mt-6 flex flex-wrap gap-1.5">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setCategoryFilter(cat)}
+              className={cn(
+                "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+                categoryFilter === cat
+                  ? "bg-[#fcf6ea] text-[#07090f] font-semibold"
+                  : "border border-[#fcf6ea]/15 bg-[#fcf6ea]/[0.04] text-[#fcf6ea]/75 hover:border-[#fcf6ea]/35"
+              )}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
 
-                <div className="relative mx-auto my-6 flex h-52 w-52 items-center justify-center">
-                  <InteractiveRing className="h-full w-full text-ink opacity-75" />
-                  <div
-                    ref={handRef}
-                    aria-hidden="true"
-                    className="absolute h-20 w-0.5 origin-bottom -translate-y-10 bg-accent"
-                  />
-                  <div className="relative z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full border-2 border-ink bg-surface-elevated text-center shadow-elev-1">
-                    <span className="font-mono text-[10px] font-bold text-accent">
-                      {activeSlot?.time ?? "TBA"}
-                    </span>
-                  </div>
+        {/* Desktop Astrolabe + Scannable Program Slots */}
+        <div ref={dialContainerRef} className="mt-12 grid gap-10 lg:grid-cols-12">
+          {/* Desktop Only Sticky Astrolabe Dial */}
+          <aside className="hidden lg:col-span-5 lg:block">
+            <div className="sticky top-28 rounded-[2rem] border border-[#fcf6ea]/15 bg-[#0a0e19]/90 p-8 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
+                <span>Festival Astrolabe</span>
+                <span>{dayMeta.label} · Beat {String(beatSnapshot.beat).padStart(2, "0")}</span>
+              </div>
+
+              <div className="relative mx-auto my-8 flex h-64 w-64 items-center justify-center">
+                <InteractiveRing className="h-full w-full text-highlight/45" />
+                <div className="absolute inset-6 rounded-full border border-dashed border-[#fcf6ea]/20" />
+                {/* Rotating Clock Hand */}
+                <div
+                  ref={handRef}
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                >
+                  <div className="h-24 w-[2px] -translate-y-12 origin-bottom rounded-full bg-gradient-to-t from-accent to-highlight shadow-[0_0_16px_rgba(245,184,65,0.65)]" />
                 </div>
-
-                {activeSlot && (
-                  <div className="space-y-1.5 border-t border-border pt-4">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
-                      Current Spotlight ({activeSlotIdx + 1}/{visibleSlots.length})
-                    </p>
-                    <p className="font-display text-lg font-bold text-ink">{activeSlot.title}</p>
-                    <p className="text-xs text-ink-muted">{activeSlot.venue}</p>
-                  </div>
-                )}
+                <div className="z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-highlight/50 bg-[#070910] text-center shadow-2xl">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-highlight">
+                    Slot Time
+                  </span>
+                  <span className="mt-0.5 font-display text-sm font-bold text-[#fcf6ea] tabular-nums-strict">
+                    {activeSlot?.time ?? "TBA"}
+                  </span>
+                </div>
               </div>
-            </aside>
 
-            {/* Timeline Column (Plain vertical scannable cards on mobile) */}
-            <div ref={listRef} className="relative pl-5 sm:pl-9 lg:col-span-8">
-              <div
-                aria-hidden="true"
-                className="absolute bottom-2 left-1.5 top-2 w-[2px] bg-border sm:left-3"
-              />
-              <div
-                ref={spineRef}
-                aria-hidden="true"
-                className="absolute bottom-2 left-1.5 top-2 hidden w-[2px] origin-top bg-accent sm:left-3 lg:block"
-              />
-
-              <div className="space-y-5">
-                {visibleSlots.map((slot, idx) => {
-                  const isSpotlit = isDesktopPointer && idx === activeSlotIdx && beatSnapshot.isAccent;
-                  return (
-                    <div key={slot.id} className="relative">
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "absolute -left-[20px] top-6 h-3.5 w-3.5 rounded-full border-2 transition-colors sm:-left-[30px]",
-                          slot.isFeatured || slot.isTBA || (isDesktopPointer && idx === activeSlotIdx)
-                            ? "border-ink bg-accent"
-                            : "border-border-strong bg-bg"
-                        )}
-                      />
-
-                      <Card
-                        elevation={slot.isFeatured ? 3 : 1}
-                        interactive
-                        className={cn(
-                          "border-2 transition-colors",
-                          slot.isTBA ? "border-dashed border-accent/60" : "border-ink/80",
-                          isSpotlit && "bg-surface-elevated"
-                        )}
-                      >
-                        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                          <div className="space-y-2">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <Badge variant={slot.isTBA ? "tba" : slot.isFeatured ? "highlight" : "neutral"}>
-                                {slot.category}
-                              </Badge>
-                              {slot.isFeatured && (
-                                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-accent">
-                                  <Sparkles className="h-3 w-3" aria-hidden="true" />
-                                  Highlight
-                                </span>
-                              )}
-                              {slot.isTBA && (
-                                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-accent">
-                                  Announcing Soon
-                                </span>
-                              )}
-                            </div>
-
-                            <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
-                              {slot.title}
-                              {slot.subtitle && (
-                                <span className="block font-sans text-xs font-medium text-ink-muted sm:inline sm:pl-2">
-                                  • {slot.subtitle}
-                                </span>
-                              )}
-                            </h3>
-                            <p className="max-w-[62ch] text-sm leading-relaxed text-ink-muted">
-                              {slot.description}
-                            </p>
-                          </div>
-
-                          <div className="flex shrink-0 flex-row flex-wrap gap-3 font-mono text-xs text-ink-muted sm:flex-col sm:items-end sm:text-right">
-                            <span className="inline-flex items-center gap-1.5 rounded-pill border border-ink bg-surface-elevated px-3 py-1 font-bold text-ink">
-                              <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                              {slot.time}
-                            </span>
-                            <span className="inline-flex items-center gap-1.5">
-                              <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                              {slot.venue}
-                            </span>
-                          </div>
-                        </div>
-                      </Card>
-                    </div>
-                  );
-                })}
-              </div>
+              {activeSlot && (
+                <div className="border-t border-[#fcf6ea]/15 pt-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+                    {activeSlot.category} · {activeSlot.venue}
+                  </p>
+                  <h2 className="mt-1 font-display text-2xl font-bold text-[#fcf6ea]">
+                    {activeSlot.title}
+                  </h2>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#fcf6ea]/75">
+                    {activeSlot.description}
+                  </p>
+                </div>
+              )}
             </div>
-          </div>
-        )}
+          </aside>
 
-        <div className="mt-12">
-          <TBA
-            badgeText="Schedule Subject to Theme Lock"
-            title="Additional Soundchecks & Courtyard Pop-Ups Announcing Soon"
-            description="Finalized set times and campus stage map coordinates will replace TBA placeholders shortly."
-            showSponsorCta
-          />
+          {/* Scannable Schedule Slots (Desktop + Plain Mobile List) */}
+          <div className="space-y-4 lg:col-span-7">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-highlight">
+              {dayMeta.label} Lineup ({slots.length} Slots)
+            </h2>
+
+            {slots.length > 0 ? (
+              slots.map((slot, idx) => {
+                const isSelected = idx === activeSlotIdx;
+                return (
+                  <div
+                    key={slot.id}
+                    onMouseEnter={() => setActiveSlotIdx(idx)}
+                    onClick={() => setActiveSlotIdx(idx)}
+                    className={cn(
+                      "rounded-2xl border p-5 transition-all sm:p-6",
+                      isSelected
+                        ? "border-highlight bg-[#121728] shadow-[0_12px_34px_rgba(0,0,0,0.35)]"
+                        : "border-[#fcf6ea]/15 bg-[#0b0f1b]/80 hover:border-[#fcf6ea]/30"
+                    )}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-highlight px-3 py-1 font-mono text-xs font-bold text-[#07090f] tabular-nums-strict">
+                          <Clock className="h-3 w-3" aria-hidden="true" />
+                          {slot.time}
+                        </span>
+                        <span className="rounded-full border border-[#fcf6ea]/20 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#fcf6ea]/80">
+                          {slot.category}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        {slot.isFeatured && (
+                          <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-highlight">
+                            <Sparkles className="h-3 w-3" /> Flagship
+                          </span>
+                        )}
+                        {slot.isTBA && <Badge variant="tba">TBA</Badge>}
+                      </div>
+                    </div>
+
+                    <div className="mt-3">
+                      {slot.subtitle && (
+                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+                          {slot.subtitle}
+                        </p>
+                      )}
+                      <h3 className="mt-0.5 font-display text-2xl font-bold text-[#fcf6ea]">
+                        {slot.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#fcf6ea]/75">
+                        {slot.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[#fcf6ea]/10 pt-3 text-xs text-[#fcf6ea]/65">
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-highlight" aria-hidden="true" />
+                        {slot.venue}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        {dayMeta.dateLabel}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <TBA
+                badgeText="Filtered Out"
+                title="No schedule slots match that filter"
+                description="Switch back to All categories to view the full day timeline."
+              />
+            )}
+          </div>
         </div>
       </section>
 

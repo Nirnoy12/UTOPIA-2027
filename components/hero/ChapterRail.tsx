@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const CHAPTERS = [
-  { id: "ch-01", num: "01", label: "Invitation" },
-  { id: "ch-02", num: "02", label: "Courtyard" },
-  { id: "ch-03", num: "03", label: "Rhythm" },
-  { id: "ch-04", num: "04", label: "Stages" },
-  { id: "ch-05", num: "05", label: "Archive" },
-  { id: "ch-06", num: "06", label: "Patronage" },
+  { id: "ch-01", num: "01", label: "Threshold" },
+  { id: "ch-02", num: "02", label: "Sound Loom" },
+  { id: "ch-03", num: "03", label: "Stage Optics" },
+  { id: "ch-04", num: "04", label: "Disciplines" },
+  { id: "ch-05", num: "05", label: "Patronage" },
 ] as const;
 
 export function ChapterRail() {
@@ -45,10 +44,10 @@ export function ChapterRail() {
 
   return (
     <nav
-      aria-label="Home Festival Chapters"
+      aria-label="Home Exhibition Chapters"
       onPointerEnter={() => setExpanded(true)}
       onPointerLeave={() => setExpanded(false)}
-      className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-1 rounded-lg border border-ink/25 bg-surface-elevated/92 p-2 shadow-elev-2 backdrop-blur-sm 2xl:flex"
+      className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-1.5 rounded-2xl border border-[#fcf6ea]/15 bg-[#080b14]/80 p-2 text-[#fcf6ea] shadow-[0_14px_34px_rgba(0,0,0,0.45)] backdrop-blur-xl 2xl:flex"
     >
       {CHAPTERS.map((ch) => {
         const active = activeId === ch.id;
@@ -58,8 +57,10 @@ export function ChapterRail() {
             type="button"
             onClick={() => jumpTo(ch.id)}
             className={cn(
-              "flex items-center gap-2 rounded-sm px-1.5 py-1 text-left font-mono text-[10px] uppercase tracking-wider transition-colors",
-              active ? "bg-accent text-accent-ink font-bold" : "text-ink-muted hover:text-ink"
+              "flex items-center gap-2 rounded-xl px-2 py-1.5 text-left font-mono text-[10px] uppercase tracking-wider transition-all",
+              active
+                ? "bg-highlight text-[#07090f] font-bold"
+                : "text-[#fcf6ea]/65 hover:text-[#fcf6ea]"
             )}
           >
             <span className="w-4">{ch.num}</span>

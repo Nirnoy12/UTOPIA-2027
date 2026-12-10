@@ -1,74 +1,81 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowUpRight, Compass } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
+import { ArrowLeft, Compass } from "lucide-react";
+import { RouteIntro } from "@/components/motion/RouteIntro";
 import { Button } from "@/components/ui/Button";
-import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
-import { useBeatClock } from "@/lib/motion";
+import { SPONSOR_FORM_URL } from "@/data/site";
 
 export default function NotFound() {
-  const beatSnapshot = useBeatClock("accent");
   const [aligned, setAligned] = useState(false);
-
-  const platesAligned = aligned || beatSnapshot.isSam;
 
   return (
     <section
       onPointerMove={() => setAligned(true)}
-      onPointerLeave={() => setAligned(false)}
-      onClick={() => setAligned((v) => !v)}
-      className="mx-auto flex min-h-[72vh] max-w-container flex-col items-center justify-center px-4 py-20 text-center sm:px-6 lg:px-8"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#070910] px-6 py-28 text-center text-[#fcf6ea]"
     >
-      <div className="max-w-2xl space-y-6">
-        <div className="flex justify-center">
-          <Badge variant="highlight">
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            Error 404 • Off-Register Print
-          </Badge>
-        </div>
+      <RouteIntro variant="prism-glitch" chapterCode="404" label="Signal Lost" />
 
-        {/* Off-register risograph 404 plates snapping neatly on Beat 01 / pointer hover */}
-        <div className="relative mx-auto flex h-32 items-center justify-center select-none sm:h-40">
+      <div className="relative flex flex-col items-center">
+        <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-highlight">
+          Stage Signal Misregistered
+        </span>
+
+        {/* Chromatic Prism Split Display */}
+        <button
+          type="button"
+          onClick={() => setAligned((p) => !p)}
+          aria-label="Toggle 404 prism alignment"
+          className="relative my-6 select-none font-display font-extrabold leading-none tracking-[-0.05em]"
+          style={{ fontSize: "clamp(6rem, 22vw, 15rem)" }}
+        >
           <span
             aria-hidden="true"
-            className="font-display text-7xl font-extrabold tracking-[-0.05em] text-accent/80 transition-transform duration-fast sm:text-9xl"
+            className="pointer-events-none absolute inset-0 text-accent mix-blend-screen transition-transform duration-500"
             style={{
-              transform: platesAligned ? "translate(0px, 0px)" : "translate(8px, -6px)",
+              transform: aligned ? "translate(0px, 0px)" : "translate(-12px, -6px)",
             }}
           >
             404
           </span>
-          <h1
-            className="absolute inset-0 flex items-center justify-center font-display text-7xl font-extrabold tracking-[-0.05em] text-ink transition-transform duration-fast sm:text-9xl"
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 text-highlight mix-blend-screen transition-transform duration-500"
             style={{
-              transform: platesAligned ? "translate(0px, 0px)" : "translate(-6px, 4px)",
+              transform: aligned ? "translate(0px, 0px)" : "translate(12px, 6px)",
             }}
           >
             404
-          </h1>
-        </div>
+          </span>
+          <span className="relative text-[#fcf6ea]">404</span>
+        </button>
 
-        <p className="font-display text-2xl font-bold text-ink">
-          This print sheet pulled off-stage.
+        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-4xl">
+          This stage wing hasn’t been built yet.
+        </h1>
+        <p className="mt-2 max-w-md text-sm text-[#fcf6ea]/75">
+          Move your pointer or tap the prism numerals above, or head straight back to the main courtyard or sponsor portal.
         </p>
 
-        <p className="text-base leading-relaxed text-ink-muted">
-          That route does not exist on {SITE_CONFIG.name}. Jump straight back to the main festival
-          courtyard or review our 2027 sponsorship prospectus.
-        </p>
-
-        <div className="flex flex-col justify-center gap-3 pt-4 sm:flex-row">
-          <Button href="/" variant="secondary" size="lg">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button
+            href="/"
+            variant="outline"
+            size="lg"
+            className="!rounded-full !border-[#fcf6ea]/25 !bg-[#fcf6ea]/5 !text-[#fcf6ea] hover:!border-highlight hover:!text-highlight"
+          >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to Home
+            Return To Courtyard
           </Button>
-          <Button href="/sponsors" variant="outline" size="lg">
-            Explore Sponsors
-          </Button>
-          <Button href={SPONSOR_FORM_URL} external variant="primary" size="lg" magnetic>
+          <Button
+            href={SPONSOR_FORM_URL}
+            external
+            variant="primary"
+            size="lg"
+            className="!rounded-full !border-0 !bg-accent !text-[#fcf6ea] hover:!bg-highlight hover:!text-[#07090f]"
+          >
+            <Compass className="h-4 w-4" aria-hidden="true" />
             Become a Sponsor
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
       </div>

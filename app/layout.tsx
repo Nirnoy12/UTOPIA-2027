@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { CanvasRuler } from "@/components/motion/CanvasRuler";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { MotionDebugHUD } from "@/components/motion/MotionDebugHUD";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -91,6 +92,22 @@ export default function RootLayout({
           style={{ opacity: "var(--grain-opacity, 0.045)" }}
         />
 
+        {/* Global Monet-inspired water reflection SVG displacement filter */}
+        <svg aria-hidden="true" className="pointer-events-none fixed h-0 w-0 overflow-hidden">
+          <defs>
+            <filter id="utopia-water-ripple" x="-5%" y="-10%" width="110%" height="120%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.012 0.065"
+                numOctaves="2"
+                seed="4"
+                result="noise"
+              />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="6.5" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+        </svg>
+
         <SkinProvider>
           <MotionProvider>
             <Suspense fallback={null}>
@@ -99,6 +116,7 @@ export default function RootLayout({
             </Suspense>
             <Preloader />
             <CustomCursor />
+            <CanvasRuler />
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-accent-ink"
@@ -106,7 +124,7 @@ export default function RootLayout({
               Skip to main content
             </a>
             <Navbar />
-            <main id="main-content" className="min-h-[calc(100vh-var(--nav-height))]">
+            <main id="main-content" className="min-h-screen">
               {children}
             </main>
             <Footer />

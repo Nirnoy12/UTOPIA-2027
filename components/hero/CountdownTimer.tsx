@@ -21,7 +21,13 @@ function computeTimeLeft(targetMs: number): TimeLeft {
   };
 }
 
-export function CountdownTimer({ targetISO }: { targetISO: string }) {
+export function CountdownTimer({
+  targetISO,
+  surface = "paper",
+}: {
+  targetISO: string;
+  surface?: "paper" | "nocturne";
+}) {
   const beatSnapshot = useBeatClock("accent");
   const targetMs = new Date(targetISO).getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
@@ -52,19 +58,38 @@ export function CountdownTimer({ targetISO }: { targetISO: string }) {
           <div
             key={unit.label}
             className={cn(
-              "flex flex-col items-center justify-center rounded-sm border bg-surface-elevated px-2 py-2.5 shadow-elev-1 transition-colors duration-fast sm:px-3",
-              beatPulse ? "border-accent" : "border-border-strong"
+              "flex flex-col items-center justify-center rounded-xl border px-2 py-2.5 transition-colors duration-fast sm:px-3",
+              surface === "nocturne"
+                ? cn(
+                    "bg-[#0d111d]/75 backdrop-blur-md",
+                    beatPulse ? "border-highlight" : "border-[#fcf6ea]/15"
+                  )
+                : cn(
+                    "bg-surface-elevated shadow-elev-1",
+                    beatPulse ? "border-accent" : "border-border-strong"
+                  )
             )}
           >
             <span
               className={cn(
                 "font-display text-2xl font-bold leading-none tracking-tight tabular-nums-strict sm:text-3xl",
-                idx === 0 ? "text-accent" : "text-ink"
+                surface === "nocturne"
+                  ? idx === 0
+                    ? "text-highlight"
+                    : "text-[#fcf6ea]"
+                  : idx === 0
+                    ? "text-accent"
+                    : "text-ink"
               )}
             >
               {unit.value}
             </span>
-            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+            <span
+              className={cn(
+                "mt-1 text-[10px] font-semibold uppercase tracking-[0.14em]",
+                surface === "nocturne" ? "text-[#fcf6ea]/65" : "text-ink-muted"
+              )}
+            >
               {unit.label}
             </span>
           </div>

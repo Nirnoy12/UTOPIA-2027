@@ -330,6 +330,69 @@ html[data-layer-grain="off"] .paper-grain-overlay {
   font-variant-numeric: tabular-nums;
 }
 
+/* Spatial exhibition nocturne contrast variables (skin-agnostic companion to paper/ink skins) */
+:root {
+  --stage-bg: #070910;
+  --stage-surface: #0e121f;
+  --stage-elevated: #151b2d;
+  --stage-ink: #fcf6ea;
+  --stage-ink-muted: #c2b8a8;
+  --stage-border: rgba(252, 246, 234, 0.14);
+}
+
+/* Monet-inspired water reflection typography & SVG displacement */
+.water-reflection-text {
+  transform: perspective(580px) rotateX(40deg) scaleY(-0.74);
+  transform-origin: center top;
+  filter: url(#utopia-water-ripple);
+  mix-blend-mode: screen;
+  opacity: 0.34;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Premotio-style difference headline collision over moving 3D plates */
+.mix-difference-hero {
+  mix-blend-mode: difference;
+  color: #f7f3eb;
+}
+
+/* Animated 4-bar equalizer indicator for sound HUD */
+@keyframes utopia-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: utopia-eq-bar 0.72s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+/* Slow ambient drift for veiled threshold glows */
+@keyframes utopia-cataract-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.09);
+  }
+}
+
+.cataract-drift {
+  animation: utopia-cataract-drift 11s ease-in-out infinite;
+}
+
+/* Clipped vertical marquee track for kinetic word swaps */
+.marquee-word-mask {
+  clip-path: inset(-0.22em 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

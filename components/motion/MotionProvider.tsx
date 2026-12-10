@@ -93,6 +93,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [curtainPhase, setCurtainPhase] = useState<"idle" | "entering" | "leaving">("idle");
   const [navDirection, setNavDirection] = useState<"forward" | "back">("forward");
+  const [targetRoute, setTargetRoute] = useState<string>("/");
   const [layers, setLayers] = useState<MotionLayersState>(DEFAULT_LAYERS);
 
   const lenisRef = useRef<Lenis | null>(null);
@@ -283,8 +284,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       }
 
       setNavDirection("forward");
+      setTargetRoute(href);
       setCurtainPhase("entering");
-      const coverDelay = tier === "desktop" ? 240 : 120;
+      const coverDelay = tier === "desktop" ? 230 : 120;
       transitionTimerRef.current = window.setTimeout(() => {
         router.push(href);
       }, coverDelay);
@@ -293,7 +295,30 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   );
 
   const Divider = skin.motifs.Divider;
-  const clipPreset = sceneTransition(skin, navDirection);
+  const clipPreset = (() => {
+    if (targetRoute.startsWith("/gallery")) {
+      return {
+        initial: { clipPath: "circle(0% at 50% 50%)", opacity: 0.9 },
+        enter: { clipPath: "circle(110% at 50% 50%)", opacity: 1 },
+        leave: { clipPath: "circle(0% at 50% 50%)", opacity: 0 },
+      };
+    }
+    if (targetRoute.startsWith("/events")) {
+      return {
+        initial: { clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" },
+        enter: { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" },
+        leave: { clipPath: "polygon(100% 0, 100% 0, 100% 100%, 100% 100%)" },
+      };
+    }
+    if (targetRoute.startsWith("/sponsors")) {
+      return {
+        initial: { clipPath: "inset(48% 0 48% 0)" },
+        enter: { clipPath: "inset(0% 0 0% 0)" },
+        leave: { clipPath: "inset(48% 0 48% 0)" },
+      };
+    }
+    return sceneTransition(skin, navDirection);
+  })();
 
   const contextValue = useMemo(
     () => ({
@@ -332,7 +357,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
           {curtainPhase !== "idle" && (
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none fixed inset-0 z-[70] flex flex-col justify-between bg-surface"
+              className="pointer-events-none fixed inset-0 z-[70] flex flex-col justify-between bg-[#07090f] text-[#fcf6ea]"
               initial={tier === "desktop" ? clipPreset.initial : { opacity: 0 }}
               animate={
                 curtainPhase === "entering"
@@ -349,14 +374,14 @@ export function MotionProvider({ children }: { children: ReactNode }) {
                 ease: skin.motion.easings.whip || MOTION_TOKENS.easings.emphasized,
               }}
             >
-              <Divider />
+              <Divider className="text-highlight/60" />
               <div className="flex flex-col items-center gap-3">
-                <Logo variant="monogram" />
-                <span className="font-display text-lg font-bold tracking-tight text-ink">
-                  {SITE_CONFIG.name}
+                <Logo variant="monogram" surface="ink" />
+                <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#fcf6ea]/70">
+                  {targetRoute === "/" ? "COURTYARD" : targetRoute.replace("/", "").toUpperCase()} · {SITE_CONFIG.name}
                 </span>
               </div>
-              <Divider />
+              <Divider className="text-highlight/60" />
             </motion.div>
           )}
         </AnimatePresence>

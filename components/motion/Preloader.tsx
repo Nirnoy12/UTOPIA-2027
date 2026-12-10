@@ -52,15 +52,16 @@ export function Preloader() {
         setMountedOverlay(false);
         return;
       }
+      overlay.style.pointerEvents = "none";
 
-      // Trigger match-cut handoff cleanly (quantized on beat when active, never delayed > 480ms)
       const finishOverlay = () => {
-        const dur = tier === "desktop" ? 0.56 : 0.34;
+        const dur = tier === "desktop" ? 0.42 : 0.2;
         gsap.to(overlay, {
           clipPath:
             tier === "desktop"
-              ? "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)"
+              ? "circle(0% at 50% 48%)"
               : "inset(0% 0% 100% 0%)",
+          opacity: 0,
           duration: dur,
           ease: skin.motion.easings.gsapWhip || NAMED_EASINGS.whip.gsap,
           onComplete: () => {
@@ -75,16 +76,14 @@ export function Preloader() {
         finishOverlay();
       }, 2);
 
-      // Fast failsafe guarantee so cold open completes swiftly (~<=1.3s total mobile)
       window.setTimeout(() => {
         cancelBeatWait();
         finishOverlay();
-      }, tier === "desktop" ? 240 : 120);
+      }, tier === "desktop" ? 220 : 100);
     },
     [enterWithSound, enterWithoutSound, prefersReducedMotion, setPreloaderDone, skin, tier]
   );
 
-  // Phase 1: Real Asset + Font Progress (max ~1.15s desktop / ~0.65s mobile)
   useEffect(() => {
     if (!hydrated) return;
     if (preloaderDone || prefersReducedMotion) {
@@ -103,7 +102,7 @@ export function Preloader() {
       return;
     }
 
-    const loadDur = tier === "desktop" ? 0.52 : 0.28;
+    const loadDur = tier === "desktop" ? 0.32 : 0.16;
     const strokePaths = overlay.querySelectorAll<SVGGeometryElement>(".preloader-draw");
     const drawTween = strokeDraw(strokePaths, {
       duration: loadDur * 0.85,
@@ -142,16 +141,15 @@ export function Preloader() {
       tl.from(
         sealEl,
         {
-          scale: 1.24,
-          rotate: -8,
+          scale: 1.18,
+          rotate: -6,
           duration: 0.34,
           ease: skin.motion.easings.gsapPress,
         },
-        0.14
+        0.1
       );
     }
 
-    // Ensure document.fonts finishes alongside timeline
     void document.fonts?.ready?.catch(() => undefined);
 
     return () => {
@@ -161,13 +159,12 @@ export function Preloader() {
     };
   }, [hydrated, preloaderDone, prefersReducedMotion, skin, tier]);
 
-  // Phase 2: Fast Entry Gate Auto-Continue failsafe so Mobile LCP stays crisp (< 2.2s)
   useEffect(() => {
     if (!assetsReady || gateInteracted || hasExitedRef.current) return;
 
     autoLiftRef.current = window.setTimeout(() => {
       exitWithMatchCut(false);
-    }, tier === "desktop" ? 640 : 240);
+    }, tier === "desktop" ? 420 : 90);
 
     return () => {
       if (autoLiftRef.current) window.clearTimeout(autoLiftRef.current);
@@ -187,7 +184,6 @@ export function Preloader() {
 
   if (!mountedOverlay || preloaderDone) return null;
 
-  const Divider = skin.motifs.Divider;
   const InteractiveRing = skin.motifs.InteractiveRing;
 
   return (
@@ -196,90 +192,96 @@ export function Preloader() {
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to UTOPIA 2027"
-      style={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      className="fixed inset-0 z-[85] flex flex-col justify-between bg-bg/92 backdrop-blur-[2px] text-ink lg:bg-bg"
+      style={{ clipPath: "circle(100% at 50% 50%)" }}
+      className="fixed inset-0 z-[85] flex flex-col justify-between overflow-hidden bg-[#07090f]/80 text-[#fcf6ea] backdrop-blur-sm lg:bg-[#07090f]"
     >
-      <div>
-        <Divider />
-        <div className="mx-auto flex max-w-container items-center justify-between px-5 pt-4 sm:px-10">
-          <Logo variant="compact" subtitle={skin.copy.themeName} />
-          <button
-            type="button"
-            onClick={() => exitWithMatchCut(false)}
-            className="rounded-pill border border-ink bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink shadow-[2px_2px_0_var(--color-text)] transition-transform active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
-          >
-            Skip
-          </button>
-        </div>
+      {/* Monet-inspired atmospheric drifting radial spotlights (lightweight pure CSS so LCP paints immediately) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="cataract-drift absolute -left-24 top-1/4 h-96 w-96 rounded-full bg-accent/25 mix-blend-screen blur-3xl" />
+        <div
+          className="cataract-drift absolute -right-20 bottom-1/4 h-96 w-96 rounded-full bg-highlight/20 mix-blend-screen blur-3xl"
+          style={{ animationDelay: "-5s" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07090f]/75 via-[#07090f]/45 to-[#07090f]/90" />
       </div>
 
-      {/* Centered Motif Ring + Logo Slot + Opt-In Sound Entry Gate */}
-      <div className="relative mx-auto flex w-full max-w-lg flex-col items-center justify-center px-6 text-center">
-        <div className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52">
+      {/* Top Corner Coordinates */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1360px] items-center justify-between px-6 pt-6 sm:px-10">
+        <Logo variant="compact" surface="ink" subtitle={skin.copy.themeName} />
+        <button
+          type="button"
+          onClick={() => exitWithMatchCut(false)}
+          className="rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#fcf6ea] backdrop-blur-md transition-colors hover:border-highlight hover:text-highlight"
+        >
+          Skip
+        </button>
+      </div>
+
+      {/* Centered Threshold Reticle + Audio Opt-In */}
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center justify-center px-6 text-center">
+        <div className="relative flex h-44 w-44 items-center justify-center sm:h-56 sm:w-56">
+          <div className="absolute inset-0 rounded-full border border-[#fcf6ea]/15" />
           <InteractiveRing
-            className="h-full w-full text-ink"
+            className="h-full w-full text-highlight/80"
             drawClass="preloader-draw"
           />
-          <div ref={sealRef} className="absolute flex items-center justify-center">
-            <Logo variant="monogram" className="h-14 w-14 text-lg shadow-elev-2" />
+          <div ref={sealRef} className="absolute flex flex-col items-center justify-center gap-1">
+            <span className="font-display text-5xl font-bold leading-none tracking-tight text-[#fcf6ea] tabular-nums-strict sm:text-6xl">
+              {String(count).padStart(3, "0")}
+            </span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.26em] text-[#fcf6ea]/65">
+              20 Jan 2027 · TBD
+            </span>
           </div>
         </div>
 
-        <p className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+        <p className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] text-[#fcf6ea] sm:text-4xl">
           {SITE_CONFIG.name}
         </p>
-        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-          {SITE_CONFIG.dateLabel} • Tentative • {skin.motion.beatClock.bpm} BPM
+        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.24em] text-highlight">
+          {skin.label} · {skin.motion.beatClock.bpm} BPM
         </p>
 
-        <div className="mt-4 h-[3px] w-full max-w-xs overflow-hidden rounded-full border border-border-strong bg-surface">
-          <div ref={progressRef} className="h-full w-full origin-left scale-x-0 bg-accent" />
+        <div className="mt-5 h-[2px] w-full max-w-xs overflow-hidden rounded-full bg-[#fcf6ea]/15">
+          <div ref={progressRef} className="h-full w-full origin-left scale-x-0 bg-highlight" />
         </div>
 
-        {/* Audio Opt-In Choice Gate */}
         <div
           onPointerEnter={() => setGateInteracted(true)}
           onFocus={() => setGateInteracted(true)}
-          className="mt-5 flex min-h-[3.25rem] flex-col items-center gap-2 sm:flex-row sm:justify-center"
+          className="mt-6 flex min-h-[3.25rem] flex-col items-center gap-2.5 sm:flex-row sm:justify-center"
         >
           {assetsReady ? (
             <>
               <button
                 type="button"
                 onClick={() => exitWithMatchCut(true)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-pill border border-ink bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent-ink shadow-[3px_3px_0_var(--color-text)] transition-transform hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#fcf6ea] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#07090f] shadow-[0_8px_30px_rgba(245,184,65,0.28)] transition-transform hover:-translate-y-0.5 active:scale-95 sm:w-auto"
               >
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
+                <Volume2 className="h-4 w-4 text-accent" aria-hidden="true" />
                 Enter with sound
               </button>
               <button
                 type="button"
                 onClick={() => exitWithMatchCut(false)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-pill border border-ink bg-surface-elevated px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink shadow-[2px_2px_0_var(--color-text)] transition-transform hover:bg-surface active:translate-x-[1px] active:translate-y-[1px] active:shadow-none sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/10 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#fcf6ea] backdrop-blur-md transition-colors hover:border-[#fcf6ea]/50 sm:w-auto"
               >
                 <VolumeX className="h-4 w-4" aria-hidden="true" />
                 Enter without sound
               </button>
             </>
           ) : (
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-              Preparing {skin.copy.themeName} Stage…
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#fcf6ea]/65">
+              Tuning courtyard stage…
             </span>
           )}
         </div>
       </div>
 
-      <div>
-        <div className="mx-auto flex max-w-container items-end justify-between px-6 pb-4 sm:px-10">
-          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-muted">
-            {skin.tagline}
-          </span>
-          <span className="font-display text-3xl font-extrabold leading-none tracking-tight text-ink tabular-nums-strict sm:text-5xl">
-            {String(count).padStart(2, "0")}
-            <span className="text-accent">%</span>
-          </span>
-        </div>
-        <Divider />
+      {/* Bottom Whisper Metadata */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1360px] items-center justify-between px-6 pb-6 text-[11px] uppercase tracking-[0.18em] text-[#fcf6ea]/60 sm:px-10">
+        <span>{skin.tagline}</span>
+        <span className="font-mono">{count}%</span>
       </div>
     </div>
   );
