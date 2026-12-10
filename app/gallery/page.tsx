@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
-import { GalleryArchive } from "@/components/sections/GalleryArchive";
-import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { GalleryMosaic } from "@/components/gallery/GalleryMosaic";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description:
-    "Explore UTOPIA festival photography and visual highlights across stage, dance, music, crowd, and backstage categories.",
-  alternates: { canonical: "/gallery" },
-  openGraph: {
-    title: `Gallery | ${SITE_CONFIG.name}`,
-    description: "Visual highlights from UTOPIA stages and student crowds.",
-    url: `${ENV.siteUrl}/gallery`,
-  },
+  description: "Stage, dance, music and crowd moments from past editions of UTOPIA.",
 };
 
 export default function GalleryPage() {
-  return <GalleryArchive />;
+  return <GalleryMosaic />;
 }

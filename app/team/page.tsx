@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
-import { TeamDirectory } from "@/components/sections/TeamDirectory";
-import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { TeamGrid } from "@/components/team/TeamGrid";
 
 export const metadata: Metadata = {
   title: "Team",
-  description:
-    "Meet the faculty coordinators, core committee, department heads, and engineering & design team behind UTOPIA 2027.",
-  alternates: { canonical: "/team" },
-  openGraph: {
-    title: `Team | ${SITE_CONFIG.name}`,
-    description: "Meet the organizers producing UTOPIA 2027.",
-    url: `${ENV.siteUrl}/team`,
-  },
+  description: "Faculty coordinators, the core committee, department heads, and the people who build the festival.",
 };
 
 export default function TeamPage() {
-  return <TeamDirectory />;
+  return <TeamGrid />;
 }

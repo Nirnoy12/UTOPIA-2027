@@ -1,26 +1,17 @@
-// FAKE DATA — Replace placeholder visual frames with real compressed festival photography before launch.
+// FAKE DATA — Images are generated stand-ins. Replace with real festival photography before launch.
 
 export type GalleryCategory = "Stage" | "Dance" | "Music" | "Crowd" | "Backstage";
+export type GalleryAspect = "portrait" | "landscape" | "square";
 
 export interface GalleryItem {
   id: string;
   title: string;
-  year: "2026" | "2025" | "2024";
   category: GalleryCategory;
   caption: string;
   src: string;
   alt: string;
-  aspect: "portrait" | "landscape" | "square";
-  width: number;
-  height: number;
+  aspect: GalleryAspect;
 }
-
-export const GALLERY_YEARS: Array<"All" | "2026" | "2025" | "2024"> = [
-  "All",
-  "2026",
-  "2025",
-  "2024",
-];
 
 export const GALLERY_CATEGORIES: Array<"All" | GalleryCategory> = [
   "All",
@@ -34,98 +25,56 @@ export const GALLERY_CATEGORIES: Array<"All" | GalleryCategory> = [
 export const GALLERY_DATA: GalleryItem[] = [
   {
     id: "gal-1",
-    title: "Main Stage Opening Beam",
-    year: "2026",
-    category: "Stage",
-    caption: "Full-width lighting rig & opening night crowd countdown.",
-    src: "/images/gallery/gal-1.svg",
-    alt: "Abstract main stage light beams over festival crowd silhouette (placeholder)",
+    title: "Dhol Under Strobes",
+    category: "Music",
+    caption: "Opening-night percussion battle in the courtyard.",
+    src: "/images/gallery/g1.png",
+    alt: "Long-exposure photo of a dhol drummer with motion-blurred sticks under warm stage light",
     aspect: "landscape",
-    width: 1200,
-    height: 800,
   },
   {
     id: "gal-2",
-    title: "Crew Synchrony Finals",
-    year: "2026",
+    title: "Crew Battle Circle",
     category: "Dance",
-    caption: "Inter-college crew finals drawing 4,000+ spectators at the amphitheatre.",
-    src: "/images/gallery/gal-2.svg",
-    alt: "Geometric stage dance formation silhouette artwork (placeholder)",
+    caption: "Crew finals drawing a ring of spectators under one spotlight.",
+    src: "/images/gallery/g2.png",
+    alt: "Dancers in a spotlit circle with dust hanging in the beam",
     aspect: "portrait",
-    width: 800,
-    height: 1050,
   },
   {
     id: "gal-3",
-    title: "Acoustic & Synth Crossover",
-    year: "2026",
-    category: "Music",
-    caption: "Midnight live band performance closing Day 01.",
-    src: "/images/gallery/gal-3.svg",
-    alt: "Acoustic waveform and concert spotlight illustration (placeholder)",
-    aspect: "square",
-    width: 900,
-    height: 900,
+    title: "Handloom Runway",
+    category: "Stage",
+    caption: "Concept fashion walk with textiles caught mid-turn.",
+    src: "/images/gallery/g3.png",
+    alt: "Fashion runway in ember light with handloom fabric in motion",
+    aspect: "landscape",
   },
   {
     id: "gal-4",
-    title: "Sponsor Experience Pavilion",
-    year: "2025",
-    category: "Crowd",
-    caption: "Interactive youth activation zone during peak afternoon footfall.",
-    src: "/images/gallery/gal-4.svg",
-    alt: "Architectural festival booth and crowd atmosphere graphic (placeholder)",
-    aspect: "landscape",
-    width: 1200,
-    height: 800,
+    title: "Acoustic Under the Tree",
+    category: "Music",
+    caption: "Afternoon baithak circle on the open lawn.",
+    src: "/images/gallery/g4.png",
+    alt: "Musicians seated in a circle under a tree at dusk with string instruments silhouetted",
+    aspect: "square",
   },
   {
     id: "gal-5",
-    title: "Greenroom Soundcheck",
-    year: "2025",
-    category: "Backstage",
-    caption: "Pre-show line check and stage cue rehearsal.",
-    src: "/images/gallery/gal-5.svg",
-    alt: "Minimalist backstage console and stage monitor illustration (placeholder)",
-    aspect: "portrait",
-    width: 800,
-    height: 1050,
+    title: "Night Concert Haze",
+    category: "Crowd",
+    caption: "Closing-night crowd under the main LED wall.",
+    src: "/images/gallery/g5.png",
+    alt: "Crowd silhouettes in front of a glowing LED screen during a night concert",
+    aspect: "landscape",
   },
   {
     id: "gal-6",
-    title: "Encore Under Floodlights",
-    year: "2024",
-    category: "Crowd",
-    caption: "Closing night anthem with 45+ visiting college contingents.",
-    src: "/images/gallery/gal-6.svg",
-    alt: "Wide festival audience horizon with warm floodlights (placeholder)",
-    aspect: "landscape",
-    width: 1200,
-    height: 800,
-  },
-  {
-    id: "gal-7",
-    title: "Cypher Circle Heat",
-    year: "2026",
-    category: "Dance",
-    caption: "Street freestyle quarter-finals in the central courtyard.",
-    src: "/images/gallery/gal-7.svg",
-    alt: "Circular cypher arena floor graphic (placeholder)",
-    aspect: "square",
-    width: 900,
-    height: 900,
-  },
-  {
-    id: "gal-8",
-    title: "Laser & Truss Calibration",
-    year: "2024",
-    category: "Stage",
-    caption: "Technical production team testing timecoded visuals.",
-    src: "/images/gallery/gal-8.svg",
-    alt: "Precision stage truss geometry placeholder visual",
+    title: "Banners & Marigolds",
+    category: "Backstage",
+    caption: "Hand-painted banners hung between old courtyard pillars.",
+    src: "/images/gallery/g6.png",
+    alt: "Hand-painted festival banners and marigold garlands between stone pillars at night",
     aspect: "portrait",
-    width: 800,
-    height: 1050,
   },
 ];

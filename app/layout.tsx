@@ -1,117 +1,65 @@
-import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { CustomCursor } from "@/components/motion/CustomCursor";
-import { MotionDebugHUD } from "@/components/motion/MotionDebugHUD";
-import { MotionProvider } from "@/components/motion/MotionProvider";
-import { Preloader } from "@/components/motion/Preloader";
-import { ThemeRuntime } from "@/components/motion/ThemeRuntime";
-import { SkinProvider } from "@/components/skins/SkinProvider";
-import { ACTIVE_SKIN_ID, SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
-import { getSkinById } from "@/lib/skins";
-import { SKIN_FONT_CLASSES } from "@/lib/skins/fonts";
+import { Instrument_Sans, Unbounded } from "next/font/google";
 import "./globals.css";
+import { Cursor } from "@/components/site/Cursor";
+import { Footer } from "@/components/site/Footer";
+import { MotionProviders } from "@/components/site/MotionProviders";
+import { Nav } from "@/components/site/Nav";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { SITE_CONFIG } from "@/data/site";
+import { ENV } from "@/lib/env";
 
-const defaultSkin = getSkinById(ACTIVE_SKIN_ID);
+const display = Unbounded({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["400", "500", "700", "900"],
+  display: "swap",
+});
 
-export const viewport: Viewport = {
-  themeColor: defaultSkin.palette.canvas.themeColorHex,
-  width: "device-width",
-  initialScale: 1,
-};
+const body = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(ENV.siteUrl),
   title: {
-    default: `${SITE_CONFIG.name} — College Cultural, Music & Dance Festival`,
-    template: `%s | ${SITE_CONFIG.name}`,
+    default: "UTOPIA 2027 — College Cultural, Music & Dance Festival",
+    template: "%s — UTOPIA 2027",
   },
   description: SITE_CONFIG.description,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
+    title: "UTOPIA 2027 — College Cultural, Music & Dance Festival",
+    description: SITE_CONFIG.description,
+    siteName: "UTOPIA 2027",
     type: "website",
-    url: ENV.siteUrl,
-    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
-    description: SITE_CONFIG.description,
-    siteName: SITE_CONFIG.name,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_CONFIG.name,
-    description: SITE_CONFIG.description,
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const eventJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Festival",
-    name: SITE_CONFIG.name,
-    url: ENV.siteUrl,
-    description: SITE_CONFIG.description,
-    startDate: SITE_CONFIG.tentativeDateISO,
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: {
-      "@type": "Place",
-      name: SITE_CONFIG.venue,
-    },
-    organizer: {
-      "@type": "Organization",
-      name: SITE_CONFIG.hostInstitute,
-      email: SITE_CONFIG.contactEmail,
-    },
-  };
+export const viewport: Viewport = {
+  themeColor: "#0B0A10",
+};
 
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-theme={defaultSkin.id}
-      data-skin={defaultSkin.id}
-      className={SKIN_FONT_CLASSES}
-    >
-      <body className="relative min-h-screen bg-bg text-ink antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
-        />
-
-        {/* Subtle paper/canvas grain overlay driven by active skin opacity */}
-        <div
-          aria-hidden="true"
-          className="paper-grain-overlay pointer-events-none fixed inset-0 z-[95] mix-blend-multiply"
-          style={{ opacity: "var(--grain-opacity, 0.045)" }}
-        />
-
-        <SkinProvider>
-          <MotionProvider>
-            <Suspense fallback={null}>
-              <ThemeRuntime />
-              <MotionDebugHUD />
-            </Suspense>
-            <Preloader />
-            <CustomCursor />
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-accent-ink"
-            >
-              Skip to main content
-            </a>
-            <Navbar />
-            <main id="main-content" className="min-h-[calc(100vh-var(--nav-height))]">
-              {children}
-            </main>
-            <Footer />
-          </MotionProvider>
-        </SkinProvider>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <MotionProviders>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:bg-ember focus:px-4 focus:py-2 focus:text-night"
+          >
+            Skip to main content
+          </a>
+          <SmoothScroll />
+          <Cursor />
+          <Nav />
+          <main id="main" className="min-h-screen">
+            {children}
+          </main>
+          <Footer />
+        </MotionProviders>
       </body>
     </html>
   );

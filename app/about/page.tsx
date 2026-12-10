@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { AboutExperience } from "@/components/sections/AboutExperience";
-import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { AboutChapters } from "@/components/about/AboutChapters";
+import { AboutHero } from "@/components/about/AboutHero";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Discover UTOPIA 2027 — an annual Indian college cultural, music, and dance festival bringing 45+ colleges and 15,000+ attendees together.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: `About | ${SITE_CONFIG.name}`,
-    description: SITE_CONFIG.about.body,
-    url: `${ENV.siteUrl}/about`,
-  },
+  description: "What UTOPIA feels like: a full day of culture, music, and movement on one campus courtyard.",
 };
 
 export default function AboutPage() {
-  return <AboutExperience />;
+  return (
+    <>
+      <AboutHero />
+      <AboutChapters />
+    </>
+  );
 }

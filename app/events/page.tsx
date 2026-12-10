@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
-import { EventsExplorer } from "@/components/sections/EventsExplorer";
-import { SITE_CONFIG } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { EventsDeck } from "@/components/events/EventsDeck";
 
 export const metadata: Metadata = {
   title: "Events",
-  description:
-    "Explore UTOPIA 2027 competitions across Dance, Music, Fashion, Literary, Gaming, and Creative Arts.",
-  alternates: { canonical: "/events" },
-  openGraph: {
-    title: `Events | ${SITE_CONFIG.name}`,
-    description:
-      "Browse flagship competitions, rules, prize pools, and register for UTOPIA 2027.",
-    url: `${ENV.siteUrl}/events`,
-  },
+  description: "Nine inter-college competitions across dance, music, fashion, debate, esports, and film.",
 };
 
 export default function EventsPage() {
-  return <EventsExplorer />;
+  return <EventsDeck />;
 }
