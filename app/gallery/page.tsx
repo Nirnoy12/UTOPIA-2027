@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GalleryArchive } from "@/components/sections/GalleryArchive";
+import { ParallaxGallery } from "@/components/sections/ParallaxGallery";
 import { SITE_CONFIG } from "@/data/site";
 import { ENV } from "@/lib/env";
 
@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function GalleryPage() {
-  return <GalleryArchive />;
+  return <ParallaxGallery />;
 }
