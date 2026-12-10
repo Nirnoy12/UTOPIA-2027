@@ -23,25 +23,25 @@ function smoothstep(edge0: number, edge1: number, x: number) {
   return t * t * (3 - 2 * t);
 }
 
-/**
- * Generates a razor-sharp 540x700 CanvasTexture for each team card:
- * clean rounded border, empty architectural portrait frame ready for photos,
- * student name, role, and crisp LinkedIn & GitHub badges.
- */
+// Clean SVG path silhouettes for LinkedIn & GitHub badges painted crisp on each 3D card
+const LINKEDIN_PATH =
+  "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z";
+const GITHUB_PATH =
+  "M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.338 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.016 10.016 0 0 0 22 12c0-5.525-4.475-10-10-10z";
+
 function buildMemberCardTexture(
   member: TeamMember,
   idx: number
 ): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 540;
-  canvas.height = 700;
+  canvas.width = 440;
+  canvas.height = 570;
   const ctx = canvas.getContext("2d");
 
   if (ctx) {
-    const isCrimsonVariant = idx % 5 === 2;
+    const isCrimsonVariant = idx % 6 === 2;
     const isInkVariant = idx % 4 === 1;
 
-    // Card Surface
     const bg = isCrimsonVariant
       ? "#b92b15"
       : isInkVariant
@@ -52,128 +52,122 @@ function buildMemberCardTexture(
       isCrimsonVariant || isInkVariant
         ? "rgba(252, 246, 234, 0.72)"
         : "rgba(17, 18, 23, 0.62)";
-    const slotBg =
-      isCrimsonVariant
-        ? "#8c1e0d"
-        : isInkVariant
-          ? "#1d2130"
-          : "#ebe6dc";
+    const slotBg = isCrimsonVariant ? "#8c1e0d" : isInkVariant ? "#1d2130" : "#eae6dc";
     const borderCol =
       isCrimsonVariant || isInkVariant
         ? "rgba(252, 246, 234, 0.22)"
         : "rgba(17, 18, 23, 0.14)";
 
-    // Rounded background rect
-    const r = 28;
+    // Card frame
     ctx.fillStyle = bg;
     ctx.beginPath();
-    ctx.roundRect(0, 0, canvas.width, canvas.height, r);
+    ctx.roundRect(0, 0, canvas.width, canvas.height, 24);
     ctx.fill();
 
-    // Border stroke
     ctx.strokeStyle = borderCol;
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.roundRect(2, 2, canvas.width - 4, canvas.height - 4, r - 2);
+    ctx.roundRect(2, 2, canvas.width - 4, canvas.height - 4, 22);
     ctx.stroke();
 
-    // Top metadata pill
+    // Header tag
     ctx.fillStyle = muted;
-    ctx.font = "600 17px ui-monospace, SFMono-Regular, monospace";
-    ctx.fillText(`0${idx + 1}`.slice(-2) + ` · ${(member.department ?? member.group).toUpperCase()}`, 32, 48);
+    ctx.font = "600 13px ui-monospace, SFMono-Regular, monospace";
+    const numStr = String(idx + 1).padStart(2, "0");
+    ctx.fillText(
+      `${numStr} · ${(member.department ?? member.group).toUpperCase()}`,
+      26,
+      38
+    );
 
-    // Empty Studio Portrait Slot (waiting for photo later)
-    const sx = 32;
-    const sy = 72;
-    const sw = canvas.width - 64;
-    const sh = 420;
+    // Empty Studio Photo Frame (intentionally blank until portraits are added)
+    const sx = 26;
+    const sy = 56;
+    const sw = canvas.width - 52;
+    const sh = 340;
     ctx.fillStyle = slotBg;
     ctx.beginPath();
-    ctx.roundRect(sx, sy, sw, sh, 18);
+    ctx.roundRect(sx, sy, sw, sh, 16);
     ctx.fill();
 
-    // Subtle viewfinder crop brackets + crosshair inside empty photo slot
-    ctx.strokeStyle = isCrimsonVariant || isInkVariant ? "rgba(252, 246, 234, 0.24)" : "rgba(17, 18, 23, 0.18)";
-    ctx.lineWidth = 2;
+    // Subtle viewfinder crop brackets + crosshair inside empty frame
+    ctx.strokeStyle =
+      isCrimsonVariant || isInkVariant
+        ? "rgba(252, 246, 234, 0.22)"
+        : "rgba(17, 18, 23, 0.16)";
+    ctx.lineWidth = 1.6;
     const cx = sx + sw / 2;
     const cy = sy + sh / 2;
     ctx.beginPath();
-    ctx.arc(cx, cy, 46, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 36, 0, Math.PI * 2);
     ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(cx - 64, cy);
-    ctx.lineTo(cx - 24, cy);
-    ctx.moveTo(cx + 24, cy);
-    ctx.lineTo(cx + 64, cy);
-    ctx.moveTo(cx, cy - 64);
-    ctx.lineTo(cx, cy - 24);
-    ctx.moveTo(cx, cy + 24);
-    ctx.lineTo(cx, cy + 64);
-    ctx.stroke();
-
-    // Corner brackets
-    const bLen = 18;
-    const inset = 18;
-    ctx.beginPath();
-    // TL
-    ctx.moveTo(sx + inset, sy + inset + bLen);
-    ctx.lineTo(sx + inset, sy + inset);
-    ctx.lineTo(sx + inset + bLen, sy + inset);
-    // TR
-    ctx.moveTo(sx + sw - inset - bLen, sy + inset);
-    ctx.lineTo(sx + sw - inset, sy + inset);
-    ctx.lineTo(sx + sw - inset, sy + inset + bLen);
-    // BL
-    ctx.moveTo(sx + inset, sy + sh - inset - bLen);
-    ctx.lineTo(sx + inset, sy + sh - inset);
-    ctx.lineTo(sx + inset + bLen, sy + sh - inset);
-    // BR
-    ctx.moveTo(sx + sw - inset - bLen, sy + sh - inset);
-    ctx.lineTo(sx + sw - inset, sy + sh - inset);
-    ctx.lineTo(sx + sw - inset, sy + sh - inset - bLen);
+    ctx.moveTo(cx - 50, cy);
+    ctx.lineTo(cx - 18, cy);
+    ctx.moveTo(cx + 18, cy);
+    ctx.lineTo(cx + 50, cy);
+    ctx.moveTo(cx, cy - 50);
+    ctx.lineTo(cx, cy - 18);
+    ctx.moveTo(cx, cy + 18);
+    ctx.lineTo(cx, cy + 50);
     ctx.stroke();
 
     ctx.fillStyle = muted;
     ctx.textAlign = "center";
-    ctx.font = "600 15px ui-monospace, SFMono-Regular, monospace";
-    ctx.fillText("PORTRAIT READY · CLICK TO VIEW", cx, cy + 84);
+    ctx.font = "600 12px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("PORTRAIT SLOT READY", cx, cy + 68);
     ctx.textAlign = "left";
 
     // Student Name
     ctx.fillStyle = fg;
-    ctx.font = "700 32px system-ui, -apple-system, sans-serif";
-    ctx.fillText(member.name, 32, 545, canvas.width - 64);
+    ctx.font = "700 26px system-ui, -apple-system, sans-serif";
+    ctx.fillText(member.name, 26, 438, canvas.width - 52);
 
     // Role
     ctx.fillStyle = muted;
-    ctx.font = "500 20px system-ui, -apple-system, sans-serif";
-    ctx.fillText(member.role, 32, 580, canvas.width - 64);
+    ctx.font = "500 16px system-ui, -apple-system, sans-serif";
+    ctx.fillText(member.role, 26, 466, canvas.width - 52);
 
-    // Divider line
+    // Rule divider
     ctx.strokeStyle = borderCol;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(32, 608);
-    ctx.lineTo(canvas.width - 32, 608);
+    ctx.moveTo(26, 488);
+    ctx.lineTo(canvas.width - 26, 488);
     ctx.stroke();
 
-    // LinkedIn & GitHub visual chips at card bottom
-    ctx.fillStyle = isCrimsonVariant || isInkVariant ? "rgba(252,246,234,0.12)" : "rgba(17,18,23,0.08)";
-    ctx.beginPath();
-    ctx.roundRect(32, 626, 128, 42, 21);
-    ctx.roundRect(172, 626, 122, 42, 21);
-    ctx.fill();
+    // Interactive Bottom Chips: LinkedIn Icon (left) & GitHub Icon (middle-left)
+    const drawIconBadge = (x: number, y: number, svgPath: string) => {
+      ctx.fillStyle =
+        isCrimsonVariant || isInkVariant
+          ? "rgba(252,246,234,0.14)"
+          : "rgba(17,18,23,0.08)";
+      ctx.beginPath();
+      ctx.arc(x + 20, y + 20, 20, 0, Math.PI * 2);
+      ctx.fill();
 
-    ctx.fillStyle = fg;
-    ctx.font = "700 17px system-ui, -apple-system, sans-serif";
-    ctx.fillText("in · LinkedIn", 48, 653);
-    ctx.fillText("gh · GitHub", 188, 653);
+      ctx.save();
+      ctx.translate(x + 8, y + 8);
+      ctx.scale(1, 1);
+      ctx.fillStyle = fg;
+      try {
+        const p2d = new Path2D(svgPath);
+        ctx.fill(p2d);
+      } catch {
+        ctx.fillRect(0, 0, 14, 14);
+      }
+      ctx.restore();
+    };
 
-    // Expand prompt right
+    drawIconBadge(26, 506, LINKEDIN_PATH);
+    drawIconBadge(78, 506, GITHUB_PATH);
+
+    // Right Fullscreen hint
     ctx.fillStyle = isCrimsonVariant ? "#f5b841" : "#d9381e";
     ctx.textAlign = "right";
-    ctx.font = "700 16px ui-monospace, SFMono-Regular, monospace";
-    ctx.fillText("EXPAND ↗", canvas.width - 34, 653);
+    ctx.font = "700 13px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("FULLSCREEN ↗", canvas.width - 26, 531);
+    ctx.textAlign = "left";
   }
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -215,9 +209,9 @@ export function TeamSpiralCanvas({
       44,
       Math.max(host.clientWidth, 1) / Math.max(host.clientHeight, 1),
       0.1,
-      80
+      90
     );
-    camera.position.set(0, 0, 12.2);
+    camera.position.set(0, 0, 12.6);
 
     const ambient = new THREE.AmbientLight(0xffffff, 1.35);
     scene.add(ambient);
@@ -230,13 +224,12 @@ export function TeamSpiralCanvas({
     rimLight.position.set(-7, -4, 6);
     scene.add(rimLight);
 
-    // Master group for wall/tilt rotation at stages 4 -> 5
     const masterGroup = new THREE.Group();
     scene.add(masterGroup);
 
-    const cardW = 1.68;
-    const cardH = 2.18;
-    const geom = new THREE.PlaneGeometry(cardW, cardH, 6, 6);
+    const cardW = 1.62;
+    const cardH = 2.1;
+    const geom = new THREE.PlaneGeometry(cardW, cardH, 4, 4);
     const backGeom = new THREE.PlaneGeometry(cardW, cardH, 1, 1);
 
     interface CardNode {
@@ -263,7 +256,7 @@ export function TeamSpiralCanvas({
       cardHolder.add(mesh);
 
       const backMat = new THREE.MeshStandardMaterial({
-        color: idx % 5 === 2 ? 0x8c1e0d : idx % 4 === 1 ? 0x11131c : 0xe4dfd5,
+        color: idx % 6 === 2 ? 0x8c1e0d : idx % 4 === 1 ? 0x11131c : 0xe4dfd5,
         roughness: 0.6,
         side: THREE.FrontSide,
       });
@@ -275,12 +268,12 @@ export function TeamSpiralCanvas({
 
       masterGroup.add(cardHolder);
 
-      // Deterministic sculptural scatter layout mirroring premotio hero spread
-      const angle = (idx / Math.max(members.length, 1)) * Math.PI * 2;
-      const ringRadius = 3.1 + (idx % 3) * 1.45;
-      const sx = Math.cos(angle + idx * 0.4) * ringRadius * 1.35;
-      const sy = Math.sin(angle * 1.3 + idx) * 2.55;
-      const sz = -2.2 + ((idx % 4) - 1.5) * 1.25;
+      // Wide airy initial 3D scatter across the entire viewport for 60 cards
+      const angle = (idx / Math.max(members.length, 1)) * Math.PI * 6;
+      const ringRadius = 2.8 + (idx % 5) * 1.1;
+      const sx = Math.cos(angle + idx * 0.35) * ringRadius * 1.45;
+      const sy = Math.sin(angle * 0.9 + idx * 0.6) * 3.1;
+      const sz = -4.5 + ((idx % 6) - 2.5) * 1.15;
 
       return {
         group: cardHolder,
@@ -289,20 +282,21 @@ export function TeamSpiralCanvas({
         texture,
         scatterPos: new THREE.Vector3(sx, sy, sz),
         scatterRot: new THREE.Euler(
-          Math.sin(idx * 1.7) * 0.45,
-          Math.cos(idx * 1.3) * 0.55,
-          Math.sin(idx * 0.9) * 0.35
+          Math.sin(idx * 1.4) * 0.38,
+          Math.cos(idx * 1.1) * 0.48,
+          Math.sin(idx * 0.7) * 0.28
         ),
-        seed: idx * 0.85,
+        seed: idx * 0.55,
       };
     });
 
-    // Pointer + Raycasting state
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
     let hoveredMesh: THREE.Mesh | null = null;
     let pointerDownPos = { x: 0, y: 0 };
+
+    const frontMeshes = cards.map((c) => c.mesh);
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = host.getBoundingClientRect();
@@ -313,10 +307,7 @@ export function TeamSpiralCanvas({
 
       pointerNdc.set(nx, ny);
       raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(
-        cards.map((c) => c.mesh),
-        false
-      );
+      const hits = raycaster.intersectObjects(frontMeshes, false);
       hoveredMesh = hits.length > 0 ? (hits[0].object as THREE.Mesh) : null;
       host.style.cursor = hoveredMesh ? "pointer" : "default";
     };
@@ -332,14 +323,25 @@ export function TeamSpiralCanvas({
       pointerNdc.x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
       pointerNdc.y = -((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 + 1;
       raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(
-        cards.map((c) => c.mesh),
-        false
-      );
+      const hits = raycaster.intersectObjects(frontMeshes, false);
       if (hits.length > 0) {
-        const hitIdx = hits[0].object.userData.memberIndex as number;
+        const hit = hits[0];
+        const hitIdx = hit.object.userData.memberIndex as number;
         const m = members[hitIdx];
-        if (m) onSelectRef.current(m);
+        if (!m) return;
+
+        // Distinct UV click hit-boxes for LinkedIn (bottom-left) & GitHub (beside LinkedIn)
+        if (hit.uv && hit.uv.y <= 0.14) {
+          if (hit.uv.x >= 0.04 && hit.uv.x <= 0.16 && m.linkedin) {
+            window.open(m.linkedin, "_blank", "noopener,noreferrer");
+            return;
+          }
+          if (hit.uv.x > 0.16 && hit.uv.x <= 0.29 && m.github) {
+            window.open(m.github, "_blank", "noopener,noreferrer");
+            return;
+          }
+        }
+        onSelectRef.current(m);
       }
     };
 
@@ -364,67 +366,84 @@ export function TeamSpiralCanvas({
       if (disposed) return;
       const t = (now - startTime) * 0.001;
 
-      smoothP = lerp(smoothP, progressRef.current, 0.11);
-      pointer.x = lerp(pointer.x, pointer.tx, 0.08);
-      pointer.y = lerp(pointer.y, pointer.ty, 0.08);
+      // Slower silky scroll damping so motion feels unhurried & weighted
+      smoothP = lerp(smoothP, progressRef.current, 0.065);
+      pointer.x = lerp(pointer.x, pointer.tx, 0.07);
+      pointer.y = lerp(pointer.y, pointer.ty, 0.07);
 
       const p = clamp01(smoothP);
 
-      // Phase weights matching premotio video + straighten finale
-      const wCyl = smoothstep(0.10, 0.28, p) * (1 - smoothstep(0.36, 0.50, p));
-      const wHelix = smoothstep(0.34, 0.48, p) * (1 - smoothstep(0.55, 0.68, p));
-      const wWall = smoothstep(0.54, 0.70, p);
-      const wStraighten = smoothstep(0.76, 0.94, p);
+      // Slow deliberate phases spanning full scroll height:
+      // 0.00-0.14 Scatter | 0.14-0.32 Angled Cylinder | 0.32-0.52 Angled Spiral
+      // 0.52-0.68 Tilted Mosaic Wall ("Our Team.") | 0.68-0.78 Straighten & Zoom Bigger
+      // 0.78-1.00 Smooth vertical pan across all 15 rows of 60 larger straightened cards
+      const wCyl = smoothstep(0.08, 0.24, p) * (1 - smoothstep(0.32, 0.45, p));
+      const wHelix = smoothstep(0.30, 0.43, p) * (1 - smoothstep(0.50, 0.62, p));
+      const wWall = smoothstep(0.49, 0.64, p);
+      const wStraighten = smoothstep(0.67, 0.78, p);
+      const wPan = smoothstep(0.77, 1.0, p);
 
-      // Master group tilts cleanly into Premotio left angled grid at Stage 4, then straightens centered at Stage 5
-      const tiltGroupFactor = wWall * (1 - wStraighten);
-      masterGroup.position.x = lerp(0, -2.65 * tiltGroupFactor, wWall);
-      masterGroup.position.y = lerp(0, -0.22, wStraighten);
-      masterGroup.rotation.y = 0.44 * tiltGroupFactor;
-      masterGroup.rotation.x = -0.22 * tiltGroupFactor;
-      masterGroup.rotation.z = 0.11 * tiltGroupFactor;
+      // Initial Spiral & Cylinder sit at a crisp 3D angle, intensifying at Angled Wall, flattening to 0 at Stage 5
+      const angledSpiralFactor = clamp01(wCyl * 0.75 + wHelix * 0.9 + wWall * (1 - wStraighten));
+      const wallTiltOnly = wWall * (1 - wStraighten);
 
-      camera.position.x = pointer.x * 0.35 * (1 - wStraighten * 0.6);
-      camera.position.y = pointer.y * 0.25 * (1 - wStraighten * 0.6);
-      camera.position.z = lerp(lerp(12.2, 13.6, tiltGroupFactor), 14.9, wStraighten);
+      // Grid layout metrics: 4 columns x 15 rows = 60 cards
+      const cols = 4;
+      const rows = Math.ceil(members.length / cols); // 15
+      const wallSpaceX = lerp(1.78, 2.36, wStraighten);
+      const wallSpaceY = lerp(2.24, 2.94, wStraighten);
+
+      // Vertical glide bounds so Top Rows -> Bottom Rows of all 60 big cards sweep cleanly past camera
+      const maxSpanY = ((rows - 1) * wallSpaceY) / 2;
+      const straightenedYStart = -maxSpanY + 1.55;
+      const straightenedYEnd = maxSpanY - 1.55;
+      const glideY = lerp(straightenedYStart, straightenedYEnd, wPan);
+
+      masterGroup.position.x = lerp(0, -2.55 * wallTiltOnly, wWall);
+      masterGroup.position.y = lerp(0, glideY, wStraighten);
+      masterGroup.rotation.y = lerp(0.32 * angledSpiralFactor, 0.46 * wallTiltOnly, wWall);
+      masterGroup.rotation.x = lerp(-0.24 * angledSpiralFactor, -0.22 * wallTiltOnly, wWall);
+      masterGroup.rotation.z = lerp(0.14 * angledSpiralFactor, 0.11 * wallTiltOnly, wWall);
+
+      camera.position.x = pointer.x * 0.3 * (1 - wStraighten * 0.75);
+      camera.position.y = pointer.y * 0.22 * (1 - wStraighten * 0.75);
+      // Push camera noticeably closer when straightened so cards appear MUCH larger ("the size should be more")
+      camera.position.z = lerp(lerp(13.0, 14.4, angledSpiralFactor), 9.6, wStraighten);
       camera.lookAt(0, 0, 0);
 
       const n = cards.length;
-      const cols = 4;
 
       cards.forEach((node, idx) => {
         const { group, mesh, scatterPos, scatterRot, seed } = node;
 
-        // 1. Scatter + gentle idle tumble
-        const sX = scatterPos.x + Math.sin(t * 0.65 + seed) * 0.18;
-        const sY = scatterPos.y + Math.cos(t * 0.55 + seed) * 0.2;
+        // 1. Wide orbit scatter (slow gentle drift)
+        const sX = scatterPos.x + Math.sin(t * 0.26 + seed) * 0.14;
+        const sY = scatterPos.y + Math.cos(t * 0.22 + seed) * 0.16;
         const sZ = scatterPos.z;
 
-        // 2. Tight Cylindrical Stack / Turbine Wheel (00:04 - 00:05)
-        const cylAngle = (idx / n) * Math.PI * 2 + p * 6.5 + t * 0.18;
-        const cylRadius = 2.75;
+        // 2. Angled Radial Cylinder (slower spin speed: t * 0.055 + p * 2.6)
+        const layerIndex = idx % 2;
+        const cylAngle = (idx / n) * Math.PI * 2 + p * 2.6 + t * 0.055;
+        const cylRadius = 3.25;
         const cX = Math.sin(cylAngle) * cylRadius;
-        const cY = Math.cos(cylAngle * 2) * 0.08;
-        const cZ = Math.cos(cylAngle) * cylRadius - 0.8;
+        const cY = (layerIndex - 0.5) * 1.45;
+        const cZ = Math.cos(cylAngle) * cylRadius - 0.6;
 
-        // 3. Ascending Spiral Helix Swirl (00:06 - 00:08)
+        // 3. Multi-turn Ascending Spiral Helix (slower rotation)
         const helixU = idx / Math.max(n - 1, 1);
-        const helixTheta = helixU * Math.PI * 3.1 - p * 4.8;
-        const helixRad = 1.9 + helixU * 2.5;
-        const hX = Math.sin(helixTheta) * helixRad - (1 - helixU) * 1.1;
-        const hY = (helixU - 0.5) * 4.8;
-        const hZ = Math.cos(helixTheta) * helixRad - 2.0;
+        const helixTheta = helixU * Math.PI * 4.5 - p * 2.2 - t * 0.04;
+        const helixRad = 1.9 + helixU * 2.9;
+        const hX = Math.sin(helixTheta) * helixRad - (1 - helixU) * 1.0;
+        const hY = (helixU - 0.5) * 5.8;
+        const hZ = Math.cos(helixTheta) * helixRad - 2.4;
 
-        // 4 & 5. 4x4 Wall Grid (tight angled at Stage 4 -> clean spaced straight grid at Stage 5)
+        // 4 & 5. 4 x 15 Grid (compact angled wall -> large centered front grid)
         const col = idx % cols;
         const row = Math.floor(idx / cols);
-        const wallSpaceX = lerp(1.86, 2.15, wStraighten);
-        const wallSpaceY = lerp(2.36, 2.38, wStraighten);
-        const wX = (col - 1.5) * wallSpaceX;
-        const wY = (1.5 - row) * wallSpaceY;
+        const wX = (col - (cols - 1) / 2) * wallSpaceX;
+        const wY = ((rows - 1) / 2 - row) * wallSpaceY;
         const wZ = 0;
 
-        // Progressive interpolation across states
         let tx = lerp(sX, cX, wCyl);
         let ty = lerp(sY, cY, wCyl);
         let tz = lerp(sZ, cZ, wCyl);
@@ -439,14 +458,13 @@ export function TeamSpiralCanvas({
 
         group.position.set(tx, ty, tz);
 
-        // Card rotations matching stage geometry -> 0 when laid on wall/straight
         const rx = lerp(
-          lerp(scatterRot.x + Math.sin(t * 0.4 + seed) * 0.08, 0, wCyl),
+          lerp(scatterRot.x + Math.sin(t * 0.18 + seed) * 0.06, 0, wCyl),
           0,
           Math.max(wHelix, wWall)
         );
         const ry = lerp(
-          lerp(scatterRot.y + Math.cos(t * 0.35 + seed) * 0.1, cylAngle, wCyl),
+          lerp(scatterRot.y + Math.cos(t * 0.16 + seed) * 0.07, cylAngle, wCyl),
           lerp(helixTheta, 0, wWall),
           Math.max(wHelix, wWall)
         );
@@ -454,10 +472,9 @@ export function TeamSpiralCanvas({
 
         group.rotation.set(rx, ry, rz);
 
-        // Subtle hover pop when clickable
         const isHover = hoveredMesh === mesh;
-        const baseScale = lerp(0.92, 0.96, wStraighten);
-        group.scale.setScalar(isHover ? baseScale * 1.07 : baseScale);
+        const baseScale = lerp(0.86, 1.24, wStraighten);
+        group.scale.setScalar(isHover ? baseScale * 1.06 : baseScale);
       });
 
       renderer.render(scene, camera);

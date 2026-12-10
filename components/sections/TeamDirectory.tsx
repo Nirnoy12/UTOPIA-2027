@@ -2,10 +2,9 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowDown,
   Camera,
   ChevronLeft,
   ChevronRight,
@@ -16,7 +15,7 @@ import {
 } from "lucide-react";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { SponsorBanner } from "@/components/sections/SponsorBanner";
-import { TEAM_DATA, TEAM_GROUPS, TeamGroup, TeamMember } from "@/data/team";
+import { TEAM_DATA, TeamMember } from "@/data/team";
 import { MOTION_TOKENS, useDeviceCapabilities } from "@/lib/motion";
 import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
@@ -32,17 +31,10 @@ export function TeamDirectory() {
   const progressRef = useRef<number>(0);
 
   const [phase, setPhase] = useState<StagePhase>("scatter");
-  const [activeGroup, setActiveGroup] = useState<"All" | TeamGroup>("All");
   const [fullscreenMember, setFullscreenMember] = useState<TeamMember | null>(null);
 
   const { isDesktopPointer, prefersReducedMotion, enableWebGL } = useDeviceCapabilities();
 
-  const filteredMembers = useMemo(() => {
-    if (activeGroup === "All") return TEAM_DATA;
-    return TEAM_DATA.filter((m) => m.group === activeGroup);
-  }, [activeGroup]);
-
-  // Drive smooth Three.js spiral progress strictly via ref + coarse phase state switches
   useEffect(() => {
     if (!isDesktopPointer || prefersReducedMotion) return;
 
@@ -55,7 +47,7 @@ export function TeamDirectory() {
       progressRef.current = p;
 
       const nextPhase: StagePhase =
-        p < 0.2 ? "scatter" : p < 0.54 ? "spiral" : p < 0.78 ? "angled" : "straight";
+        p < 0.14 ? "scatter" : p < 0.49 ? "spiral" : p < 0.67 ? "angled" : "straight";
       setPhase((prev) => (prev === nextPhase ? prev : nextPhase));
     };
 
@@ -89,26 +81,24 @@ export function TeamDirectory() {
     };
   }, [fullscreenMember, stepFullscreen]);
 
-  const jumpToGrid = () => {
-    document.getElementById("crew-grid")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const useDesktopSpiral = isDesktopPointer && enableWebGL && !prefersReducedMotion;
 
   return (
     <div className="overflow-x-clip bg-[#f5f5f7] text-[#111217]">
       <RouteIntro
         variant="press-stamp"
         chapterCode="06"
-        label="Crew Spiral"
+        label="Our Team"
       />
 
       {/* ================================================================= */}
-      {/* DESKTOP: 3D SCATTER -> CYLINDER -> SPIRAL -> ANGLED -> STRAIGHTEN */}
+      {/* DESKTOP: ONE UNIFIED 60-CARD 3D SPIRAL -> ANGLED -> STRAIGHTENED  */}
       {/* ================================================================= */}
-      {isDesktopPointer && enableWebGL && !prefersReducedMotion && (
+      {useDesktopSpiral && (
         <section
           ref={trackRef}
-          aria-label="Interactive 3D Organizing Crew Spiral"
-          className="relative hidden h-[390vh] lg:block"
+          aria-label="Interactive 60-Card 3D Team Showcase"
+          className="relative hidden h-[860vh] lg:block"
         >
           <div className="sticky top-0 h-screen w-full overflow-hidden">
             <TeamSpiralCanvas
@@ -117,7 +107,7 @@ export function TeamDirectory() {
               onSelectMember={setFullscreenMember}
             />
 
-            {/* Phase 1 Hero Headline Overlay (00:00 - 00:03 Premotio scatter style) */}
+            {/* Stage 1 Hero Lockup */}
             <div
               className={cn(
                 "pointer-events-none absolute inset-0 z-10 mx-auto flex max-w-[1360px] flex-col justify-between px-10 pb-12 pt-28 transition-opacity duration-500",
@@ -129,231 +119,178 @@ export function TeamDirectory() {
                   className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#111217]"
                   style={{ fontSize: "clamp(3rem, 6.2vw, 5.6rem)" }}
                 >
-                  Designed
-                  <span className="block text-accent">By The Crew</span>
+                  Sixty Minds.
+                  <span className="block text-accent">One Festival.</span>
                 </h1>
                 <p
                   className="text-right font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#111217]"
                   style={{ fontSize: "clamp(2.4rem, 4.8vw, 4.4rem)" }}
                 >
-                  Scroll To
-                  <span className="block italic text-[#5c5f6a]">Unwrap (16)</span>
+                  Scroll Slow
+                  <span className="block italic text-[#5c5f6a]">To Unwrap</span>
                 </p>
               </div>
 
-              <div className="flex items-end justify-between">
-                <p className="max-w-sm text-sm leading-relaxed text-[#111217]/75">
-                  Empty studio frames ready for our 2027 portraits. Scroll through the turbine spiral to flatten the wall, or click any card mid-flight.
-                </p>
-                <button
-                  type="button"
-                  onClick={jumpToGrid}
-                  className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#111217]/20 bg-white/85 px-4 py-2 text-xs font-semibold text-[#111217] shadow-sm backdrop-blur-md transition-colors hover:bg-[#111217] hover:text-white"
-                >
-                  Skip to Straight Cards
-                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-[#111217]/75">
+                All 60 organizing passes carry empty studio frames ready for portraits. Scroll gently to spiral, straighten, enlarge, and inspect any card fullscreen.
+              </p>
             </div>
 
-            {/* Phase 4 Side Editorial Callout alongside Left Tilted 3D Wall */}
+            {/* Stage 4 Side Editorial Callout alongside Angled 60-Card Wall */}
             <div
               className={cn(
-                "pointer-events-none absolute inset-y-0 right-0 z-10 flex w-[42%] flex-col justify-center pr-12 transition-all duration-500",
+                "pointer-events-none absolute inset-y-0 right-0 z-10 flex w-[40%] flex-col justify-center pr-12 transition-all duration-500",
                 phase === "angled"
                   ? "translate-x-0 opacity-100"
                   : "translate-x-8 opacity-0"
               )}
             >
               <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-                Organizing Coalition · 16 Passes
+                Organizing Coalition · {TEAM_DATA.length} Passes
               </span>
               <h2
                 className="mt-3 font-display font-extrabold leading-[0.9] tracking-[-0.04em] text-[#111217]"
-                style={{ fontSize: "clamp(2.4rem, 4.5vw, 4.1rem)" }}
+                style={{ fontSize: "clamp(3rem, 5.5vw, 5rem)" }}
               >
-                Keep scrolling to straighten the grid.
+                Our Team
               </h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[#4f525c]">
-                Each frame holds LinkedIn &amp; GitHub profiles plus a dedicated camera slot ready for final team photography. Click any plate now or inspect the full grid right below.
+                Students, designers, stage engineers, and faculty conveners behind UTOPIA 2027. Continue scrolling to straighten and scale every card — click any LinkedIn icon, GitHub icon, or card frame directly.
               </p>
             </div>
 
-            {/* Subtle Straightened Arrival Pill */}
+            {/* Stage 5 Subtle Hint Pill while panning enlarged 60 cards */}
             <div
               className={cn(
-                "pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-full border border-[#111217]/15 bg-white/90 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#111217] shadow-md backdrop-blur-md transition-opacity duration-300",
+                "pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-full border border-[#111217]/15 bg-white/90 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#111217] shadow-md backdrop-blur-md transition-opacity duration-300",
                 phase === "straight" ? "opacity-100" : "opacity-0"
               )}
             >
-              Grid Straightened · Scroll Down To Interact &amp; Open Fullscreen
+              60 Cards Straightened · Click Any Card Fullscreen or LinkedIn / GitHub
             </div>
           </div>
+
+          {/* Screen-reader + Keyboard Accessibility DOM Index (zero duplicate visual layout) */}
+          <ul className="sr-only" aria-label="Full 60-Member Directory Index">
+            {TEAM_DATA.map((member) => (
+              <li key={member.id}>
+                <button type="button" onClick={() => setFullscreenMember(member)}>
+                  {member.name} — {member.role}
+                </button>
+                {member.linkedin && (
+                  <a href={member.linkedin} {...EXTERNAL_LINK_PROPS}>
+                    {member.name} LinkedIn
+                  </a>
+                )}
+                {member.github && (
+                  <a href={member.github} {...EXTERNAL_LINK_PROPS}>
+                    {member.name} GitHub
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
       {/* ================================================================= */}
-      {/* STRAIGHTENED INTERACTIVE STUDENT CARDS GRID (MOBILE + DESKTOP)     */}
+      {/* MOBILE / REDUCED-MOTION CLEAN STRAIGHTENED 60-CARD VIEW           */}
       {/* ================================================================= */}
-      <section
-        id="crew-grid"
-        className="mx-auto max-w-[1360px] px-4 pb-24 pt-24 sm:px-6 lg:px-10 lg:pt-16"
-      >
-        <div className="flex flex-col justify-between gap-6 border-b border-[#111217]/15 pb-8 lg:flex-row lg:items-end">
-          <div className="space-y-2">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
-              Straightened Roster · Click Any Card For Fullscreen
+      {!useDesktopSpiral && (
+        <section className="mx-auto max-w-[1360px] px-4 pb-20 pt-28 sm:px-6">
+          <div className="border-b border-[#111217]/15 pb-6">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
+              60 Organizing Passes
             </span>
-            <h2
-              className={cn(
-                "font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#111217]",
-                isDesktopPointer && enableWebGL && !prefersReducedMotion
-                  ? "text-4xl sm:text-5xl"
-                  : "text-4xl sm:text-6xl"
-              )}
-            >
-              The UTOPIA 2027 Team.
-            </h2>
-            {(!isDesktopPointer || !enableWebGL || prefersReducedMotion) && (
-              <p className="max-w-xl text-sm text-[#4f525c]">
-                Tap any card to expand fullscreen. LinkedIn and GitHub profiles sit on every card alongside empty studio frames ready for portraits.
-              </p>
-            )}
+            <h1 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-[-0.04em] text-[#111217]">
+              Our Team
+            </h1>
+            <p className="mt-2 text-sm text-[#4f525c]">
+              Tap any card to expand fullscreen. LinkedIn and GitHub profiles sit on every card.
+            </p>
           </div>
 
-          {/* Cohort Filter Pills */}
-          <div role="tablist" aria-label="Team cohorts" className="flex flex-wrap gap-1.5">
-            {(["All", ...TEAM_GROUPS] as const).map((group) => {
-              const active = activeGroup === group;
-              return (
-                <button
-                  key={group}
-                  role="tab"
-                  aria-selected={active}
-                  type="button"
-                  onClick={() => setActiveGroup(group)}
-                  className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
-                    active
-                      ? "bg-[#111217] text-white"
-                      : "border border-[#111217]/15 bg-white text-[#4f525c] hover:border-[#111217] hover:text-[#111217]"
-                  )}
-                >
-                  {group}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Straightened 4x4 Interactive Card Grid */}
-        <motion.div
-          layout
-          className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {filteredMembers.map((member, idx) => (
-            <motion.article
-              key={member.id}
-              layout
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.42,
-                delay: (idx % 4) * 0.05,
-                ease: MOTION_TOKENS.easings.enter,
-              }}
-              onClick={() => setFullscreenMember(member)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setFullscreenMember(member);
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`Open ${member.name} card fullscreen`}
-              data-cursor="view"
-              className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[1.5rem] border border-[#111217]/15 bg-white p-4 shadow-[0_8px_28px_rgba(17,18,23,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#111217]/40 hover:shadow-[0_20px_48px_rgba(17,18,23,0.14)] focus-visible:outline-accent"
-            >
-              {/* Empty Portrait Slot Ready For Real Photo Fitting */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#ebeaef]">
-                {member.image ? (
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    sizes="(max-width: 768px) 90vw, 24vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
-                    <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-[#111217]/25 bg-white/60 transition-transform duration-300 group-hover:scale-110">
-                      <Camera className="h-5 w-5 text-[#111217]/45" aria-hidden="true" />
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {TEAM_DATA.map((member, idx) => (
+              <article
+                key={member.id}
+                onClick={() => setFullscreenMember(member)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setFullscreenMember(member);
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-label={`Open ${member.name} card fullscreen`}
+                className="flex cursor-pointer flex-col justify-between overflow-hidden rounded-[1.5rem] border border-[#111217]/15 bg-white p-4 shadow-sm"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#ebeaef]">
+                  {member.image ? (
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      sizes="90vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-[#111217]/25 bg-white/60">
+                        <Camera className="h-5 w-5 text-[#111217]/45" aria-hidden="true" />
+                      </div>
+                      <span className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#111217]/45">
+                        Slot #{String(idx + 1).padStart(2, "0")} · Ready
+                      </span>
                     </div>
-                    <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#111217]/45">
-                      Photo Frame Ready
-                    </span>
-                    <span className="mt-1 font-mono text-[9px] text-[#111217]/35">
-                      Slot #{String(idx + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                )}
-
-                {/* Corner Tag + Hover Expand Icon */}
-                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[#111217] backdrop-blur-sm">
-                  {member.department ?? member.group}
-                </span>
-                <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#111217]/80 text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
-                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </div>
-
-              {/* Card Body: Student Name + Role */}
-              <div className="mt-4">
-                <h3 className="font-display text-xl font-bold tracking-tight text-[#111217]">
-                  {member.name}
-                </h3>
-                <p className="mt-0.5 line-clamp-1 text-xs font-medium text-[#5c5f6a]">
-                  {member.role}
-                </p>
-              </div>
-
-              {/* Footer Icons: LinkedIn + GitHub (click stopped so card modal doesn't conflict) */}
-              <div className="mt-4 flex items-center justify-between border-t border-[#111217]/10 pt-3">
-                <div className="flex items-center gap-2">
-                  {member.linkedin && (
-                    <a
-                      href={member.linkedin}
-                      {...EXTERNAL_LINK_PROPS}
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`${member.name} LinkedIn profile`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#111217]/15 bg-[#f5f5f7] text-[#111217] transition-colors hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white"
-                    >
-                      <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
                   )}
-                  {member.github && (
-                    <a
-                      href={member.github}
-                      {...EXTERNAL_LINK_PROPS}
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`${member.name} GitHub profile`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#111217]/15 bg-[#f5f5f7] text-[#111217] transition-colors hover:border-[#111217] hover:bg-[#111217] hover:text-white"
-                    >
-                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  )}
+                  <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#111217]/80 text-white">
+                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
                 </div>
 
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent group-hover:underline">
-                  Fullscreen ↗
-                </span>
-              </div>
-            </motion.article>
-          ))}
-        </motion.div>
-      </section>
+                <div className="mt-4">
+                  <h2 className="font-display text-xl font-bold text-[#111217]">
+                    {member.name}
+                  </h2>
+                  <p className="mt-0.5 text-xs font-medium text-[#5c5f6a]">{member.role}</p>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-[#111217]/10 pt-3">
+                  <div className="flex items-center gap-2">
+                    {member.linkedin && (
+                      <a
+                        href={member.linkedin}
+                        {...EXTERNAL_LINK_PROPS}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`${member.name} LinkedIn profile`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#111217]/15 bg-[#f5f5f7] text-[#111217]"
+                      >
+                        <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                    {member.github && (
+                      <a
+                        href={member.github}
+                        {...EXTERNAL_LINK_PROPS}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`${member.name} GitHub profile`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#111217]/15 bg-[#f5f5f7] text-[#111217]"
+                      >
+                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+                    Fullscreen ↗
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ================================================================= */}
       {/* FULLSCREEN STUDENT CARD INSPECTOR MODAL                           */}
@@ -388,7 +325,7 @@ export function TeamDirectory() {
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
 
-              {/* Empty Portrait Frame (Expanded Fullscreen Size) */}
+              {/* Expanded Empty Portrait Frame */}
               <div className="relative aspect-[4/5] w-full bg-[#e6e4ea] md:col-span-6 md:aspect-auto md:min-h-[480px]">
                 {fullscreenMember.image ? (
                   <Image
@@ -413,7 +350,7 @@ export function TeamDirectory() {
                 )}
               </div>
 
-              {/* Expanded Member Profile & Actions */}
+              {/* Expanded Member Details */}
               <div className="flex flex-col justify-between p-6 sm:p-10 md:col-span-6">
                 <div>
                   <span className="rounded-full bg-[#111217] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#f5b841]">
@@ -428,10 +365,9 @@ export function TeamDirectory() {
                   </p>
 
                   <p className="mt-5 text-sm leading-relaxed text-[#4f525c]">
-                    Part of the UTOPIA 2027 student &amp; faculty organizing team coordinating production, campus partnerships, staging, and digital craft.
+                    Part of the 60-member UTOPIA 2027 student &amp; faculty organizing team coordinating production, campus partnerships, staging, and digital craft.
                   </p>
 
-                  {/* Explicit LinkedIn & GitHub Pill Links */}
                   <div className="mt-7 flex flex-wrap gap-3">
                     {fullscreenMember.linkedin && (
                       <a
@@ -456,10 +392,9 @@ export function TeamDirectory() {
                   </div>
                 </div>
 
-                {/* Prev / Next Navigation Footer */}
                 <div className="mt-8 flex items-center justify-between border-t border-[#111217]/15 pt-5">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-[#5c5f6a]">
-                    Pass {fullscreenMember.id.toUpperCase()}
+                    Pass {fullscreenMember.id.toUpperCase()} / 60
                   </span>
                   <div className="flex items-center gap-2">
                     <button
