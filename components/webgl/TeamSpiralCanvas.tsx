@@ -240,7 +240,24 @@ export function TeamSpiralCanvas({
       scatterPos: THREE.Vector3;
       scatterRot: THREE.Euler;
       seed: number;
+      isHeroFeatured: boolean;
     }
+
+    // 12 curated scatter positions cleanly below/around the opening headline
+    const HERO_SLOTS: Array<[number, number, number]> = [
+      [-5.6, 0.2, -1.5],
+      [-3.8, -2.4, -0.8],
+      [-1.4, -1.6, -2.2],
+      [1.3, -2.5, -1.0],
+      [3.9, -1.3, -1.8],
+      [5.5, 0.1, -2.4],
+      [-4.9, -1.5, -3.5],
+      [-2.4, 0.5, -4.0],
+      [0.1, -0.4, -3.2],
+      [2.6, 0.6, -3.6],
+      [4.9, -2.7, -3.0],
+      [0.4, -3.1, -2.6],
+    ];
 
     const cards: CardNode[] = members.map((member, idx) => {
       const cardHolder = new THREE.Group();
@@ -268,12 +285,13 @@ export function TeamSpiralCanvas({
 
       masterGroup.add(cardHolder);
 
-      // Wide airy initial 3D scatter across the entire viewport for 60 cards
-      const angle = (idx / Math.max(members.length, 1)) * Math.PI * 6;
-      const ringRadius = 2.8 + (idx % 5) * 1.1;
-      const sx = Math.cos(angle + idx * 0.35) * ringRadius * 1.45;
-      const sy = Math.sin(angle * 0.9 + idx * 0.6) * 3.1;
-      const sz = -4.5 + ((idx % 6) - 2.5) * 1.15;
+      const isHeroFeatured = idx % 5 === 0 && Math.floor(idx / 5) < HERO_SLOTS.length;
+      const slot = isHeroFeatured ? HERO_SLOTS[Math.floor(idx / 5)] : null;
+
+      // Non-featured cards start deep behind/inside origin until scroll opens Cylinder
+      const sx = slot ? slot[0] : Math.cos(idx) * 1.4;
+      const sy = slot ? slot[1] : Math.sin(idx) * 1.2;
+      const sz = slot ? slot[2] : -12;
 
       return {
         group: cardHolder,
@@ -282,11 +300,12 @@ export function TeamSpiralCanvas({
         texture,
         scatterPos: new THREE.Vector3(sx, sy, sz),
         scatterRot: new THREE.Euler(
-          Math.sin(idx * 1.4) * 0.38,
-          Math.cos(idx * 1.1) * 0.48,
-          Math.sin(idx * 0.7) * 0.28
+          Math.sin(idx * 1.4) * 0.34,
+          Math.cos(idx * 1.1) * 0.42,
+          Math.sin(idx * 0.7) * 0.24
         ),
         seed: idx * 0.55,
+        isHeroFeatured,
       };
     });
 
@@ -412,9 +431,13 @@ export function TeamSpiralCanvas({
       camera.lookAt(0, 0, 0);
 
       const n = cards.length;
+      const heroCrowdReveal = smoothstep(0.05, 0.2, p);
 
       cards.forEach((node, idx) => {
-        const { group, mesh, scatterPos, scatterRot, seed } = node;
+        const { group, mesh, scatterPos, scatterRot, seed, isHeroFeatured } = node;
+        const cardPresence = isHeroFeatured ? 1 : heroCrowdReveal;
+        group.visible = cardPresence > 0.02;
+        if (!group.visible) return;
 
         // 1. Wide orbit scatter (slow gentle drift)
         const sX = scatterPos.x + Math.sin(t * 0.26 + seed) * 0.14;
@@ -473,7 +496,7 @@ export function TeamSpiralCanvas({
         group.rotation.set(rx, ry, rz);
 
         const isHover = hoveredMesh === mesh;
-        const baseScale = lerp(0.86, 1.24, wStraighten);
+        const baseScale = lerp(0.86, 1.24, wStraighten) * cardPresence;
         group.scale.setScalar(isHover ? baseScale * 1.06 : baseScale);
       });
 
