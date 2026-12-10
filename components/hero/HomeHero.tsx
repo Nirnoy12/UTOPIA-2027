@@ -262,7 +262,7 @@ export function HomeHero() {
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <Badge variant="accent" className="px-2.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-[11px]">
               <Calendar className="h-3 w-3" aria-hidden="true" />
-              20 Jan 2027 • Tentative
+              29–30 Jan 2027 • Tentative
             </Badge>
             <Badge variant="outline" className="px-2.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-[11px]">
               <MapPin className="h-3 w-3 text-accent" aria-hidden="true" />

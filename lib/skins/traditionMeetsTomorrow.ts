@@ -127,7 +127,7 @@ export const traditionMeetsTomorrowSkin: ThemeSkin = {
     subheadline:
       "A celebration of culture, art and expression — hand-printed warmth meets live stage craft across forty-five visiting colleges.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • TRADITION MEETS TOMORROW PREVIEW • DANCE • MUSIC • FASHION • THEATRE • ART",
+      "29–30 JANUARY 2027 (TENTATIVE) • VENUE TBA • TRADITION MEETS TOMORROW PREVIEW • DANCE • MUSIC • FASHION • THEATRE • ART",
     posterCaption: "UTOPIA 2027 Broadsheet • Tradition Meets Tomorrow Preview",
     sectionIntros: {
       about: "Rooted craft meeting next-wave campus stage performance.",

@@ -26,13 +26,13 @@ export const SCHEDULE_DAYS: ScheduleDay[] = [
   {
     id: "day-1",
     label: "Day 01",
-    dateLabel: "20 Jan 2027 (Tentative)",
+    dateLabel: "29 Jan 2027 (Tentative)",
     subtitle: "Opening welcome, literary debates, street cypher, and live band nights.",
   },
   {
     id: "day-2",
     label: "Day 02",
-    dateLabel: "21 Jan 2027 (Tentative)",
+    dateLabel: "30 Jan 2027 (Tentative)",
     subtitle: "Acoustic baithaks, Vastra-Katha fashion walk, finals, and Closing Headliner.",
   },
 ];

@@ -127,7 +127,7 @@ export const echoesOfEuphoriaSkin: ThemeSkin = {
     subheadline:
       "A celebration of culture, art and expression — sunlit courtyard choruses, packed amphitheater steps, and shared joy that carries till dusk.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • ECHOES OF EUPHORIA PREVIEW • LIVE MUSIC • DANCE BATTLES • FASHION",
+      "29–30 JANUARY 2027 (TENTATIVE) • VENUE TBA • ECHOES OF EUPHORIA PREVIEW • LIVE MUSIC • DANCE BATTLES • FASHION",
     posterCaption: "UTOPIA 2027 Courtyard • Echoes of Euphoria Preview",
     sectionIntros: {
       about: "Every voice in the courtyard multiplying the energy on stage.",

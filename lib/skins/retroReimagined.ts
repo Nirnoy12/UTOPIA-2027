@@ -127,7 +127,7 @@ export const retroReimaginedSkin: ThemeSkin = {
     subheadline:
       "A celebration of culture, art and expression — vintage cinema warmth, hand-stamped tickets, and cassette soul cut for today.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • RETRO REIMAGINED PREVIEW • SIDE A: MUSIC • SIDE B: DANCE & ZINES",
+      "29–30 JANUARY 2027 (TENTATIVE) • VENUE TBA • RETRO REIMAGINED PREVIEW • SIDE A: MUSIC • SIDE B: DANCE & ZINES",
     posterCaption: "UTOPIA 2027 Ticket Stub • Retro Reimagined Preview",
     sectionIntros: {
       about: "Classic campus mixtape nostalgia pressed fresh for forty-five colleges.",

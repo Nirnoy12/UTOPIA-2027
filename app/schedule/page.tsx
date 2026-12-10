@@ -6,7 +6,7 @@ import { ENV } from "@/lib/env";
 export const metadata: Metadata = {
   title: "Schedule",
   description:
-    "Day-wise tentative schedule for UTOPIA 2027 starting 20 January 2027 (Tentative). Filter by stage, category, and day.",
+    "Day-wise tentative schedule for UTOPIA 2027 starting 29–30 January 2027 (Tentative). Filter by stage, category, and day.",
   alternates: { canonical: "/schedule" },
   openGraph: {
     title: `Schedule | ${SITE_CONFIG.name}`,

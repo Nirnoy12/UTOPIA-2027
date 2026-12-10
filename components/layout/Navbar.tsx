@@ -58,7 +58,7 @@ export function Navbar() {
           >
             <Logo
               variant="compact"
-              subtitle="20 Jan 2027 (TBD)"
+              subtitle="29–30 Jan 2027 (TBD)"
               className="min-w-0"
             />
           </TransitionLink>

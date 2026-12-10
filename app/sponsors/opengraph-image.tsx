@@ -52,7 +52,7 @@ export default function SponsorsOGImage() {
             <span>Campus Creators</span>
           </div>
           <div style={{ fontSize: 28, opacity: 0.78, maxWidth: "900px" }}>
-            Title, Platinum, Gold, Silver &amp; Associate packages open for 20 January 2027 (Tentative).
+            Title, Platinum, Gold, Silver &amp; Associate packages open for 29–30 January 2027 (Tentative).
           </div>
         </div>
 

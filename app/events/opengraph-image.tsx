@@ -55,7 +55,7 @@ export default function EventsOGImage() {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, fontWeight: 600, color: accent }}>
-          <span>20 January 2027 (Tentative) • Venue TBA</span>
+          <span>29–30 January 2027 (Tentative) • Venue TBA</span>
           <span style={{ color: ink, opacity: 0.7 }}>{skin.copy.themeName}</span>
         </div>
       </div>

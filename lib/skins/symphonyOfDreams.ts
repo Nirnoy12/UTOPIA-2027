@@ -127,7 +127,7 @@ export const symphonyOfDreamsSkin: ThemeSkin = {
     subheadline:
       "A celebration of culture, art and expression — twilight ragas, choreographed ensembles, and unhurried stages after sundown.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • A SYMPHONY OF DREAMS PREVIEW • ACOUSTICS • ENSEMBLES • THEATRE",
+      "29–30 JANUARY 2027 (TENTATIVE) • VENUE TBA • A SYMPHONY OF DREAMS PREVIEW • ACOUSTICS • ENSEMBLES • THEATRE",
     posterCaption: "UTOPIA 2027 Vellum Folio • A Symphony of Dreams Preview",
     sectionIntros: {
       about: "When dusk gathers across the quad, individual performances weave into one score.",

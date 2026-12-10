@@ -35,10 +35,10 @@ export const SITE_CONFIG = {
   edition: "2027 Edition",
   tagline: "A celebration of culture, art and expression",
   description:
-    "Official website for UTOPIA 2027 — an annual Indian college cultural, music, and dance festival. Tentative date: 20 January 2027.",
+    "Official website for UTOPIA 2027 — an annual Indian college cultural, music, and dance festival. Tentative date: 29–30 January 2027.",
   url: ENV.siteUrl,
-  tentativeDateISO: "2027-01-20T09:00:00+05:30",
-  dateLabel: "20 January 2027",
+  tentativeDateISO: "2027-01-29T09:00:00+05:30",
+  dateLabel: "29–30 January 2027",
   isDateTentative: true,
   venue: "Venue TBA — Main Courtyard & Open-Air Stage",
   venueShort: "TBA",
@@ -53,7 +53,7 @@ export const SITE_CONFIG = {
     subheadline:
       "Dhol and brass in the afternoon courtyard, crew dance battles under warm floodlights, acoustic baithaks at dusk, and forty-five colleges gathering under one sky.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • DANCE • MUSIC • FASHION • THEATRE • LITERATURE • ART",
+      "29–30 JANUARY 2027 (TENTATIVE) • VENUE TBA • DANCE • MUSIC • FASHION • THEATRE • LITERATURE • ART",
     primaryCta: "Become a Sponsor",
     secondaryCta: "Explore Sponsors",
     tertiaryCta: "View Events",

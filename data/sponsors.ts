@@ -246,7 +246,7 @@ export const SPONSOR_FAQS: SponsorFAQItem[] = [
   },
   {
     id: "faq-2",
-    question: "What happens if the tentative fest date shifts from 20 January 2027?",
+    question: "What happens if the tentative fest date shifts from 29–30 January 2027?",
     answer:
       "All early MOU agreements carry automatic date-transfer protection so your locked tier, slot exclusivity, and deliverables move seamlessly to the confirmed calendar.",
   },

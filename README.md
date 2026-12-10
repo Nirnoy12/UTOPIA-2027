@@ -2,7 +2,7 @@
 
 Official website for **UTOPIA 2027**, an annual Indian college cultural, music, and dance festival. Built on a theme-proof 5-skin editorial architecture (`ThemeSkin`), a centralized `<Logo />` brand slot ready for the competition winner, a film-directed *Taal* `BeatClock` motion engine (`GSAP + ScrollTrigger`, `Lenis`, `SplitType`, `Framer Motion`), and a clear sponsor conversion funnel.
 
-> **Current Phase:** Structure, Theme Skin System, `<Logo />` slot, and Home Phase 2 choreography are built using clearly marked placeholder copy (`/data/*`) while the **winning 2027 theme**, **official competition logo**, **venue (`TBA`)**, and **exact date (`20 January 2027 — Tentative`)** are locked.
+> **Current Phase:** Structure, Theme Skin System, `<Logo />` slot, and Home Phase 2 choreography are built using clearly marked placeholder copy (`/data/*`) while the **winning 2027 theme**, **official competition logo**, **venue (`TBA`)**, and **exact date (`29–30 January 2027 — Tentative`)** are locked.
 
 ---
 

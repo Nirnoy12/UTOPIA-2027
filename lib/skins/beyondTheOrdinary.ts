@@ -127,7 +127,7 @@ export const beyondTheOrdinarySkin: ThemeSkin = {
     subheadline:
       "A celebration of culture, art and expression — unexpected stage forms, bold collaborations, and original performances past the script.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • BEYOND THE ORDINARY PREVIEW • DANCE • MUSIC • FASHION • FILM • ART",
+      "29–30 JANUARY 2027 (TENTATIVE) • VENUE TBA • BEYOND THE ORDINARY PREVIEW • DANCE • MUSIC • FASHION • FILM • ART",
     posterCaption: "UTOPIA 2027 Monograph • Beyond The Ordinary Preview",
     sectionIntros: {
       about: "Built for artists who stretch every stage dimension past convention.",
