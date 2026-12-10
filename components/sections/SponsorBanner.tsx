@@ -1,4 +1,7 @@
+"use client";
+
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useSkin } from "@/components/skins/SkinProvider";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
@@ -11,26 +14,32 @@ interface SponsorBannerProps {
 
 export function SponsorBanner({
   eyebrow = "Brand Partnerships Open",
-  heading = "Put your brand at the center of 15,000+ youth impressions.",
-  description = "Title, Platinum, Gold, Silver, and custom activation slots are open while the 2027 theme locks in. Review packages or claim category exclusivity directly.",
+  heading = "Put your brand at the heart of 15,000+ campus visitors.",
+  description,
 }: SponsorBannerProps) {
+  const { skin } = useSkin();
+  const Divider = skin.motifs.Divider;
+
   return (
     <section className="mx-auto max-w-container px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div className="relative overflow-hidden rounded-xl border border-accent/35 bg-surface p-8 shadow-elev-4 sm:p-12 lg:p-14">
+      <div className="relative overflow-hidden rounded-xl border-2 border-ink bg-surface shadow-elev-4">
+        <Divider className="text-accent/70" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-16 h-64 w-64 rounded-full opacity-15 blur-3xl"
           style={{
-            background: "radial-gradient(circle, var(--color-accent) 0%, transparent 70%)",
+            background: "radial-gradient(circle, var(--color-accent) 0%, transparent 72%)",
           }}
         />
-        <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+        <div className="relative z-10 flex flex-col justify-between gap-8 p-7 sm:p-11 lg:flex-row lg:items-center lg:p-14">
           <div className="max-w-[62ch] space-y-4">
-            <Badge variant="accent">{eyebrow}</Badge>
+            <Badge variant="highlight">{eyebrow}</Badge>
             <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               {heading}
             </h2>
-            <p className="text-base leading-relaxed text-ink-muted">{description}</p>
+            <p className="text-base leading-relaxed text-ink-muted">
+              {description || skin.copy.sectionIntros.sponsors}
+            </p>
             <p className="font-mono text-xs text-ink-subtle">
               {SITE_CONFIG.dateLabel} (Tentative) • {SITE_CONFIG.venue}
             </p>

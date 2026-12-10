@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Calendar, CheckCircle2, MapPin, Trophy, Users } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calendar, CheckCircle2, MapPin, Ticket, Trophy, Users } from "lucide-react";
 import { SponsorBanner } from "@/components/sections/SponsorBanner";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!event) return { title: "Event Not Found" };
 
   return {
-    title: event.title,
+    title: `${event.title} (${event.subtitle})`,
     description: event.tagline,
     alternates: { canonical: `/events/${event.slug}` },
     openGraph: {
-      title: `${event.title} | ${SITE_CONFIG.name}`,
+      title: `${event.title} — ${event.subtitle} | ${SITE_CONFIG.name}`,
       description: event.tagline,
       url: `${ENV.siteUrl}/events/${event.slug}`,
     },
@@ -44,18 +44,22 @@ export default async function EventDetailPage({ params }: PageProps) {
   return (
     <div>
       <section className="mx-auto max-w-container px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
-        <div className="mb-8">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <Button href="/events" variant="ghost" size="sm">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to All Events
           </Button>
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-accent">
+            <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
+            Ticket {event.serial} • {event.category}
+          </span>
         </div>
 
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
             <ImageWithText
               src={event.image}
-              alt={event.title}
+              alt={`${event.title} — ${event.subtitle}`}
               width={1200}
               height={750}
               variant="floorFade"
@@ -63,26 +67,28 @@ export default async function EventDetailPage({ params }: PageProps) {
               priority
               sizes="(max-width: 1024px) 100vw, 60vw"
             >
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 <div className="flex flex-wrap gap-2">
-                  <Badge variant="accent">{event.category}</Badge>
+                  <Badge variant="highlight">
+                    {event.category} • {event.subtitle}
+                  </Badge>
                   {event.isTBA && <Badge variant="tba">Lineup TBA</Badge>}
                 </div>
-                <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+                <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
                   {event.title}
                 </h1>
               </div>
             </ImageWithText>
 
             <div className="space-y-4">
-              <h2 className="font-display text-2xl font-bold text-ink">About This Event</h2>
+              <h2 className="font-display text-2xl font-bold text-ink">About This Stage</h2>
               <p className="max-w-[65ch] text-base leading-relaxed text-ink-muted">
                 {event.description}
               </p>
             </div>
 
             <div className="space-y-4 pt-2">
-              <h2 className="font-display text-2xl font-bold text-ink">Rules & Guidelines</h2>
+              <h2 className="font-display text-2xl font-bold text-ink">Rules &amp; Guidelines</h2>
               <ul className="space-y-3">
                 {event.rules.map((rule) => (
                   <li key={rule} className="flex items-start gap-3 text-sm leading-relaxed text-ink-muted">
@@ -96,20 +102,20 @@ export default async function EventDetailPage({ params }: PageProps) {
             {event.isTBA && (
               <TBA
                 badgeText="Pro-Show Announcement Pending"
-                title="Headliner Artist & Final Set Times Announcing Soon"
-                description="Follow official channels or become a Title / Platinum partner to co-present this closing headline showcase."
+                title="Headline Artist & Final Set Times Announcing Soon"
+                description="Follow official updates or become a Title / Platinum partner to co-present this closing night performance."
                 showSponsorCta
               />
             )}
           </div>
 
           <div className="lg:col-span-5">
-            <Card elevation={3} className="sticky top-24 space-y-6">
-              <div className="space-y-1 border-b border-border pb-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                  Event Specifications
+            <Card elevation={4} className="sticky top-24 space-y-6 border-2 border-ink">
+              <div className="space-y-1 border-b border-dashed border-border-strong pb-4">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                  Stage Broadsheet Specs • {event.serial}
                 </p>
-                <p className="text-sm text-ink-muted">Placeholder registration & venue specs</p>
+                <p className="text-sm font-medium text-ink">{event.subtitle}</p>
               </div>
 
               <div className="space-y-4 text-sm">
@@ -118,7 +124,7 @@ export default async function EventDetailPage({ params }: PageProps) {
                     <Trophy className="h-4 w-4 text-accent" aria-hidden="true" />
                     Prize Pool
                   </span>
-                  <span className="font-semibold text-ink">{event.prizePool}</span>
+                  <span className="font-bold text-ink">{event.prizePool}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-ink-muted">
@@ -130,7 +136,7 @@ export default async function EventDetailPage({ params }: PageProps) {
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-ink-muted">
                     <Calendar className="h-4 w-4 text-accent" aria-hidden="true" />
-                    Date & Time
+                    Date &amp; Time
                   </span>
                   <span className="font-medium text-ink">
                     {event.dateLabel} • {event.timeLabel}

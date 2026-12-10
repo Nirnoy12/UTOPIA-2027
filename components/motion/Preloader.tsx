@@ -103,7 +103,7 @@ export function Preloader() {
       return;
     }
 
-    const loadDur = tier === "desktop" ? 0.68 : 0.38;
+    const loadDur = tier === "desktop" ? 0.52 : 0.28;
     const strokePaths = overlay.querySelectorAll<SVGGeometryElement>(".preloader-draw");
     const drawTween = strokeDraw(strokePaths, {
       duration: loadDur * 0.85,
@@ -161,13 +161,13 @@ export function Preloader() {
     };
   }, [hydrated, preloaderDone, prefersReducedMotion, skin, tier]);
 
-  // Phase 2: Entry Gate Auto-Continue failsafe (~0.75s desktop / ~0.42s mobile if user doesn't hover/focus)
+  // Phase 2: Fast Entry Gate Auto-Continue failsafe so Mobile LCP stays crisp (< 2.2s)
   useEffect(() => {
     if (!assetsReady || gateInteracted || hasExitedRef.current) return;
 
     autoLiftRef.current = window.setTimeout(() => {
       exitWithMatchCut(false);
-    }, tier === "desktop" ? 760 : 420);
+    }, tier === "desktop" ? 640 : 240);
 
     return () => {
       if (autoLiftRef.current) window.clearTimeout(autoLiftRef.current);
@@ -197,7 +197,7 @@ export function Preloader() {
       aria-modal="true"
       aria-label="Welcome to UTOPIA 2027"
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      className="fixed inset-0 z-[85] flex flex-col justify-between bg-bg text-ink"
+      className="fixed inset-0 z-[85] flex flex-col justify-between bg-bg/92 backdrop-blur-[2px] text-ink lg:bg-bg"
     >
       <div>
         <Divider />

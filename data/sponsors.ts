@@ -44,23 +44,23 @@ export const WHY_SPONSOR_POINTS: WhySponsorPoint[] = [
   {
     id: "reach",
     metric: "15,000+ Footfall",
-    title: "High-Density Gen-Z Reach",
+    title: "45+ Campuses in One Courtyard",
     description:
-      "Connect face-to-face with engineering, management, and liberal arts students across 45+ colleges over two peak festival days.",
+      "Meet engineering, management, arts, and design students face-to-face across two full festival days of stage shows and daytime footfall.",
   },
   {
     id: "visibility",
-    metric: "360° Brand Recall",
-    title: "Main Stage & Digital Dominance",
+    metric: "30+ Live Stages",
+    title: "Center-Stage & Campus Presence",
     description:
-      "From 40-ft main-stage LED wings and entry archways to pre-event social reels and official festival merchandise.",
+      "From wide amphitheatre backdrops and courtyard arches to printed passes, event banners, and festival digital reels.",
   },
   {
     id: "activation",
-    metric: "On-Ground Trials",
-    title: "Direct Sampling & Lead Capture",
+    metric: "Direct Sampling",
+    title: "Experiential Booths & Product Trials",
     description:
-      "Dedicated high-footfall brand experience zones, QR scan challenges, and campus ambassador integration for measurable ROI.",
+      "Dedicated high-footfall pavilions, live host mentions between sets, and youth sampling zones tailored around your goals.",
   },
 ];
 

@@ -227,6 +227,7 @@ export function HomeHero() {
 
   return (
     <section
+      id="ch-01"
       ref={sectionRef}
       data-chapter="01"
       className="relative overflow-hidden border-b border-ink bg-bg text-ink"

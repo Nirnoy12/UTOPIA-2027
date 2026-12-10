@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80" fill="none">
-  <rect x="12" y="20" width="40" height="40" rx="8" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="2"/>
-  <circle cx="32" cy="40" r="9" fill="#F59E0B"/>
-  <text x="68" y="48" fill="#F4F4F5" font-family="system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="2.5">METRO MOBILITY</text>
+  <rect x="12" y="18" width="42" height="42" rx="8" fill="#BA2E1B" fill-opacity="0.14" stroke="#1D1916" stroke-width="2"/>
+  <circle cx="33" cy="39" r="9" fill="#BA2E1B"/>
+  <text x="68" y="47" fill="#1D1916" font-family="Georgia, serif" font-size="19" font-weight="700" letter-spacing="2">METRO MOVE</text>
 </svg>

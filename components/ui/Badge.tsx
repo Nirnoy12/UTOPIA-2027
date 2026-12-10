@@ -11,7 +11,7 @@ interface BadgeProps {
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
   neutral: "bg-surface text-ink border-border-strong",
-  accent: "bg-accent-soft text-accent border-accent/40",
+  accent: "bg-accent-soft text-ink border-accent/60",
   highlight: "bg-highlight text-highlight-ink border-ink/80 shadow-[2px_2px_0_var(--color-text)]",
   outline: "bg-transparent text-ink border-border-strong",
   tba: "bg-surface-elevated text-ink border-dashed border-border-strong",

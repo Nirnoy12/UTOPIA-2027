@@ -11,7 +11,10 @@ export type EventCategory =
 export interface EventItem {
   id: string;
   slug: string;
+  serial: string;
   title: string;
+  /** Plain-language subtitle kept visible on every card and detail view */
+  subtitle: string;
   category: EventCategory;
   tagline: string;
   description: string;
@@ -40,16 +43,18 @@ export const EVENT_CATEGORIES: Array<"All" | EventCategory> = [
 export const EVENTS_DATA: EventItem[] = [
   {
     id: "ev-1",
-    slug: "velocity-crew-showdown",
-    title: "Velocity Crew Showdown",
+    slug: "nritya-sangram",
+    serial: "#01",
+    title: "Nritya Sangram",
+    subtitle: "Group Dance Showcase",
     category: "Dance",
-    tagline: "Inter-college choreographed crew battle under full concert lighting.",
+    tagline: "Inter-college choreographed crew battle under full courtyard stage lighting.",
     description:
-      "Our flagship street and contemporary crew dance championship. Teams bring high-impact storytelling, precision formations, and live stage energy to compete before industry choreographers.",
+      "Our flagship street, folk-fusion, and contemporary crew dance showcase. Teams bring tightly rehearsed formations, storytelling, and rhythmic footwork before guest choreographers.",
     rules: [
-      "Team size between 6 and 18 dancers plus 1 backstage tech lead.",
+      "Team size between 6 and 18 dancers plus 1 backstage sound lead.",
       "Performance duration: 5 to 8 minutes including stage setup.",
-      "Pre-submitted MP3 audio track required 48 hours prior to event.",
+      "Pre-submitted audio track required 48 hours prior to opening morning.",
       "No pyrotechnics, glass, or floor-damaging props permitted.",
     ],
     prizePool: "₹85,000 + Trophy",
@@ -63,12 +68,14 @@ export const EVENTS_DATA: EventItem[] = [
   },
   {
     id: "ev-2",
-    slug: "decibel-battle-of-bands",
-    title: "Decibel: Battle of Bands",
+    slug: "alaap-and-distortion",
+    serial: "#02",
+    title: "Alaap & Distortion",
+    subtitle: "Battle of Bands",
     category: "Music",
-    tagline: "Original compositions and live rock, fusion & indie arrangements.",
+    tagline: "Original compositions, classical crossovers, and live college band sets.",
     description:
-      "College bands take over the main concert rig with full backline support. Judged on tight live musicianship, vocal dynamics, originality, and crowd command.",
+      "College bands take over the main concert rig with full backline support. Judged on live musicianship, vocal presence, original arrangement, and audience pulse.",
     rules: [
       "Minimum 3 and maximum 7 performing musicians on stage.",
       "Total slot of 15 minutes (including 4 minutes soundcheck).",
@@ -86,17 +93,19 @@ export const EVENTS_DATA: EventItem[] = [
   },
   {
     id: "ev-3",
-    slug: "runway-monolith",
-    title: "Runway Monolith",
+    slug: "vastra-katha",
+    serial: "#03",
+    title: "Vastra-Katha",
+    subtitle: "Concept Fashion Walk",
     category: "Fashion",
-    tagline: "Concept-led campus couture showcase judged on styling and walk.",
+    tagline: "Campus couture walk weaving regional handloom inspiration with modern silhouettes.",
     description:
-      "Where campus fashion collectives unveil bold capsule collections built around sustainability, architectural silhouettes, and theatrical lighting cues.",
+      "Where college fashion collectives present themed capsule lines built around sustainable textiles, sculptural silhouettes, and theatrical lighting cues.",
     rules: [
-      "8 to 14 models plus optional designer & sound coordinator.",
+      "8 to 14 models plus optional designer & cue coordinator.",
       "Stage walk limit: 9 minutes maximum.",
       "Concept note (150 words) must be submitted before prelims.",
-      "Props must be cleared swiftly within 60 seconds after exit.",
+      "Props must clear the stage within 60 seconds after exit.",
     ],
     prizePool: "₹70,000 + Portfolio Shoot",
     teamSize: "8 – 14 Members",
@@ -109,16 +118,18 @@ export const EVENTS_DATA: EventItem[] = [
   },
   {
     id: "ev-4",
-    slug: "cipher-freestyle-cypher",
-    title: "1v1 All-Style Cypher",
+    slug: "mudra-cypher",
+    serial: "#04",
+    title: "Mudra Cypher",
+    subtitle: "1v1 Freestyle Cypher",
     category: "Dance",
-    tagline: "Knockout hip-hop, popping, krump & classical fusion face-offs.",
+    tagline: "Knockout hip-hop, popping, krump & classical fusion floor face-offs.",
     description:
-      "Raw 1-on-1 knockouts spun live by the festival DJ. Dancers adapt instantaneously across genres in rapid 45-second rounds.",
+      "Raw 1-on-1 knockouts spun live at center circle. Dancers improvise on the spot across genres and tempos in electric 45-second exchanges.",
     rules: [
-      "Solo entry only; preliminary showcase selects top 16.",
-      "Music is chosen randomly by the live DJ.",
-      "Zero physical contact or stage obstruction allowed.",
+      "Solo entry only; preliminary cypher selects top 16 movers.",
+      "Live percussion and DJ tracks cued randomly.",
+      "Zero physical contact or circle obstruction allowed.",
     ],
     prizePool: "₹35,000",
     teamSize: "Solo",
@@ -131,16 +142,18 @@ export const EVENTS_DATA: EventItem[] = [
   },
   {
     id: "ev-5",
-    slug: "unplugged-acoustic-sessions",
-    title: "Unplugged Acoustic",
+    slug: "baithak-unplugged",
+    serial: "#05",
+    title: "Baithak Unplugged",
+    subtitle: "Acoustic Sessions",
     category: "Music",
-    tagline: "Intimate vocal & acoustic duo performances under open skies.",
+    tagline: "Intimate afternoon vocals, strings, and hand percussion under open skies.",
     description:
-      "Stripped-back musicality spotlighting songwriting, harmonies, and acoustic percussion in an intimate afternoon stage setting.",
+      "Stripped-back musicality spotlighting songwriting, harmonies, and acoustic strings in an open-lawn listening circle.",
     rules: [
       "Solo or Duo (maximum 2 performers).",
-      "Only acoustic or semi-acoustic instruments allowed; no backing tracks.",
-      "Maximum performance time: 6 minutes.",
+      "Acoustic or semi-acoustic instruments only; no pre-recorded backing tracks.",
+      "Maximum stage time: 6 minutes.",
     ],
     prizePool: "₹30,000",
     teamSize: "1 – 2 Members",
@@ -153,14 +166,16 @@ export const EVENTS_DATA: EventItem[] = [
   },
   {
     id: "ev-6",
-    slug: "crossfire-parliamentary-debate",
-    title: "Crossfire: Youth Parliament",
+    slug: "tarkash",
+    serial: "#06",
+    title: "Tarkash",
+    subtitle: "Parliamentary Debate",
     category: "Literary",
-    tagline: "Rapid-rebuttal policy and culture debate for razor-sharp speakers.",
+    tagline: "Rapid-rebuttal policy, culture, and arts debate for razor-sharp speakers.",
     description:
-      "Two-member college teams clash across contemporary culture, technology ethics, and economic policy rounds with live floor interjections.",
+      "Two-member college teams clash across contemporary society, cultural stewardship, and ethics motions with live floor interjections.",
     rules: [
-      "Teams of 2 speakers per college contingent.",
+      "Teams of 2 speakers per visiting college.",
       "Motion announced 20 minutes prior to each knockout round.",
       "4 minutes constructive speech + 2 minutes rebuttal.",
     ],
@@ -175,16 +190,18 @@ export const EVENTS_DATA: EventItem[] = [
   },
   {
     id: "ev-7",
-    slug: "apex-campus-lan-cup",
-    title: "Campus LAN Showdown",
+    slug: "chakravyuh",
+    serial: "#07",
+    title: "Chakravyuh",
+    subtitle: "Esports & Arena Cup",
     category: "Gaming",
-    tagline: "5v5 tactical PC & mobile esports bracket with live caster desk.",
+    tagline: "5v5 tactical arena bracket with live commentary and campus viewing zone.",
     description:
-      "Competitive inter-college esports tournament streamed onto outdoor LED screens with bracket playoffs and sponsor hardware booths.",
+      "Competitive inter-college esports tournament broadcast live beside sponsor gear stalls and bracket knockout boards.",
     rules: [
       "5 active players + 1 optional substitute per squad.",
-      "Valid college ID required for all roster members.",
-      "Tournament lobby rules enforced by LAN referees.",
+      "Valid college ID mandatory for all registered players.",
+      "Match lobby rulings enforced by arena stewards.",
     ],
     prizePool: "₹60,000 + Gear",
     teamSize: "5 Members",
@@ -197,16 +214,18 @@ export const EVENTS_DATA: EventItem[] = [
   },
   {
     id: "ev-8",
-    slug: "frame-by-frame-short-film",
-    title: "Frame-by-Frame Reel Challenge",
+    slug: "chalachitra",
+    serial: "#08",
+    title: "Chalachitra",
+    subtitle: "48-Hour Campus Film",
     category: "Other",
-    tagline: "48-hour campus micro-cinema & festival aftermovie competition.",
+    tagline: "Short festival reel capture & editing sprint premiered before closing night.",
     description:
-      "Creators shoot, score, and edit a 90-second visual story captured around the festival grounds, premiered on the closing night.",
+      "Student filmmakers shoot, score, and cut a 90-second documentary story around UTOPIA grounds, screened on the amphitheatre LED wall.",
     rules: [
       "Teams of 1 to 3 creators.",
-      "90-second vertical or widescreen final cut.",
-      "All footage must be original and shot during festival days.",
+      "90-second final cut in vertical or widescreen format.",
+      "All footage must be original and filmed during festival hours.",
     ],
     prizePool: "₹25,000",
     teamSize: "1 – 3 Members",
@@ -219,15 +238,17 @@ export const EVENTS_DATA: EventItem[] = [
   },
   {
     id: "ev-9",
-    slug: "headliner-night-tba",
-    title: "Closing Pro-Show Headliner",
+    slug: "raat-mehfil",
+    serial: "#09",
+    title: "Raat-Mehfil",
+    subtitle: "Closing Pro-Show Headliner (TBA)",
     category: "Music",
-    tagline: "Headline artist reveal locked behind the 2027 theme launch.",
+    tagline: "Headline artist reveal locked until the official 2027 theme launch.",
     description:
-      "Details for the closing night concert headliner will be unveiled once the 2027 theme and Title sponsorship are finalized.",
+      "Full details for our closing night live headline set will be unveiled right alongside the 2027 festival theme and Title sponsorship announcement.",
     rules: [
-      "Entry via official UTOPIA 2027 pass / partner invites.",
-      "Full artist lineup & stage timing announcing soon.",
+      "Entry via official UTOPIA 2027 festival pass / partner invites.",
+      "Headline artist & final stage schedule announcing soon.",
     ],
     prizePool: "Pro-Show",
     teamSize: "Open Audience",
