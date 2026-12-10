@@ -298,16 +298,31 @@ html[data-layer-grain="off"] .paper-grain-overlay {
 /* Custom pointer cursor hides native cursor only while active on fine-pointer desktop */
 @media (min-width: 1024px) and (pointer: fine) {
   html.has-custom-cursor,
-  html.has-custom-cursor a,
-  html.has-custom-cursor button,
-  html.has-custom-cursor [role="button"] {
+  html.has-custom-cursor * {
     cursor: none !important;
   }
 
   html.has-custom-cursor input,
   html.has-custom-cursor textarea,
-  html.has-custom-cursor select {
+  html.has-custom-cursor [contenteditable="true"] {
     cursor: text !important;
+  }
+
+  html.has-custom-cursor input[type="checkbox"],
+  html.has-custom-cursor input[type="radio"],
+  html.has-custom-cursor input[type="range"],
+  html.has-custom-cursor input[type="button"],
+  html.has-custom-cursor input[type="submit"],
+  html.has-custom-cursor input[type="reset"],
+  html.has-custom-cursor input[type="color"],
+  html.has-custom-cursor input[type="file"],
+  html.has-custom-cursor select {
+    cursor: pointer !important;
+  }
+
+  html.has-custom-cursor [data-cursor="hide"],
+  html.has-custom-cursor [data-cursor="hide"] * {
+    cursor: auto !important;
   }
 }
 

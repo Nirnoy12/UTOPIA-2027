@@ -74,7 +74,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative rounded-pill px-3.5 py-1.5 text-sm font-medium transition-colors duration-fast",
+                    "relative rounded-pill px-2.5 py-1.5 text-sm font-medium transition-colors duration-fast xl:px-3.5",
                     isActive ? "text-ink" : "text-ink-muted hover:text-ink"
                   )}
                 >

@@ -29,8 +29,12 @@ export function Magnetic({
 
     const onMove = (e: MouseEvent) => {
       const rect = el.getBoundingClientRect();
-      const relX = e.clientX - (rect.left + rect.width / 2);
-      const relY = e.clientY - (rect.top + rect.height / 2);
+      const offsetX = Number(gsap.getProperty(el, "x")) || 0;
+      const offsetY = Number(gsap.getProperty(el, "y")) || 0;
+      const restingCenterX = rect.left - offsetX + rect.width / 2;
+      const restingCenterY = rect.top - offsetY + rect.height / 2;
+      const relX = e.clientX - restingCenterX;
+      const relY = e.clientY - restingCenterY;
       xTo(relX * strength);
       yTo(relY * strength);
     };

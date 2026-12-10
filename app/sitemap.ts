@@ -5,6 +5,7 @@ import { ENV } from "@/lib/env";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
+    "/about",
     "/sponsors",
     "/events",
     "/schedule",

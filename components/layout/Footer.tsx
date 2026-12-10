@@ -42,7 +42,7 @@ export function Footer() {
               Festival
             </h2>
             <ul className="space-y-2 text-sm text-ink-inverted/85">
-              {SITE_CONFIG.navItems.slice(0, 4).map((item) => (
+              {SITE_CONFIG.navItems.slice(0, 5).map((item) => (
                 <li key={item.href}>
                   <TransitionLink href={item.href} className="transition-colors hover:text-highlight">
                     {item.label}
@@ -57,7 +57,7 @@ export function Footer() {
               Connect
             </h2>
             <ul className="space-y-2 text-sm text-ink-inverted/85">
-              {SITE_CONFIG.navItems.slice(4).map((item) => (
+              {SITE_CONFIG.navItems.slice(5).map((item) => (
                 <li key={item.href}>
                   <TransitionLink href={item.href} className="transition-colors hover:text-highlight">
                     {item.label}

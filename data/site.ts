@@ -100,6 +100,7 @@ export const SITE_CONFIG = {
   ] satisfies HighlightStat[],
   navItems: [
     { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
     { label: "Sponsors", href: "/sponsors" },
     { label: "Events", href: "/events" },
     { label: "Schedule", href: "/schedule" },
