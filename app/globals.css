@@ -2,30 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --night: 11 10 16;
+:root,
+[data-theme="dark"] {
+  --background: 11 10 16;
   --surface: 23 20 31;
-  --bone: 242 237 227;
+  --foreground: 242 237 227;
   --ember: 255 90 43;
   --jade: 111 224 194;
+  --on-ember: 11 10 16;
   color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: 245 240 230;
+  --surface: 234 226 211;
+  --foreground: 22 18 15;
+  --ember: 222 62 22;
+  --jade: 12 110 84;
+  --on-ember: 22 18 15;
+  color-scheme: light;
+}
+
+/* Image-led sections stay dark in both themes so overlaid type keeps its contrast. */
+.stage-dark {
+  --background: 11 10 16;
+  --surface: 23 20 31;
+  --foreground: 242 237 227;
+  --ember: 255 90 43;
+  --jade: 111 224 194;
+  --on-ember: 11 10 16;
+  color: rgb(var(--foreground));
 }
 
 @layer base {
   html {
-    background-color: rgb(var(--night));
+    background-color: rgb(var(--background));
+    transition: background-color 0.6s ease;
   }
 
   body {
-    background-color: rgb(var(--night));
-    color: rgb(var(--bone));
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
     font-family: var(--font-body), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
     background-color: rgb(var(--ember));
-    color: rgb(var(--night));
+    color: rgb(var(--on-ember));
   }
 
   :focus-visible {
@@ -37,7 +61,7 @@
 @layer components {
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1px rgb(var(--bone));
+    -webkit-text-stroke: 1px rgb(var(--foreground));
   }
 }
 
@@ -59,7 +83,12 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

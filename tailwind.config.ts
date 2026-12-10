@@ -10,11 +10,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        night: "rgb(var(--night) / <alpha-value>)",
+        background: "rgb(var(--background) / <alpha-value>)",
+        foreground: "rgb(var(--foreground) / <alpha-value>)",
         surface: "rgb(var(--surface) / <alpha-value>)",
-        bone: "rgb(var(--bone) / <alpha-value>)",
         ember: "rgb(var(--ember) / <alpha-value>)",
         jade: "rgb(var(--jade) / <alpha-value>)",
+        "on-ember": "rgb(var(--on-ember) / <alpha-value>)",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],

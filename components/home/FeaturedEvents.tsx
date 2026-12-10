@@ -32,15 +32,15 @@ export function FeaturedEvents() {
             <SplitWords text="Two nights. Nine stages." />
           </h2>
         </div>
-        <Link href="/events" data-cursor="action" className="font-body text-sm uppercase tracking-[0.16em] text-bone/70 transition-colors hover:text-ember">
+        <Link href="/events" data-cursor="action" className="font-body text-sm uppercase tracking-[0.16em] text-foreground/70 transition-colors hover:text-ember">
           All events →
         </Link>
       </div>
 
-      <ul className="border-t border-bone/15">
+      <ul className="border-t border-foreground/15">
         {FEATURED.map((event, index) => (
           <Reveal key={event.id} delay={index * 0.06} y={24}>
-            <li className="border-b border-bone/15">
+            <li className="border-b border-foreground/15">
               <Link
                 href={`/events/${event.slug}`}
                 data-cursor="action"
@@ -55,9 +55,9 @@ export function FeaturedEvents() {
                   <span className="font-display text-[clamp(2rem,5vw,4.5rem)] uppercase leading-none transition-colors duration-500 group-hover:text-ember">
                     {event.title}
                   </span>
-                  <span className="text-bone/60">{event.subtitle}</span>
+                  <span className="text-foreground/60">{event.subtitle}</span>
                 </span>
-                <span className="font-body text-sm uppercase tracking-[0.14em] text-bone/60">{event.dateLabel}</span>
+                <span className="font-body text-sm uppercase tracking-[0.14em] text-foreground/60">{event.dateLabel}</span>
               </Link>
             </li>
           </Reveal>

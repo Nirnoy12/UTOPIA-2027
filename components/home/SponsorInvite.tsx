@@ -7,7 +7,7 @@ import { SPONSOR_FORM_URL } from "@/data/site";
 
 export function SponsorInvite() {
   return (
-    <section className="flex flex-col gap-16 overflow-hidden bg-ember py-28 text-night md:py-40">
+    <section className="flex flex-col gap-16 overflow-hidden bg-ember py-28 text-on-ember md:py-40">
       <div className="flex flex-col gap-10 px-6 md:px-10">
         <p className="font-body text-xs uppercase tracking-[0.22em]">04 — Partner With Us</p>
         <h2 className="font-display text-[clamp(3rem,9vw,9rem)] uppercase leading-[0.85]">
@@ -26,7 +26,7 @@ export function SponsorInvite() {
       </div>
       <Marquee
         items={PAST_SPONSORS.map((sponsor) => sponsor.name)}
-        className="border-y border-night/30 py-6"
+        className="border-y border-background/30 py-6"
         itemClassName="font-display text-2xl uppercase md:text-4xl"
       />
     </section>

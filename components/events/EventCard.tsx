@@ -37,13 +37,13 @@ export function EventCard({ event, index }: EventCardProps) {
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       className={cn(
         "group relative flex h-full min-h-[22rem] flex-col justify-between gap-10 rounded-md border p-7 transition-colors duration-500",
-        featured ? "border-ember/60 bg-surface" : "border-bone/12 bg-surface/60 hover:border-bone/40",
+        featured ? "border-ember/60 bg-surface" : "border-foreground/12 bg-surface/60 hover:border-foreground/40",
         event.isTBA && "border-dashed",
       )}
     >
       <div className="flex items-start justify-between gap-4">
         <span className="font-display text-4xl leading-none text-ember">{event.serial}</span>
-        <span className="rounded-full border border-bone/25 px-3 py-1 font-body text-[11px] uppercase tracking-[0.16em] text-bone/70">
+        <span className="rounded-full border border-foreground/25 px-3 py-1 font-body text-[11px] uppercase tracking-[0.16em] text-foreground/70">
           {event.isTBA ? "TBA" : event.category}
         </span>
       </div>
@@ -57,21 +57,21 @@ export function EventCard({ event, index }: EventCardProps) {
           {event.title}
         </Link>
         <p className="text-sm text-jade">{event.subtitle}</p>
-        <p className="text-sm leading-relaxed text-bone/65">{event.tagline}</p>
+        <p className="text-sm leading-relaxed text-foreground/65">{event.tagline}</p>
       </div>
 
-      <dl className="grid grid-cols-2 gap-4 border-t border-bone/12 pt-5 font-body text-xs uppercase tracking-[0.12em] text-bone/60">
+      <dl className="grid grid-cols-2 gap-4 border-t border-foreground/12 pt-5 font-body text-xs uppercase tracking-[0.12em] text-foreground/60">
         <div>
-          <dt className="text-bone/40">Date</dt>
-          <dd className="mt-1 text-bone/85">{event.dateLabel}</dd>
+          <dt className="text-foreground/40">Date</dt>
+          <dd className="mt-1 text-foreground/85">{event.dateLabel}</dd>
         </div>
         <div>
-          <dt className="text-bone/40">Prize</dt>
-          <dd className="mt-1 text-bone/85">{event.prizePool}</dd>
+          <dt className="text-foreground/40">Prize</dt>
+          <dd className="mt-1 text-foreground/85">{event.prizePool}</dd>
         </div>
       </dl>
 
-      <span aria-hidden className="absolute right-6 top-24 font-body text-xs text-bone/30">
+      <span aria-hidden className="absolute right-6 top-24 font-body text-xs text-foreground/30">
         {String(index + 1).padStart(2, "0")}
       </span>
     </motion.article>

@@ -16,7 +16,7 @@ export default function SponsorsPage() {
         <h1 className="mt-6 font-display text-[clamp(4rem,14vw,13rem)] uppercase leading-[0.85]">
           <SplitWords text="Sponsors" immediate stagger={0.12} />
         </h1>
-        <p className="mt-10 max-w-2xl text-xl text-bone/70">
+        <p className="mt-10 max-w-2xl text-xl text-foreground/70">
           Tiers are provisional and will be confirmed with the final 2027 partner brochure. Exclusivity is allocated on a first-confirmed basis.
         </p>
       </section>

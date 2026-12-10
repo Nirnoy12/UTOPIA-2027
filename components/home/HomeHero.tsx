@@ -18,7 +18,7 @@ export function HomeHero() {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={sectionRef} className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-6 pb-10 pt-32 md:px-10">
+    <section ref={sectionRef} className="stage-dark relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-6 pb-10 pt-32 md:px-10">
       <motion.div
         aria-hidden
         className="absolute inset-0"
@@ -36,7 +36,7 @@ export function HomeHero() {
             className="object-cover"
           />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/55 to-night/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-background/20" />
       </motion.div>
 
       <EmberField density={55} className="z-[1]" />
@@ -47,7 +47,7 @@ export function HomeHero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.3, duration: 0.8 }}
-            className="rounded-full border border-ember/60 bg-night/60 px-4 py-2 font-body text-xs uppercase tracking-[0.16em] text-ember backdrop-blur"
+            className="rounded-full border border-ember/60 bg-background/60 px-4 py-2 font-body text-xs uppercase tracking-[0.16em] text-ember backdrop-blur"
           >
             29–30 January 2027 · Tentative
           </motion.span>
@@ -55,7 +55,7 @@ export function HomeHero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.4, duration: 0.8 }}
-            className="rounded-full border border-bone/20 bg-night/60 px-4 py-2 font-body text-xs uppercase tracking-[0.16em] text-bone/80 backdrop-blur"
+            className="rounded-full border border-foreground/20 bg-background/60 px-4 py-2 font-body text-xs uppercase tracking-[0.16em] text-foreground/80 backdrop-blur"
           >
             Venue TBA
           </motion.span>
@@ -92,7 +92,7 @@ export function HomeHero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 2, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="text-lg leading-relaxed text-bone/80 md:text-xl"
+              className="text-lg leading-relaxed text-foreground/80 md:text-xl"
             >
               {SITE_CONFIG.hero.subheadline}
             </motion.p>

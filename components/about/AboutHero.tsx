@@ -42,7 +42,7 @@ export function AboutHero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.1, duration: 0.9 }}
-        className="max-w-xl text-lg leading-relaxed text-bone/75 md:col-start-1"
+        className="max-w-xl text-lg leading-relaxed text-foreground/75 md:col-start-1"
       >
         {SITE_CONFIG.about.body}
       </motion.p>

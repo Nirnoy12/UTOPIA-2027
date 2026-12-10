@@ -22,14 +22,14 @@ export function EventHero({ event, imageSrc }: EventHeroProps) {
         transition={{ duration: 1.4, delay: 0.2, ease: [0.76, 0, 0.24, 1] }}
       >
         <Image src={imageSrc} alt="" fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/10" />
       </motion.div>
 
       <div className="relative z-10 flex flex-col gap-8">
         <Link
           href="/events"
           data-cursor="action"
-          className="w-fit font-body text-xs uppercase tracking-[0.18em] text-jade transition-colors hover:text-bone"
+          className="w-fit font-body text-xs uppercase tracking-[0.18em] text-jade transition-colors hover:text-foreground"
         >
           ← All events
         </Link>
@@ -44,7 +44,7 @@ export function EventHero({ event, imageSrc }: EventHeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.6, duration: 0.9 }}
-          className="max-w-2xl text-xl text-bone/85"
+          className="max-w-2xl text-xl text-foreground/85"
         >
           {event.subtitle}. {event.tagline}
         </motion.p>

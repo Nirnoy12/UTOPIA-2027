@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { THEME_CANDIDATES, THEME_STATUS } from "@/data/themes";
 import { cn } from "@/lib/utils";
 
-const PANEL_TONES = ["bg-surface", "bg-night", "bg-ember text-night", "bg-surface", "bg-jade text-night"];
+const PANEL_TONES = ["bg-surface", "bg-background", "bg-ember text-on-ember", "bg-surface", "bg-jade text-on-ember"];
 const TRACK_SHIFT = `-${((THEME_CANDIDATES.length - 1) / THEME_CANDIDATES.length) * 100}%`;
 
 export function ThemeShowcase() {
@@ -21,7 +21,7 @@ export function ThemeShowcase() {
             <p className="font-body text-xs uppercase tracking-[0.22em] text-jade">02 — 2027 Theme Shortlist</p>
             <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.5rem)] uppercase leading-none">Pick a direction</h2>
           </div>
-          <p className="hidden max-w-xs text-right text-sm text-bone/60 md:block">{THEME_STATUS}</p>
+          <p className="hidden max-w-xs text-right text-sm text-foreground/60 md:block">{THEME_STATUS}</p>
         </div>
 
         <motion.div style={{ x: trackX }} className="flex min-h-0 flex-1 will-change-transform">
@@ -29,7 +29,7 @@ export function ThemeShowcase() {
             <article
               key={theme.id}
               className={cn(
-                "flex w-[86vw] shrink-0 flex-col justify-between gap-10 border-l border-bone/10 p-8 md:w-[62vw] md:p-14",
+                "flex w-[86vw] shrink-0 flex-col justify-between gap-10 border-l border-foreground/10 p-8 md:w-[62vw] md:p-14",
                 PANEL_TONES[index % PANEL_TONES.length],
               )}
             >
@@ -55,7 +55,7 @@ export function ThemeShowcase() {
         </motion.div>
 
         <div className="px-6 pb-8 pt-6 md:px-10">
-          <div className="h-px w-full bg-bone/15">
+          <div className="h-px w-full bg-foreground/15">
             <motion.div style={{ scaleX: scrollYProgress, transformOrigin: "0% 50%" }} className="h-px w-full bg-jade" />
           </div>
         </div>

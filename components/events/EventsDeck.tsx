@@ -25,7 +25,7 @@ export function EventsDeck() {
         </h1>
       </header>
 
-      <div role="group" aria-label="Filter events by category" className="mt-12 flex flex-wrap gap-2 border-y border-bone/15 py-5">
+      <div role="group" aria-label="Filter events by category" className="mt-12 flex flex-wrap gap-2 border-y border-foreground/15 py-5">
         {EVENT_CATEGORIES.map((category) => {
           const active = category === filter;
           return (
@@ -37,7 +37,7 @@ export function EventsDeck() {
               data-cursor="action"
               className={cn(
                 "relative rounded-full px-5 py-2 font-body text-sm uppercase tracking-[0.14em] transition-colors duration-500",
-                active ? "text-night" : "text-bone/70 hover:text-bone",
+                active ? "text-on-ember" : "text-foreground/70 hover:text-foreground",
               )}
             >
               {active && (

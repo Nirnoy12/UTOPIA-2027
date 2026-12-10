@@ -42,11 +42,11 @@ export function Countdown({ className }: { className?: string }) {
     <div role="group" aria-label="Countdown to the tentative festival start" className={className}>
       <dl className="grid grid-cols-4 gap-2">
         {UNITS.map(({ key, label }) => (
-          <div key={key} className="rounded-md border border-bone/15 bg-surface/70 px-3 py-3 text-center backdrop-blur">
+          <div key={key} className="rounded-md border border-foreground/15 bg-surface/70 px-3 py-3 text-center backdrop-blur">
             <dd className="font-display text-2xl tabular-nums md:text-3xl">
               {parts ? String(parts[key]).padStart(2, "0") : "--"}
             </dd>
-            <dt className="mt-1 font-body text-[11px] uppercase tracking-[0.18em] text-bone/60">{label}</dt>
+            <dt className="mt-1 font-body text-[11px] uppercase tracking-[0.18em] text-foreground/60">{label}</dt>
           </div>
         ))}
       </dl>

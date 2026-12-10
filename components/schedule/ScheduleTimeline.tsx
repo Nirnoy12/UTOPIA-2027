@@ -24,7 +24,7 @@ export function ScheduleTimeline() {
         </h1>
       </header>
 
-      <div role="tablist" aria-label="Festival day" className="mt-12 flex flex-wrap gap-3 border-y border-bone/15 py-5">
+      <div role="tablist" aria-label="Festival day" className="mt-12 flex flex-wrap gap-3 border-y border-foreground/15 py-5">
         {SCHEDULE_DAYS.map((item) => {
           const selected = item.id === activeDay;
           return (
@@ -37,7 +37,7 @@ export function ScheduleTimeline() {
               data-cursor="action"
               className={cn(
                 "relative rounded-full px-6 py-3 font-display text-sm uppercase tracking-[0.12em] transition-colors duration-500",
-                selected ? "text-night" : "text-bone/70 hover:text-bone",
+                selected ? "text-on-ember" : "text-foreground/70 hover:text-foreground",
               )}
             >
               {selected && (
@@ -64,13 +64,13 @@ export function ScheduleTimeline() {
         >
           <div>
             <p className="font-body text-xs uppercase tracking-[0.18em] text-ember">{day.dateLabel}</p>
-            <p className="mt-4 max-w-sm text-lg text-bone/70">{day.subtitle}</p>
+            <p className="mt-4 max-w-sm text-lg text-foreground/70">{day.subtitle}</p>
           </div>
         </motion.div>
       </AnimatePresence>
 
       <ol ref={listRef} className="relative mt-16 flex flex-col">
-        <div aria-hidden className="absolute left-[7.25rem] top-0 h-full w-px bg-bone/15 md:left-[8.5rem]">
+        <div aria-hidden className="absolute left-[7.25rem] top-0 h-full w-px bg-foreground/15 md:left-[8.5rem]">
           <motion.div style={{ scaleY: lineScale, transformOrigin: "50% 0%" }} className="h-full w-full bg-ember" />
         </div>
 
@@ -92,24 +92,24 @@ export function ScheduleTimeline() {
               <article
                 className={cn(
                   "relative flex flex-col gap-3 rounded-md border p-6 md:p-8",
-                  slot.isTBA ? "border-dashed border-bone/30" : "border-bone/12 bg-surface/50",
+                  slot.isTBA ? "border-dashed border-foreground/30" : "border-foreground/12 bg-surface/50",
                   slot.isFeatured && "border-ember/60 bg-surface",
                 )}
               >
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-full border border-bone/25 px-3 py-1 font-body text-[11px] uppercase tracking-[0.16em] text-bone/70">
+                  <span className="rounded-full border border-foreground/25 px-3 py-1 font-body text-[11px] uppercase tracking-[0.16em] text-foreground/70">
                     {slot.category}
                   </span>
                   {slot.isFeatured && (
-                    <span className="rounded-full bg-ember px-3 py-1 font-body text-[11px] uppercase tracking-[0.16em] text-night">
+                    <span className="rounded-full bg-ember px-3 py-1 font-body text-[11px] uppercase tracking-[0.16em] text-on-ember">
                       Highlight
                     </span>
                   )}
                 </div>
                 <h2 className="font-display text-2xl uppercase leading-tight md:text-3xl">{slot.title}</h2>
                 {slot.subtitle && <p className="text-jade">{slot.subtitle}</p>}
-                <p className="text-bone/65">{slot.description}</p>
-                <p className="mt-2 font-body text-xs uppercase tracking-[0.14em] text-bone/45">{slot.venue}</p>
+                <p className="text-foreground/65">{slot.description}</p>
+                <p className="mt-2 font-body text-xs uppercase tracking-[0.14em] text-foreground/45">{slot.venue}</p>
               </article>
             </motion.li>
           ))}

@@ -40,7 +40,7 @@ export function GalleryMosaic() {
         </h1>
       </header>
 
-      <div role="group" aria-label="Filter photos by category" className="mt-12 flex flex-wrap gap-2 border-y border-bone/15 py-5">
+      <div role="group" aria-label="Filter photos by category" className="mt-12 flex flex-wrap gap-2 border-y border-foreground/15 py-5">
         {GALLERY_CATEGORIES.map((category) => {
           const active = category === filter;
           return (
@@ -52,7 +52,7 @@ export function GalleryMosaic() {
               data-cursor="action"
               className={cn(
                 "relative rounded-full px-5 py-2 font-body text-sm uppercase tracking-[0.14em] transition-colors duration-500",
-                active ? "bg-jade text-night" : "text-bone/70 hover:text-bone",
+                active ? "bg-jade text-on-ember" : "text-foreground/70 hover:text-foreground",
               )}
             >
               {category}
@@ -87,9 +87,9 @@ export function GalleryMosaic() {
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                   className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                 />
-                <span className="absolute inset-x-0 bottom-0 flex translate-y-full flex-col gap-1 bg-gradient-to-t from-night to-transparent p-5 text-left transition-transform duration-500 group-hover:translate-y-0">
+                <span className="absolute inset-x-0 bottom-0 flex translate-y-full flex-col gap-1 bg-gradient-to-t from-background to-transparent p-5 text-left transition-transform duration-500 group-hover:translate-y-0">
                   <span className="font-display text-2xl uppercase leading-none">{item.title}</span>
-                  <span className="text-sm text-bone/70">{item.caption}</span>
+                  <span className="text-sm text-foreground/70">{item.caption}</span>
                 </span>
               </button>
             </motion.li>
@@ -103,7 +103,7 @@ export function GalleryMosaic() {
             role="dialog"
             aria-modal="true"
             aria-label={openItem.title}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-night/95 p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -123,13 +123,13 @@ export function GalleryMosaic() {
               <div className="flex items-end justify-between gap-6">
                 <div>
                   <p className="font-display text-3xl uppercase">{openItem.title}</p>
-                  <p className="text-bone/70">{openItem.caption}</p>
+                  <p className="text-foreground/70">{openItem.caption}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setOpenId(null)}
                   data-cursor="action"
-                  className="rounded-full border border-bone/30 px-5 py-2 font-body text-sm uppercase tracking-[0.14em] transition-colors hover:border-ember hover:text-ember"
+                  className="rounded-full border border-foreground/30 px-5 py-2 font-body text-sm uppercase tracking-[0.14em] transition-colors hover:border-ember hover:text-ember"
                 >
                   Close
                 </button>

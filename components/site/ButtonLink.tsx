@@ -13,9 +13,9 @@ interface ButtonLinkProps {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: "bg-ember text-night hover:bg-bone",
-  dark: "bg-night text-bone hover:bg-bone hover:text-night",
-  ghost: "border border-bone/25 text-bone hover:border-jade hover:text-jade",
+  primary: "bg-ember text-on-ember hover:bg-foreground",
+  dark: "bg-background text-foreground hover:bg-foreground hover:text-on-ember",
+  ghost: "border border-foreground/25 text-foreground hover:border-jade hover:text-jade",
 };
 
 function Arrow() {

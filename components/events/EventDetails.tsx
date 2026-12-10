@@ -27,17 +27,17 @@ export function EventDetails({ event }: EventDetailsProps) {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <dl className="flex flex-col divide-y divide-bone/12 border-y border-bone/12">
+          <dl className="flex flex-col divide-y divide-foreground/12 border-y border-foreground/12">
             {FACT_LABELS.map((fact) => (
               <div key={fact.key} className="flex items-baseline justify-between gap-6 py-4">
-                <dt className="font-body text-xs uppercase tracking-[0.16em] text-bone/50">{fact.label}</dt>
+                <dt className="font-body text-xs uppercase tracking-[0.16em] text-foreground/50">{fact.label}</dt>
                 <dd className="text-right text-lg">{event[fact.key]}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-10 flex flex-col items-start gap-4">
             {event.isTBA ? (
-              <p className="text-bone/70">Registration and headliner details open once the 2027 schedule locks.</p>
+              <p className="text-foreground/70">Registration and headliner details open once the 2027 schedule locks.</p>
             ) : (
               <ButtonLink href={event.registrationUrl} external>
                 Register for {event.title}
@@ -54,7 +54,7 @@ export function EventDetails({ event }: EventDetailsProps) {
           </h2>
           <ol className="flex flex-col">
             {event.rules.map((rule, index) => (
-              <li key={rule} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-bone/12 py-6 text-lg text-bone/80">
+              <li key={rule} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-foreground/12 py-6 text-lg text-foreground/80">
                 <span className="font-display text-ember">{String(index + 1).padStart(2, "0")}</span>
                 <span>{rule}</span>
               </li>
@@ -68,9 +68,9 @@ export function EventDetails({ event }: EventDetailsProps) {
           <h2 id="more-heading" className="font-display text-4xl uppercase leading-none md:text-5xl">
             More events
           </h2>
-          <ul className="grid gap-px bg-bone/12 md:grid-cols-3">
+          <ul className="grid gap-px bg-foreground/12 md:grid-cols-3">
             {related.map((item) => (
-              <li key={item.id} className="bg-night">
+              <li key={item.id} className="bg-background">
                 <Link
                   href={`/events/${item.slug}`}
                   data-cursor="action"
@@ -78,7 +78,7 @@ export function EventDetails({ event }: EventDetailsProps) {
                 >
                   <span className="font-body text-xs uppercase tracking-[0.16em] text-ember">{item.serial}</span>
                   <span className="font-display text-2xl uppercase leading-tight group-hover:text-ember">{item.title}</span>
-                  <span className="text-sm text-bone/60">{item.subtitle}</span>
+                  <span className="text-sm text-foreground/60">{item.subtitle}</span>
                 </Link>
               </li>
             ))}

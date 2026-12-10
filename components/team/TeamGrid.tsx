@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/site/Reveal";
 import { SplitWords } from "@/components/site/SplitWords";
+import { TiltCard } from "@/components/site/TiltCard";
 import { TEAM_DATA, TEAM_GROUPS, type TeamMember } from "@/data/team";
 
 function initialsOf(name: string) {
@@ -13,34 +14,39 @@ function initialsOf(name: string) {
 
 function MemberCard({ member }: { member: TeamMember }) {
   return (
-    <article className="group flex flex-col gap-6 border-t border-bone/15 pt-6">
-      <div aria-hidden className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-md bg-surface transition-colors duration-700 group-hover:bg-ember">
-        <span className="font-display text-7xl uppercase text-bone/25 transition-colors duration-700 group-hover:text-night md:text-8xl">
-          {initialsOf(member.name)}
-        </span>
-      </div>
-      <div className="flex flex-col gap-2">
-        <h3 className="font-display text-3xl uppercase leading-none">{member.name}</h3>
-        <p className="text-bone/70">{member.role}</p>
-        {member.department && <p className="font-body text-xs uppercase tracking-[0.14em] text-jade">{member.department}</p>}
-      </div>
-      <ul className="flex gap-4 font-body text-xs uppercase tracking-[0.14em] text-bone/50">
-        {member.linkedin && (
-          <li>
-            <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ember">
-              LinkedIn
-            </a>
-          </li>
-        )}
-        {member.instagram && (
-          <li>
-            <a href={member.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ember">
-              Instagram
-            </a>
-          </li>
-        )}
-      </ul>
-    </article>
+    <TiltCard className="h-full">
+      <article className="group flex h-full flex-col gap-6 border-t border-foreground/15 pt-6">
+        <div
+          aria-hidden
+          className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-md bg-surface transition-colors duration-700 group-hover:bg-ember"
+        >
+          <span className="font-display text-7xl uppercase text-foreground/25 transition-colors duration-700 group-hover:text-on-ember md:text-8xl">
+            {initialsOf(member.name)}
+          </span>
+        </div>
+        <div className="flex flex-col gap-2">
+          <h3 className="font-display text-3xl uppercase leading-none">{member.name}</h3>
+          <p className="text-foreground/70">{member.role}</p>
+          {member.department && <p className="font-body text-xs uppercase tracking-[0.14em] text-jade">{member.department}</p>}
+        </div>
+        <ul className="mt-auto flex gap-4 font-body text-xs uppercase tracking-[0.14em] text-foreground/50">
+          {member.linkedin && (
+            <li>
+              <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ember">
+                LinkedIn
+              </a>
+            </li>
+          )}
+          {member.instagram && (
+            <li>
+              <a href={member.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ember">
+                Instagram
+              </a>
+            </li>
+          )}
+        </ul>
+      </article>
+    </TiltCard>
   );
 }
 
@@ -66,7 +72,7 @@ export function TeamGrid() {
             <ul className="grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
               {members.map((member, index) => (
                 <Reveal key={member.id} delay={index * 0.05}>
-                  <li>
+                  <li className="h-full">
                     <MemberCard member={member} />
                   </li>
                 </Reveal>

@@ -14,12 +14,12 @@ export function AboutChapters() {
       <ol className="flex flex-col">
         {ABOUT_CHAPTERS.map((chapter, index) => (
           <Reveal key={chapter.id} delay={index * 0.05}>
-            <li className="grid gap-4 border-t border-bone/15 py-12 md:grid-cols-[auto_1fr] md:gap-10">
+            <li className="grid gap-4 border-t border-foreground/15 py-12 md:grid-cols-[auto_1fr] md:gap-10">
               <span className="font-display text-5xl text-ember md:text-6xl">0{index + 1}</span>
               <div className="flex flex-col gap-4">
                 <span className="font-body text-xs uppercase tracking-[0.18em] text-jade">{chapter.time}</span>
                 <h3 className="font-display text-3xl uppercase leading-none md:text-5xl">{chapter.title}</h3>
-                <p className="max-w-lg text-lg leading-relaxed text-bone/70">{chapter.body}</p>
+                <p className="max-w-lg text-lg leading-relaxed text-foreground/70">{chapter.body}</p>
               </div>
             </li>
           </Reveal>

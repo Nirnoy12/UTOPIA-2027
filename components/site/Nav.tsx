@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/site/ButtonLink";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { SITE_CONFIG } from "@/data/site";
 import { ENV } from "@/lib/env";
 import { cn } from "@/lib/utils";
@@ -16,14 +17,6 @@ function isActivePath(pathname: string, href: string): boolean {
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -40,7 +33,7 @@ export function Nav() {
         <div
           className={cn(
             "flex items-center justify-between px-6 py-5 transition-colors duration-500 md:px-10",
-            scrolled && !open && "bg-night/80 backdrop-blur-md",
+            !open && "bg-background/90 backdrop-blur-md",
           )}
         >
           <Link href="/" data-cursor="action" aria-label="UTOPIA 2027 home" className="flex items-center gap-3">
@@ -53,6 +46,7 @@ export function Nav() {
           </Link>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <ButtonLink href={ENV.sponsorFormUrl} external variant="ghost" className="hidden py-2.5 md:inline-flex">
               Sponsor
             </ButtonLink>
@@ -62,12 +56,12 @@ export function Nav() {
               aria-expanded={open}
               aria-controls="site-menu"
               data-cursor="action"
-              className="flex items-center gap-3 rounded-full border border-bone/25 px-5 py-3 font-body text-sm uppercase tracking-[0.14em] transition-colors duration-500 hover:border-ember"
+              className="flex items-center gap-3 rounded-full border border-foreground/25 px-5 py-3 font-body text-sm uppercase tracking-[0.14em] transition-colors duration-500 hover:border-ember"
             >
               <span>{open ? "Close" : "Menu"}</span>
               <span aria-hidden className="flex flex-col gap-[5px]">
-                <span className={cn("h-px w-5 bg-bone transition-transform duration-500", open && "translate-y-[3px] rotate-45")} />
-                <span className={cn("h-px w-5 bg-bone transition-transform duration-500", open && "-translate-y-[3px] -rotate-45")} />
+                <span className={cn("h-px w-5 bg-foreground transition-transform duration-500", open && "translate-y-[3px] rotate-45")} />
+                <span className={cn("h-px w-5 bg-foreground transition-transform duration-500", open && "-translate-y-[3px] -rotate-45")} />
               </span>
             </button>
           </div>
@@ -80,7 +74,7 @@ export function Nav() {
             id="site-menu"
             aria-label="Site"
             data-lenis-prevent
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-night px-6 pb-10 pt-28 md:px-10"
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-background px-6 pb-10 pt-28 md:px-10"
             initial={{ clipPath: "circle(0% at 100% 0%)" }}
             animate={{ clipPath: "circle(150% at 100% 0%)" }}
             exit={{ clipPath: "circle(0% at 100% 0%)" }}
@@ -95,7 +89,7 @@ export function Nav() {
                     initial={{ y: 90, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.25 + index * 0.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden border-b border-bone/10"
+                    className="overflow-hidden border-b border-foreground/10"
                   >
                     <Link
                       href={item.href}
@@ -112,13 +106,13 @@ export function Nav() {
                       >
                         {item.label}
                       </span>
-                      <span className="font-body text-xs tracking-[0.2em] text-bone/50">0{index + 1}</span>
+                      <span className="font-body text-xs tracking-[0.2em] text-foreground/50">0{index + 1}</span>
                     </Link>
                   </motion.li>
                 );
               })}
             </ul>
-            <div className="mt-10 flex flex-col gap-2 font-body text-sm text-bone/60">
+            <div className="mt-10 flex flex-col gap-2 font-body text-sm text-foreground/60">
               <span>29–30 January 2027 (Tentative)</span>
               <span>{SITE_CONFIG.venue}</span>
             </div>

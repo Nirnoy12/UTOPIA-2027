@@ -19,30 +19,30 @@ export default function ContactPage() {
           </h1>
         </div>
 
-        <ul className="flex flex-col border-t border-bone/15">
+        <ul className="flex flex-col border-t border-foreground/15">
           {COORDINATOR_CONTACTS.map((person) => (
-            <li key={person.id} className="flex flex-col gap-2 border-b border-bone/15 py-7">
+            <li key={person.id} className="flex flex-col gap-2 border-b border-foreground/15 py-7">
               <span className="font-display text-3xl uppercase leading-none">{person.name}</span>
-              <span className="text-bone/70">{person.role}</span>
-              <span className="text-sm text-bone/50">{person.focus}</span>
-              <a href={`mailto:${person.email}`} className="mt-2 w-fit text-ember transition-colors hover:text-bone">
+              <span className="text-foreground/70">{person.role}</span>
+              <span className="text-sm text-foreground/50">{person.focus}</span>
+              <a href={`mailto:${person.email}`} className="mt-2 w-fit text-ember transition-colors hover:text-foreground">
                 {person.email}
               </a>
             </li>
           ))}
         </ul>
 
-        <dl className="grid grid-cols-1 gap-6 font-body text-sm text-bone/70 sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-6 font-body text-sm text-foreground/70 sm:grid-cols-2">
           <div>
-            <dt className="text-xs uppercase tracking-[0.16em] text-bone/45">Response time</dt>
+            <dt className="text-xs uppercase tracking-[0.16em] text-foreground/45">Response time</dt>
             <dd className="mt-2">{CONTACT_META.responseTime}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-[0.16em] text-bone/45">Office hours</dt>
+            <dt className="text-xs uppercase tracking-[0.16em] text-foreground/45">Office hours</dt>
             <dd className="mt-2">{CONTACT_META.officeHours}</dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-xs uppercase tracking-[0.16em] text-bone/45">Campus</dt>
+            <dt className="text-xs uppercase tracking-[0.16em] text-foreground/45">Campus</dt>
             <dd className="mt-2">
               {CONTACT_META.campusLabel}. {CONTACT_META.campusAddress}
             </dd>

@@ -3,21 +3,32 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
+type EmberHue = "ember" | "jade" | "foreground";
+
 interface Ember {
   x: number;
   y: number;
   radius: number;
   drift: number;
   sway: number;
-  hue: "ember" | "jade" | "bone";
+  hue: EmberHue;
   phase: number;
 }
 
-const HUE_RGB: Record<Ember["hue"], string> = {
-  ember: "255,90,43",
-  jade: "111,224,194",
-  bone: "242,237,227",
-};
+interface Palette {
+  ember: string;
+  jade: string;
+  foreground: string;
+}
+
+const MAX_EMBERS = 90;
+const POINTER_RADIUS = 120;
+
+function readPalette(element: HTMLElement): Palette {
+  const style = getComputedStyle(element);
+  const channels = (name: string) => style.getPropertyValue(name).trim().replace(/\s+/g, ",");
+  return { ember: channels("--ember"), jade: channels("--jade"), foreground: channels("--foreground") };
+}
 
 interface EmberFieldProps {
   className?: string;
@@ -32,12 +43,14 @@ export function EmberField({ className, density = 60 }: EmberFieldProps) {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointer = { x: -9999, y: -9999 };
+    let palette = readPalette(canvas);
     let embers: Ember[] = [];
     let width = 0;
     let height = 0;
     let frame = 0;
+    let inView = true;
 
     const createEmber = (): Ember => ({
       x: Math.random() * width,
@@ -45,7 +58,7 @@ export function EmberField({ className, density = 60 }: EmberFieldProps) {
       radius: Math.random() * 1.8 + 0.4,
       drift: -(Math.random() * 0.35 + 0.12),
       sway: (Math.random() - 0.5) * 0.25,
-      hue: Math.random() > 0.82 ? "jade" : Math.random() > 0.45 ? "ember" : "bone",
+      hue: Math.random() > 0.82 ? "jade" : Math.random() > 0.45 ? "ember" : "foreground",
       phase: Math.random() * Math.PI * 2,
     });
 
@@ -58,8 +71,8 @@ export function EmberField({ className, density = 60 }: EmberFieldProps) {
         const dx = ember.x - pointer.x;
         const dy = ember.y - pointer.y;
         const distance = Math.hypot(dx, dy);
-        if (distance < 120 && distance > 0) {
-          const push = ((120 - distance) / distance) * 0.04;
+        if (distance < POINTER_RADIUS && distance > 0) {
+          const push = ((POINTER_RADIUS - distance) / distance) * 0.04;
           ember.x += dx * push * 10;
           ember.y += dy * push * 10;
         }
@@ -71,15 +84,29 @@ export function EmberField({ className, density = 60 }: EmberFieldProps) {
 
         const flicker = 0.55 + Math.sin(time / 600 + ember.phase) * 0.35;
         context.beginPath();
-        context.fillStyle = `rgba(${HUE_RGB[ember.hue]},${flicker * 0.9})`;
+        context.fillStyle = `rgba(${palette[ember.hue]},${flicker * 0.9})`;
         context.arc(ember.x, ember.y, ember.radius, 0, Math.PI * 2);
         context.fill();
       }
     };
 
-    const loop = (time: number) => {
+    const tick = (time: number) => {
       draw(time);
-      frame = requestAnimationFrame(loop);
+      frame = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (!frame && !reduceMotion) frame = requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    const syncRunning = () => {
+      if (inView && !document.hidden) start();
+      else stop();
     };
 
     const resize = () => {
@@ -90,9 +117,9 @@ export function EmberField({ className, density = 60 }: EmberFieldProps) {
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(180, Math.round((density * width * height) / (1280 * 720)) + 12);
+      const count = Math.min(MAX_EMBERS, Math.round((density * width * height) / (1280 * 720)) + 12);
       embers = Array.from({ length: count }, createEmber);
-      if (reducedMotion) draw(0);
+      if (reduceMotion) draw(0);
     };
 
     const handlePointerMove = (event: PointerEvent) => {
@@ -106,17 +133,32 @@ export function EmberField({ className, density = 60 }: EmberFieldProps) {
       pointer.y = -9999;
     };
 
+    const themeObserver = new MutationObserver(() => {
+      palette = readPalette(canvas);
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    const viewObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncRunning();
+    });
+    viewObserver.observe(canvas);
+
     resize();
-    if (!reducedMotion) frame = requestAnimationFrame(loop);
+    syncRunning();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerout", handlePointerLeave);
+    document.addEventListener("visibilitychange", syncRunning);
 
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
+      themeObserver.disconnect();
+      viewObserver.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerout", handlePointerLeave);
+      document.removeEventListener("visibilitychange", syncRunning);
     };
   }, [density]);
 

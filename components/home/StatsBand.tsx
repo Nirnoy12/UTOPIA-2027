@@ -33,16 +33,16 @@ export function StatsBand() {
   const stats = SITE_CONFIG.stats as readonly HighlightStat[];
 
   return (
-    <section className="border-y border-bone/10 px-6 py-24 md:px-10 md:py-32">
+    <section className="border-y border-foreground/10 px-6 py-24 md:px-10 md:py-32">
       <dl className="grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat, index) => (
           <Reveal key={stat.id} delay={index * 0.08}>
-            <div className="flex flex-col gap-4 border-t border-bone/20 pt-6">
+            <div className="flex flex-col gap-4 border-t border-foreground/20 pt-6">
               <dt className="font-body text-xs uppercase tracking-[0.18em] text-jade">{stat.label}</dt>
-              <dd className="font-display text-[clamp(3rem,7vw,6rem)] leading-none text-bone">
+              <dd className="font-display text-[clamp(3rem,7vw,6rem)] leading-none text-foreground">
                 <Counter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
               </dd>
-              <p className="text-sm text-bone/60">{stat.detail}</p>
+              <p className="text-sm text-foreground/60">{stat.detail}</p>
             </div>
           </Reveal>
         ))}

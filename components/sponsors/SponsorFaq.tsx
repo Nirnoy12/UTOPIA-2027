@@ -8,9 +8,9 @@ export function SponsorFaq() {
           <p className="font-body text-xs uppercase tracking-[0.22em] text-jade">Questions</p>
           <h2 className="mt-4 font-display text-5xl uppercase leading-[0.9]">Sponsor FAQ</h2>
         </div>
-        <ul className="flex flex-col border-t border-bone/15">
+        <ul className="flex flex-col border-t border-foreground/15">
           {SPONSOR_FAQS.map((faq) => (
-            <li key={faq.id} className="border-b border-bone/15">
+            <li key={faq.id} className="border-b border-foreground/15">
               <details className="group py-7">
                 <summary
                   data-cursor="action"
@@ -19,7 +19,7 @@ export function SponsorFaq() {
                   {faq.question}
                   <span aria-hidden className="text-3xl text-ember transition-transform duration-500 group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-5 max-w-3xl text-lg leading-relaxed text-bone/65">{faq.answer}</p>
+                <p className="mt-5 max-w-3xl text-lg leading-relaxed text-foreground/65">{faq.answer}</p>
               </details>
             </li>
           ))}
