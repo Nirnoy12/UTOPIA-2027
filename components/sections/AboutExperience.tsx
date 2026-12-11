@@ -1,56 +1,168 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import { ArrowRight, Compass, Flame, Music2, Sparkles, Users } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Plus } from "lucide-react";
+import { AboutActs } from "@/components/sections/AboutActs";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { SponsorBanner } from "@/components/sections/SponsorBanner";
-import { Button } from "@/components/ui/Button";
 import { TBA } from "@/components/ui/TBA";
-import { SITE_CONFIG } from "@/data/site";
-import { splitReveal, useDeviceCapabilities } from "@/lib/motion";
+import { TransitionLink } from "@/components/ui/TransitionLink";
+import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
+import { MOTION_TOKENS, splitReveal, useDeviceCapabilities } from "@/lib/motion";
+import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
-const CHRONICLE_CHAPTERS = [
+const HERO_SLIDES = [
   {
-    code: "I",
-    title: "Movement & Silk",
-    href: "/events",
-    cta: "Explore Competitions",
-    icon: Flame,
-    image: "/images/art/dance-nritya.jpg",
-    description:
-      "Classical precision meeting raw street choreography on floodlit amphitheatre risers in front of four thousand cheering students.",
+    id: "transform",
+    tagline: "Transform campus, keep the spirit.",
+    image: "/images/art/hero-courtyard.jpg",
+    location: "Main Courtyard · Noon",
   },
   {
-    code: "II",
-    title: "Electric Acoustics",
-    href: "/events",
-    cta: "See Live Stages",
-    icon: Music2,
-    image: "/images/art/music-alaap.jpg",
-    description:
-      "Afternoon courtyard baithaks around brass lanterns shifting into full guitar stacks, live percussion, and concert lasers after dusk.",
-  },
-  {
-    code: "III",
-    title: "Handloom & Theatre",
-    href: "/gallery",
-    cta: "Walk 3D Gallery",
-    icon: Sparkles,
-    image: "/images/art/gallery-craft.jpg",
-    description:
-      "Tactile campus craft ateliers, chalk-ring street theatre collectives, sculptural fashion walks, and printmaker broadsheets.",
-  },
-  {
-    code: "IV",
-    title: "Campus Coalition",
-    href: "/sponsors",
-    cta: "Explore Sponsorships",
-    icon: Users,
+    id: "gather",
+    tagline: "Celebrate rhythm rather than silence.",
     image: "/images/art/baithak-dusk.jpg",
-    description:
-      "Forty-five+ visiting college contingents turning concrete lawns into an annual winter crossroads for artists, brands, and alumni.",
+    location: "Amphitheatre Steps · Dusk",
+  },
+  {
+    id: "ignite",
+    tagline: "Gather where culture comes alive.",
+    image: "/images/art/dance-nritya.jpg",
+    location: "Floodlit Main Stage · Night",
+  },
+] as const;
+
+const FEATURED_STAGES = [
+  {
+    id: "movement",
+    title: "Movement & Silk",
+    tag: "DANCE",
+    location: "Amphitheatre",
+    image: "/images/art/dance-nritya.jpg",
+    href: "/events",
+  },
+  {
+    id: "acoustics",
+    title: "Electric Acoustics",
+    tag: "MUSIC",
+    location: "Main Stage",
+    image: "/images/art/music-alaap.jpg",
+    href: "/events",
+  },
+  {
+    id: "handloom",
+    title: "Handloom & Theatre",
+    tag: "CRAFT & STAGE",
+    location: "Courtyard Lawn",
+    image: "/images/art/gallery-craft.jpg",
+    href: "/gallery",
+  },
+  {
+    id: "baithak",
+    title: "Twilight Baithak",
+    tag: "ACOUSTIC",
+    location: "Stone Steps",
+    image: "/images/art/baithak-dusk.jpg",
+    href: "/schedule",
+  },
+  {
+    id: "pavilions",
+    title: "Partner Pavilions",
+    tag: "SPONSORS",
+    location: "Central Plaza",
+    image: "/images/art/sponsor-stage.jpg",
+    href: "/sponsors",
+  },
+] as const;
+
+const DISCIPLINES = [
+  {
+    id: "dhol",
+    title: "Dhol & Courtyard",
+    image: "/images/art/hero-courtyard.jpg",
+    detail:
+      "Hand-painted toran banners, brass ensembles, and dhol processions announce the opening morning across every campus walkway.",
+  },
+  {
+    id: "baithak",
+    title: "Acoustic Baithaks",
+    image: "/images/art/baithak-dusk.jpg",
+    detail:
+      "As afternoon turns golden, classical ragas, indie guitar sets, and spoken-word ensembles gather hundreds around warm lantern steps.",
+  },
+  {
+    id: "cyphers",
+    title: "Dance Battles & Cyphers",
+    image: "/images/art/dance-cypher.jpg",
+    detail:
+      "Forty-five visiting college crews face off under floodlights with high-voltage choreography and raw street cyphers.",
+  },
+  {
+    id: "fashion",
+    title: "Fashion & Street Theatre",
+    image: "/images/art/fashion-vastra.jpg",
+    detail:
+      "Sculptural handloom runways and zero-mic nukkad natak circles bring bold student craft directly to the packed courtyard steps.",
+  },
+  {
+    id: "partners",
+    title: "Brand Activations",
+    image: "/images/art/sponsor-stage.jpg",
+    detail:
+      "Curated sampling booths, stage integrations, and experiential installations connecting youth-first brands with 15,000+ attendees.",
+  },
+] as const;
+
+const VOICES = [
+  {
+    id: "voice-1",
+    quote:
+      "Every winter UTOPIA transforms concrete steps into a living amphitheatre. Walking out with forty-five visiting college crews cheering in unison is a feeling our performers carry long after graduation.",
+    author: "Cultural Contingent Lead",
+    org: "Inter-College Dance Collective",
+  },
+  {
+    id: "voice-2",
+    quote:
+      "The transition from golden-hour acoustic baithaks to midnight main-stage sets gives sponsors and audiences genuine connection—far beyond banners on a wall.",
+    author: "Partnerships Director",
+    org: "Previous Brand Coalition",
+  },
+  {
+    id: "voice-3",
+    quote:
+      "Rigour in production, warmth in hospitality, and unmistakable student craft. UTOPIA sets the bar for winter campus culture across the city.",
+    author: "Festival Core Committee",
+    org: "MCKV Institute of Engineering",
+  },
+] as const;
+
+const EDITORIAL_STORIES = [
+  {
+    id: "story-1",
+    category: "STAGE",
+    title: "Hand-Painted Banners & Courtyard Architecture",
+    meta: "2 min read · Tradition Meets Tomorrow",
+    image: "/images/art/gallery-craft.jpg",
+    href: "/gallery",
+  },
+  {
+    id: "story-2",
+    category: "FASHION",
+    title: "Vastra Runway: Student Craft Meets Spotlight",
+    meta: "3 min read · 2027 Preview",
+    image: "/images/art/fashion-vastra.jpg",
+    href: "/events",
+  },
+  {
+    id: "story-3",
+    category: "THEATRE",
+    title: "Chalk-Ring Street Theatre in the Packed Quad",
+    meta: "2 min read · Open-Air Stages",
+    image: "/images/art/gallery-theatre.jpg",
+    href: "/schedule",
   },
 ] as const;
 
@@ -58,128 +170,547 @@ export function AboutExperience() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const { prefersReducedMotion } = useDeviceCapabilities();
 
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [activeStageIdx, setActiveStageIdx] = useState(0);
+  const [activeDiscIdx, setActiveDiscIdx] = useState(0);
+  const [voiceIdx, setVoiceIdx] = useState(0);
+
+  // Auto-advance hero slideshow like pda.archi
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion]);
+
   useEffect(() => {
     if (prefersReducedMotion || !headlineRef.current) return;
-    const split = splitReveal(headlineRef.current, { duration: 0.85, stagger: 0.05 });
+    const split = splitReveal(headlineRef.current, { duration: 0.85, stagger: 0.045 });
     return () => {
       split?.revert();
     };
   }, [prefersReducedMotion]);
 
+  const currentSlide = HERO_SLIDES[slideIdx];
+  const currentStage = FEATURED_STAGES[activeStageIdx];
+  const currentDisc = DISCIPLINES[activeDiscIdx];
+  const currentVoice = VOICES[voiceIdx];
+
   return (
     <div className="overflow-x-clip">
-      <RouteIntro
-        variant="focus-pull"
-        chapterCode="01b"
-        label="Living Chronicle"
-      />
+      <RouteIntro variant="focus-pull" chapterCode="01b" label="Living Chronicle" />
 
-      {/* 1. Monet Prologue Focus-Pull Atmospheric Hero */}
-      <section className="relative overflow-hidden bg-[#070910] pb-20 pt-28 text-[#fcf6ea] sm:pb-28 sm:pt-36">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <Image
-            src="/images/art/hero-courtyard.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-38"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070910]/80 via-[#070910]/65 to-[#070910]" />
+      {/* ================================================================= */}
+      {/* 1. FULL-VIEWPORT HERO SLIDESHOW (PDA-style split lockup + tagline) */}
+      {/* ================================================================= */}
+      <section className="relative flex h-[100svh] min-h-[640px] w-full flex-col justify-between overflow-hidden bg-[#0B0B0C] text-[#F5F4F0]">
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={currentSlide.id}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-0"
+          >
+            <Image
+              src={currentSlide.image}
+              alt={currentSlide.tagline}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(11,11,12,0.52) 0%, rgba(11,11,12,0.22) 45%, rgba(11,11,12,0.78) 100%)",
+              }}
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Top spacer for floating transparent navbar */}
+        <div className="relative z-10 h-20" />
+
+        {/* Center Wide-Tracked Horizontal Split Band ("Partners & Dalous Architecture" style) */}
+        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-2 items-center gap-4 text-xs font-medium tracking-[0.14em] text-[#F5F4F0]/90 sm:grid-cols-4 sm:text-sm">
+            <span>UTOPIA</span>
+            <span className="text-right sm:text-center">2027</span>
+            <span className="hidden text-center sm:block">Culture &amp; Sound</span>
+            <span className="hidden text-right sm:block">Campus Festival</span>
+          </div>
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.22em] text-highlight">
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>The Living Chronicle · {SITE_CONFIG.dateLabel} (Tentative)</span>
+        {/* Bottom Bar: Left Slide Selectors + Right Oversized Tagline & Discover Link */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col justify-between gap-6 px-4 pb-8 sm:flex-row sm:items-end sm:px-8 sm:pb-12 lg:px-12">
+          <div className="flex items-center gap-2">
+            {HERO_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setSlideIdx(idx)}
+                aria-label={`Show slide ${idx + 1}: ${slide.tagline}`}
+                aria-pressed={idx === slideIdx}
+                className={cn(
+                  "flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] transition-all",
+                  idx === slideIdx
+                    ? "border-[#F5F4F0] bg-[#F5F4F0] text-[#0B0B0C]"
+                    : "border-[#F5F4F0]/30 bg-[#0B0B0C]/40 text-[#F5F4F0]/75 hover:border-[#F5F4F0]/70"
+                )}
+              >
+                <span>0{idx + 1}</span>
+              </button>
+            ))}
+            <span className="ml-2 hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/70 md:inline">
+              {currentSlide.location}
+            </span>
           </div>
 
+          <div className="max-w-xl sm:text-right">
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={currentSlide.id}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.45, ease: MOTION_TOKENS.easings.enter }}
+                className="font-display text-3xl font-bold leading-[1.04] tracking-[-0.03em] text-[#F5F4F0] sm:text-5xl lg:text-6xl"
+              >
+                {currentSlide.tagline}
+              </motion.p>
+            </AnimatePresence>
+
+            <a
+              href="#chronicle"
+              className="mt-4 inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#F5F4F0]/90 transition-colors hover:text-highlight"
+            >
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#F5F4F0]" aria-hidden="true" />
+              Discover
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 2. WARM STONE EDITORIAL INTRO ("Re-Architecture" 3-col layout)    */}
+      {/* ================================================================= */}
+      <section id="chronicle" className="bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
           <h1
             ref={headlineRef}
-            className="mt-5 max-w-5xl font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#fcf6ea]"
-            style={{ fontSize: "clamp(2.8rem, 6.6vw, 6rem)" }}
+            className="max-w-6xl font-display font-bold leading-[0.98] tracking-[-0.04em] text-[#141414]"
+            style={{ fontSize: "clamp(2.25rem, 5.1vw, 4.75rem)" }}
           >
-            {SITE_CONFIG.about.heading}
+            {SITE_CONFIG.name}, an annual college cultural, music, and dance festival uniting forty-five campuses under one winter sky.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#fcf6ea]/80 sm:text-lg">
-            {SITE_CONFIG.about.body}
-          </p>
+          <div className="mt-16 grid gap-10 border-t border-[#141414]/15 pt-10 md:grid-cols-12">
+            <div className="md:col-span-3">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#141414]/70">
+                {SITE_CONFIG.about.eyebrow}
+              </p>
+            </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="space-y-1 text-sm leading-relaxed text-[#141414]/85 md:col-span-3">
+              <p className="font-medium text-[#141414]">{SITE_CONFIG.hostInstitute}</p>
+              <p>{SITE_CONFIG.dateLabel} (Tentative)</p>
+              <p>{SITE_CONFIG.venue}</p>
+            </div>
+
+            <div className="space-y-5 text-sm leading-relaxed text-[#141414]/80 sm:text-base md:col-span-6">
+              <p>{SITE_CONFIG.about.body}</p>
+              <p>
+                Our conviction: a winter campus festival holds a rhythm of its own—built from morning dhol processions, hand-painted banners, dusk baithaks on concrete steps, and floodlit midnight dance battles.
+              </p>
+              <div className="pt-2">
+                <a
+                  href="#acts-stage"
+                  className="group inline-flex items-center gap-3 text-sm font-medium text-[#141414] transition-colors hover:text-accent"
+                >
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#141414]/35 transition-transform group-hover:translate-x-0.5 group-hover:border-[#141414]">
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  Explore the 3 acts below
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16 grid grid-cols-2 gap-6 border-t border-[#141414]/15 pt-10 sm:grid-cols-4">
             {SITE_CONFIG.stats.map((stat) => (
-              <div
-                key={stat.id}
-                className="rounded-2xl border border-[#fcf6ea]/15 bg-[#0d111d]/70 p-5 backdrop-blur-md"
-              >
-                <p className="font-display text-3xl font-bold text-highlight tabular-nums-strict">
+              <div key={stat.id}>
+                <p className="font-display text-3xl font-bold tracking-tight text-[#141414] tabular-nums-strict sm:text-4xl">
                   {stat.prefix}
                   {stat.value.toLocaleString("en-IN")}
-                  {stat.suffix}
+                  <span className="text-accent">{stat.suffix}</span>
                 </p>
-                <p className="mt-1 text-xs font-semibold text-[#fcf6ea]">{stat.label}</p>
+                <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#141414]/70">
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 2. Alternating Daylight Chapter Plates */}
-      <section className="bg-bg py-20 text-ink sm:py-28">
-        <div className="mx-auto max-w-[1360px] space-y-16 px-4 sm:px-6 lg:px-10">
-          {CHRONICLE_CHAPTERS.map((chap, idx) => {
-            const Icon = chap.icon;
-            const reverse = idx % 2 === 1;
-            return (
-              <ScrollReveal key={chap.code}>
-                <div className="grid items-center gap-8 rounded-[2rem] border border-ink/15 bg-surface-elevated p-6 shadow-elev-2 sm:p-10 lg:grid-cols-12">
-                  <div
-                    className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#070910] lg:col-span-6 ${
-                      reverse ? "lg:order-2" : ""
-                    }`}
+      {/* ================================================================= */}
+      {/* 3. 3D ROTATING 3-VIDEO STAGE (Noon / Dusk / Night Dummy Videos)   */}
+      {/* ================================================================= */}
+      <div id="acts-stage">
+        <AboutActs />
+      </div>
+
+      {/* ================================================================= */}
+      {/* 4. HAIRLINE INTERACTIVE SHOWCASE LIST ("Featured Projects" style) */}
+      {/* ================================================================= */}
+      <section className="bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
+          <ScrollReveal>
+            <div className="mb-10 flex items-end justify-between border-b border-[#141414]/15 pb-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#141414]/65">
+                Featured Stages &amp; Chapters
+              </p>
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#141414]/55">
+                0{activeStageIdx + 1} / 0{FEATURED_STAGES.length}
+              </span>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid items-start gap-12 lg:grid-cols-12">
+            {/* Left Hairline Interactive Rows */}
+            <div className="lg:col-span-7">
+              <ul className="divide-y divide-[#141414]/15 border-b border-[#141414]/15">
+                {FEATURED_STAGES.map((stage, idx) => {
+                  const active = idx === activeStageIdx;
+                  return (
+                    <li key={stage.id}>
+                      <TransitionLink
+                        href={stage.href}
+                        onMouseEnter={() => setActiveStageIdx(idx)}
+                        onFocus={() => setActiveStageIdx(idx)}
+                        data-cursor="view"
+                        className="group flex flex-wrap items-center justify-between gap-3 py-6 transition-all"
+                      >
+                        <div className="flex items-center gap-4">
+                          <span
+                            className={cn(
+                              "font-mono text-[11px] transition-colors",
+                              active ? "text-accent" : "text-[#141414]/45"
+                            )}
+                          >
+                            0{idx + 1}
+                          </span>
+                          <span
+                            className={cn(
+                              "font-display text-2xl font-semibold tracking-tight transition-transform duration-300 sm:text-3xl",
+                              active ? "translate-x-2 text-[#141414]" : "text-[#141414]/75"
+                            )}
+                          >
+                            {stage.title}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-4 sm:gap-8">
+                          <span className="rounded-full border border-[#141414]/20 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141414]/70">
+                            {stage.tag}
+                          </span>
+                          <span className="w-28 text-right text-xs text-[#141414]/70 sm:text-sm">
+                            {stage.location}
+                          </span>
+                        </div>
+                      </TransitionLink>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-8">
+                <TransitionLink
+                  href="/events"
+                  className="group inline-flex items-center gap-3 text-sm font-medium text-[#141414] transition-colors hover:text-accent"
+                >
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#141414]/35 transition-transform group-hover:translate-x-0.5 group-hover:border-[#141414]">
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  All events &amp; competitions
+                </TransitionLink>
+              </div>
+            </div>
+
+            {/* Right Sticky Editorial Preview Image */}
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#141414]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentStage.id}
+                    initial={{ opacity: 0, scale: 1.04 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4, ease: MOTION_TOKENS.easings.enter }}
+                    className="absolute inset-0"
                   >
                     <Image
-                      src={chap.image}
-                      alt={chap.title}
+                      src={currentStage.image}
+                      alt={currentStage.title}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 48vw"
-                      className="object-cover transition-transform duration-700 hover:scale-105"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
                     />
-                  </div>
-
-                  <div className={`space-y-4 lg:col-span-6 ${reverse ? "lg:order-1 lg:pr-6" : "lg:pl-6"}`}>
-                    <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                      <span>Chapter {chap.code}</span>
-                    </div>
-                    <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-                      {chap.title}
-                    </h2>
-                    <p className="text-base leading-relaxed text-ink-muted">
-                      {chap.description}
-                    </p>
-                    <div className="pt-2">
-                      <Button href={chap.href} variant="primary" size="md" cursorMode="view">
-                        {chap.cta}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            );
-          })}
-
-          <TBA
-            badgeText="Theme & Venue Pending"
-            title="2027 Theme Reveal & Official Campus Map Announcing Soon"
-            description="While our core committee locks in the official 2027 theme identity and confirmed campus ground plan, sponsors and college contingents can already review tiers and contact leads."
-            showSponsorCta
-          />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <SponsorBanner />
+      {/* ================================================================= */}
+      {/* 5. HIGH-CONTRAST DARK CRAFT & DISCIPLINES ("Expertise" band)      */}
+      {/* ================================================================= */}
+      <section className="bg-[#0B0B0C] py-24 text-[#F5F4F0] sm:py-32">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
+          <ScrollReveal>
+            <h2
+              className="max-w-5xl font-display font-bold leading-[1.02] tracking-[-0.04em] text-[#F5F4F0]"
+              style={{ fontSize: "clamp(2rem, 4.4vw, 4rem)" }}
+            >
+              Acoustic baithaks, street theatre, live sound: discover the experiences we bring to winter campus culture.
+            </h2>
+          </ScrollReveal>
+
+          <div className="mt-16 grid items-start gap-12 lg:grid-cols-12">
+            {/* Left Square/Vertical Preview Image */}
+            <div className="lg:col-span-4">
+              <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-sm bg-[#161618]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentDisc.id}
+                    initial={{ opacity: 0, scale: 1.04 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35, ease: MOTION_TOKENS.easings.enter }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={currentDisc.image}
+                      alt={currentDisc.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 32vw"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* Right Interactive + Discipline Rows */}
+            <div className="lg:col-span-8">
+              <div className="divide-y divide-[#F5F4F0]/20 border-y border-[#F5F4F0]/20">
+                {DISCIPLINES.map((disc, idx) => {
+                  const open = idx === activeDiscIdx;
+                  return (
+                    <div key={disc.id} className="py-5">
+                      <button
+                        type="button"
+                        onClick={() => setActiveDiscIdx(idx)}
+                        onMouseEnter={() => setActiveDiscIdx(idx)}
+                        aria-expanded={open}
+                        className="flex w-full items-center justify-between gap-4 text-left"
+                      >
+                        <span
+                          className={cn(
+                            "font-display text-2xl font-semibold tracking-tight transition-colors sm:text-4xl",
+                            open ? "text-[#F5F4F0]" : "text-[#F5F4F0]/65 hover:text-[#F5F4F0]"
+                          )}
+                        >
+                          {disc.title}
+                        </span>
+                        <span
+                          className={cn(
+                            "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F5F4F0]/25 transition-transform duration-300",
+                            open && "rotate-45 border-[#F5F4F0] bg-[#F5F4F0] text-[#0B0B0C]"
+                          )}
+                        >
+                          <Plus className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {open && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.28, ease: MOTION_TOKENS.easings.enter }}
+                            className="overflow-hidden"
+                          >
+                            <p className="max-w-2xl pt-3 text-sm leading-relaxed text-[#F5F4F0]/75 sm:text-base">
+                              {disc.detail}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-6">
+                <TransitionLink
+                  href="/sponsors"
+                  className="group inline-flex items-center gap-3 text-sm font-medium text-[#F5F4F0] transition-colors hover:text-highlight"
+                >
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F4F0]/40 transition-transform group-hover:translate-x-0.5 group-hover:border-[#F5F4F0]">
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  Discover sponsorship tiers
+                </TransitionLink>
+
+                <a
+                  href={SPONSOR_FORM_URL}
+                  {...EXTERNAL_LINK_PROPS}
+                  className="rounded-full bg-[#F5F4F0] px-5 py-2 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-highlight"
+                >
+                  Become a Sponsor
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 6. WARM STONE TESTIMONIALS SLIDER ("01 — 03  Prev / Next")        */}
+      {/* ================================================================= */}
+      <section className="bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="max-w-xs text-sm leading-relaxed text-[#141414]/80 sm:text-base">
+                Visiting student collectives, cultural mentors, and brand partners return every winter to turn the campus into a shared live stage.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8">
+              <div className="flex items-center justify-between border-b border-[#141414]/15 pb-4 font-mono text-xs uppercase tracking-[0.16em]">
+                <span>
+                  0{voiceIdx + 1} — 0{VOICES.length}
+                </span>
+                <div className="flex items-center gap-5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVoiceIdx((prev) => (prev - 1 + VOICES.length) % VOICES.length)
+                    }
+                    className="text-[#141414]/65 transition-colors hover:text-[#141414]"
+                  >
+                    Prev
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVoiceIdx((prev) => (prev + 1) % VOICES.length)}
+                    className="text-[#141414] transition-colors hover:text-accent"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-8">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentVoice.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.3, ease: MOTION_TOKENS.easings.enter }}
+                    className="space-y-8"
+                  >
+                    <blockquote
+                      className="font-display font-semibold leading-[1.12] tracking-[-0.025em] text-[#141414]"
+                      style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)" }}
+                    >
+                      “{currentVoice.quote}”
+                    </blockquote>
+
+                    <div>
+                      <p className="text-sm font-semibold text-[#141414]">
+                        {currentVoice.author}
+                      </p>
+                      <p className="text-xs text-[#141414]/65">{currentVoice.org}</p>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 7. EDITORIAL HIGHLIGHTS GRID ("Our news" style) + TBA             */}
+      {/* ================================================================= */}
+      <section className="border-t border-[#141414]/15 bg-[#EBEAE6] py-20 text-[#141414] sm:py-28">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-4xl font-bold tracking-[-0.03em] sm:text-6xl">
+              Festival Notes
+            </h2>
+            <TransitionLink
+              href="/gallery"
+              className="group inline-flex items-center gap-3 text-sm font-medium text-[#141414] transition-colors hover:text-accent"
+            >
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#141414]/35 transition-transform group-hover:translate-x-0.5 group-hover:border-[#141414]">
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              Open full gallery
+            </TransitionLink>
+          </div>
+
+          <div className="mt-12 grid gap-8 md:grid-cols-3">
+            {EDITORIAL_STORIES.map((story) => (
+              <TransitionLink
+                key={story.id}
+                href={story.href}
+                data-cursor="view"
+                className="group block space-y-4"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[#141414]">
+                  <Image
+                    src={story.image}
+                    alt={story.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-enter group-hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="inline-block rounded-full border border-[#141414]/25 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141414]/75">
+                    {story.category}
+                  </span>
+                  <h3 className="font-display text-xl font-bold tracking-tight text-[#141414] transition-colors group-hover:text-accent">
+                    {story.title}
+                  </h3>
+                  <p className="text-xs text-[#141414]/65">{story.meta}</p>
+                </div>
+              </TransitionLink>
+            ))}
+          </div>
+
+          <div className="mt-16">
+            <TBA
+              badgeText="Theme & Venue Pending"
+              title="2027 Theme Reveal & Official Campus Map Announcing Soon"
+              description="While our core committee locks in the official 2027 theme identity and confirmed campus ground plan, sponsors and college contingents can already review tiers and contact leads."
+              showSponsorCta
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
