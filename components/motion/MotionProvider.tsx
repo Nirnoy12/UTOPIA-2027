@@ -3,7 +3,6 @@
 import {
   createContext,
   ReactNode,
-  RefObject,
   useCallback,
   useContext,
   useEffect,
@@ -16,12 +15,17 @@ import { MotionConfig } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import {
+  ShatterPageTransition,
+  ShatterTransitionRequest,
+} from "@/components/motion/ShatterPageTransition";
 import { useSkin } from "@/components/skins/SkinProvider";
 import {
   audioEngine,
   beatClock,
   useDeviceCapabilities,
 } from "@/lib/motion";
+import { captureViewportCanvas } from "@/lib/motion/captureViewport";
 
 export type MistPhase = "idle" | "entering" | "leaving";
 
@@ -55,7 +59,6 @@ interface MotionContextValue {
   mistPhase: MistPhase;
   layers: MotionLayersState;
   toggleLayer: (key: keyof MotionLayersState) => void;
-  stageRef: RefObject<HTMLDivElement | null>;
 }
 
 const MotionContext = createContext<MotionContextValue>({
@@ -70,7 +73,6 @@ const MotionContext = createContext<MotionContextValue>({
   mistPhase: "idle",
   layers: DEFAULT_LAYERS,
   toggleLayer: () => {},
-  stageRef: { current: null },
 });
 
 export function useMotionSystem() {
@@ -80,25 +82,8 @@ export function useMotionSystem() {
 const SESSION_PRELOADER_KEY = "utopia27_press_seen";
 const SESSION_SOUND_KEY = "utopia27_audio_optin";
 
-/**
- * Live-DOM 3D Spatial Fold / Peel Stage:
- * Animates the real HTML page container cleanly via GSAP with zero screenshot capture
- * and clears all transforms on settle so fixed/sticky descendants stay native.
- */
 export function PageTransitionStage({ children }: { children: ReactNode }) {
-  const { stageRef, mistPhase } = useMotionSystem();
-
-  return (
-    <div
-      ref={stageRef}
-      data-transition-phase={mistPhase}
-      style={{
-        willChange: mistPhase !== "idle" ? "transform, opacity, clip-path" : "auto",
-      }}
-    >
-      {children}
-    </div>
-  );
+  return <>{children}</>;
 }
 
 export function MotionProvider({ children }: { children: ReactNode }) {
@@ -116,16 +101,20 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const [preloaderDone, setPreloaderDoneState] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [mistPhase, setMistPhase] = useState<MistPhase>("idle");
+  const [shatterRequest, setShatterRequest] = useState<ShatterTransitionRequest>({
+    id: 0,
+    fromCanvas: null,
+    toCanvas: null,
+    active: false,
+  });
   const [layers, setLayers] = useState<MotionLayersState>(DEFAULT_LAYERS);
 
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const veilRef = useRef<HTMLDivElement | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const pushTimerRef = useRef<number | null>(null);
   const clearTimerRef = useRef<number | null>(null);
-  const enterRafRef = useRef<number | null>(null);
   const routeArrivedRef = useRef<string>(pathname);
-  const transitionActiveRef = useRef<boolean>(false);
+  const shatterActiveRef = useRef<boolean>(false);
+  const navSessionRef = useRef<number>(0);
   const lastSoundBeatRef = useRef<number>(0);
 
   const setPreloaderDone = useCallback((done: boolean) => {
@@ -224,32 +213,23 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
   }, []);
 
-  const finishTransition = useCallback(() => {
+  const completeShatter = useCallback(() => {
     if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
-    if (enterRafRef.current) cancelAnimationFrame(enterRafRef.current);
-    transitionActiveRef.current = false;
-    const stageEl = stageRef.current;
-    const veilEl = veilRef.current;
-    if (stageEl) {
-      gsap.killTweensOf(stageEl);
-      gsap.set(stageEl, { clearProps: "all" });
-    }
-    if (veilEl) {
-      gsap.killTweensOf(veilEl);
-      gsap.set(veilEl, { opacity: 0, clearProps: "transform" });
-    }
+    shatterActiveRef.current = false;
     setMistPhase("idle");
+    setShatterRequest((prev) => ({ ...prev, active: false }));
   }, []);
 
   // Track browser Back/Forward cleanly
   useEffect(() => {
     const onPopState = () => {
       if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
-      finishTransition();
+      if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
+      completeShatter();
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [finishTransition]);
+  }, [completeShatter]);
 
   // Lenis smooth scroll strictly on capable desktop devices
   useEffect(() => {
@@ -282,7 +262,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     };
   }, [enableLenis]);
 
-  // Reset scroll when Next.js switches pathname, then unfold live incoming Page B in 3D space
+  // Reset scroll when Next.js switches pathname, then capture live painted Page B for Slide('in')
   useEffect(() => {
     if (pathname === routeArrivedRef.current) return;
     routeArrivedRef.current = pathname;
@@ -294,87 +274,30 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     }
     ScrollTrigger.refresh();
 
-    if (!transitionActiveRef.current) return;
-
+    if (!shatterActiveRef.current) return;
+    let cancelled = false;
     setMistPhase("leaving");
-    const stageEl = stageRef.current;
-    const veilEl = veilRef.current;
 
-    if (!stageEl || prefersReducedMotion || tier === "reduced") {
-      finishTransition();
-      return;
-    }
-
-    enterRafRef.current = requestAnimationFrame(() => {
-      gsap.killTweensOf(stageEl);
-
-      if (veilEl) {
-        gsap.killTweensOf(veilEl);
-        gsap.fromTo(
-          veilEl,
-          { opacity: 0.1 },
-          { duration: tier === "desktop" ? 0.36 : 0.24, ease: "power2.out", opacity: 0 }
-        );
-      }
-
-      if (tier === "desktop") {
-        gsap.fromTo(
-          stageEl,
-          {
-            transformPerspective: 1550,
-            transformOrigin: "right center",
-            xPercent: 5.5,
-            z: -80,
-            rotateY: 4.5,
-            scale: 0.965,
-            opacity: 0.72,
-            filter: "blur(2px)",
-            clipPath: "inset(0 0 0 14% round 12px)",
-          },
-          {
-            duration: 0.44,
-            ease: "power4.out",
-            xPercent: 0,
-            z: 0,
-            rotateY: 0,
-            scale: 1,
-            opacity: 1,
-            filter: "blur(0px)",
-            clipPath: "inset(0 0% 0 0% round 0px)",
-            clearProps: "all",
-            onComplete: finishTransition,
-          }
-        );
-      } else {
-        gsap.fromTo(
-          stageEl,
-          {
-            xPercent: 5.5,
-            scale: 0.98,
-            opacity: 0.75,
-            clipPath: "inset(0 0 0 10%)",
-          },
-          {
-            duration: 0.3,
-            ease: "power3.out",
-            xPercent: 0,
-            scale: 1,
-            opacity: 1,
-            clipPath: "inset(0 0% 0 0%)",
-            clearProps: "all",
-            onComplete: finishTransition,
-          }
-        );
-      }
-    });
+    const timer = window.setTimeout(() => {
+      requestAnimationFrame(() => {
+        void captureViewportCanvas().then((inCanvas) => {
+          if (cancelled || !shatterActiveRef.current) return;
+          setShatterRequest((prev) => ({
+            ...prev,
+            toCanvas: inCanvas,
+          }));
+        });
+      });
+    }, 90);
 
     return () => {
-      if (enterRafRef.current) cancelAnimationFrame(enterRafRef.current);
+      cancelled = true;
+      window.clearTimeout(timer);
     };
-  }, [pathname, prefersReducedMotion, tier, finishTransition]);
+  }, [pathname]);
 
   const navigateWithTransition = useCallback(
-    (href: string) => {
+    async (href: string) => {
       if (!href) return;
       const cleanPath = href.split("#")[0].split("?")[0] || "/";
       if (cleanPath === pathname && !href.includes("?")) return;
@@ -391,62 +314,33 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
       if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
       if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
-      if (enterRafRef.current) cancelAnimationFrame(enterRafRef.current);
 
-      router.prefetch(href);
-      transitionActiveRef.current = true;
+      const session = ++navSessionRef.current;
       setMistPhase("entering");
 
-      const stageEl = stageRef.current;
-      const veilEl = veilRef.current;
-      const isDesktop = tier === "desktop";
-      const outMs = isDesktop ? 190 : 145;
+      // 1. Capture live viewport bitmap of current Page A before navigating
+      const outCanvas = await captureViewportCanvas();
+      if (navSessionRef.current !== session) return;
 
-      if (veilEl) {
-        gsap.killTweensOf(veilEl);
-        gsap.to(veilEl, {
-          duration: outMs / 1000,
-          ease: "power2.in",
-          opacity: 0.1,
-        });
-      }
+      shatterActiveRef.current = true;
+      setShatterRequest((prev) => ({
+        id: prev.id + 1,
+        fromCanvas: outCanvas,
+        toCanvas: null,
+        active: true,
+      }));
 
-      if (stageEl) {
-        gsap.killTweensOf(stageEl);
-        if (isDesktop) {
-          gsap.to(stageEl, {
-            duration: outMs / 1000,
-            ease: "power3.in",
-            transformPerspective: 1550,
-            transformOrigin: "left center",
-            xPercent: -4.8,
-            z: -80,
-            rotateY: -4.5,
-            scale: 0.965,
-            opacity: 0.65,
-            filter: "blur(2px)",
-            clipPath: "inset(0 10% 0 0 round 12px)",
-          });
-        } else {
-          gsap.to(stageEl, {
-            duration: outMs / 1000,
-            ease: "power2.in",
-            xPercent: -4.5,
-            scale: 0.98,
-            opacity: 0.7,
-          });
-        }
-      }
-
+      // 2. Navigate silently beneath WebGL shatter overlay after frame mounts
       pushTimerRef.current = window.setTimeout(() => {
         router.push(href);
-      }, outMs - 20);
+      }, 18);
 
+      // 3. Hard safety cleanup guard
       clearTimerRef.current = window.setTimeout(() => {
-        finishTransition();
-      }, 1750);
+        completeShatter();
+      }, 3200);
     },
-    [pathname, prefersReducedMotion, router, tier, finishTransition]
+    [pathname, prefersReducedMotion, router, tier, completeShatter]
   );
 
   // Intercept any internal <Link> / <a> clicks that don't already call TransitionLink
@@ -503,7 +397,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       mistPhase,
       layers,
       toggleLayer,
-      stageRef,
     }),
     [
       preloaderDone,
@@ -523,11 +416,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     <MotionConfig reducedMotion="user">
       <MotionContext.Provider value={contextValue}>
         {children}
-        {/* Subtle dark depth veil (zero bright flash) accentuating the 3D fold edge */}
-        <div
-          ref={veilRef}
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[55] bg-[#0a0c12] opacity-0"
+        <ShatterPageTransition
+          request={shatterRequest}
+          onComplete={completeShatter}
         />
       </MotionContext.Provider>
     </MotionConfig>

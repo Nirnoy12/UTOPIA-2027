@@ -86,11 +86,11 @@ export function Navbar() {
         "fixed inset-x-0 top-0 z-[60] transition-colors duration-300 backdrop-blur-xl",
         useLightTopBar
           ? scrolled
-            ? "border-b border-[#141414]/15 bg-[#F4EFE4]/95 shadow-[0_8px_28px_rgba(20,20,20,0.08)]"
-            : "border-b border-[#141414]/10 bg-bg/90"
+            ? "bg-[#F4EFE4]/95 shadow-[0_8px_28px_rgba(20,20,20,0.08)]"
+            : "bg-bg/90"
           : scrolled
-            ? "border-b border-[#F5F4F0]/14 bg-[#07080d]/92 shadow-[0_10px_32px_rgba(0,0,0,0.45)]"
-            : "border-b border-[#F5F4F0]/10 bg-[#07080d]/78"
+            ? "bg-[#07080d]/92 shadow-[0_10px_32px_rgba(0,0,0,0.45)]"
+            : "bg-[#07080d]/78"
       )}
     >
       <div className="mx-auto flex h-[var(--nav-height)] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
@@ -194,10 +194,7 @@ export function Navbar() {
       <nav
         ref={mobileNavRef}
         aria-label="Mobile Navigation"
-        className={cn(
-          "no-scrollbar flex items-center gap-1 overflow-x-auto border-t px-3 py-1.5 lg:hidden",
-          useLightTopBar ? "border-[#141414]/10" : "border-[#F5F4F0]/10"
-        )}
+        className="no-scrollbar flex items-center gap-1 overflow-x-auto px-3 py-1.5 lg:hidden"
       >
         {SITE_CONFIG.navItems.map((item) => {
           const isActive =
