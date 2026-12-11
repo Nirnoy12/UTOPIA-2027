@@ -122,13 +122,13 @@ export const traditionMeetsTomorrowSkin: ThemeSkin = {
   },
   copy: {
     themeName: "Tradition Meets Tomorrow",
-    themeBadge: "Theme TBD • Tradition Preview",
+    themeBadge: "29–30 Jan 2027 • MCKVIE Campus",
     heroEyebrow: "Annual College Cultural, Music & Dance Festival",
     subheadline:
-      "A celebration of culture, art and expression — hand-printed warmth meets live stage craft across forty-five visiting colleges.",
+      "A celebration of culture, art and expression — hand-printed warmth meets live stage craft across MCKV Institute of Engineering.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • TRADITION MEETS TOMORROW PREVIEW • DANCE • MUSIC • FASHION • THEATRE • ART",
-    posterCaption: "UTOPIA 2027 Broadsheet • Tradition Meets Tomorrow Preview",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • DANCE • MUSIC • FASHION • THEATRE • ART",
+    posterCaption: "UTOPIA 2027 Broadsheet • MCKVIE Campus, Liluah",
     sectionIntros: {
       about: "Rooted craft meeting next-wave campus stage performance.",
       playable: "Strike a rhythm on the Courtyard Loom — tuned to a 16-beat pulse.",

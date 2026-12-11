@@ -39,6 +39,8 @@ export const INQUIRY_TOPICS = [
 export const CONTACT_META = {
   responseTime: "Under 24 hours on business days",
   officeHours: "Mon – Sat, 10:00 AM – 6:30 PM IST",
-  campusLabel: "Main Campus Grounds (Venue TBA)",
-  campusAddress: "Liluah, Howrah — Exact stage & auditorium coordinates confirming soon.",
+  campusLabel: "MCKV Institute of Engineering",
+  campusAddress: "243, G. T. Road (North), Liluah, Howrah, West Bengal – 711204",
+  mapsUrl:
+    "https://www.google.com/maps/place/MCKV+Institute+of+Engineering/@22.619495,88.3456607,17z/data=!4m14!1m7!3m6!1s0x39f89d65da7b3775:0x30915f7e98f1b0d5!2sMCKV+Institute+of+Engineering!8m2!3d22.619495!4d88.3482356!16s%2Fm%2F03y9bjs!3m5!1s0x39f89d65da7b3775:0x30915f7e98f1b0d5!8m2!3d22.619495!4d88.3482356!16s%2Fm%2F03y9bjs?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D",
 };

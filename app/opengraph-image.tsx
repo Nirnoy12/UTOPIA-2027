@@ -43,10 +43,10 @@ export default function OpenGraphImage() {
               letterSpacing: "0.1em",
             }}
           >
-            {`${SITE_CONFIG.dateLabel.toUpperCase()} • TENTATIVE`}
+            {SITE_CONFIG.dateLabel.toUpperCase()}
           </div>
           <div style={{ display: "flex", color: ink, opacity: 0.72, fontSize: 22, fontWeight: 600 }}>
-            Venue: TBA
+            MCKVIE Campus, Liluah
           </div>
         </div>
 
@@ -82,9 +82,9 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", gap: "36px" }}>
-            <span>15,000+ Footfall</span>
-            <span>45+ Colleges</span>
-            <span>30+ Live Stages</span>
+            <span>29–30 Jan 2027</span>
+            <span>2 Headline Artists</span>
+            <span>MCKVIE Liluah</span>
           </div>
           <span style={{ fontSize: 16, opacity: 0.65 }}>{skin.copy.themeName}</span>
         </div>

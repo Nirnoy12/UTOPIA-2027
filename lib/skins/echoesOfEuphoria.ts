@@ -122,18 +122,18 @@ export const echoesOfEuphoriaSkin: ThemeSkin = {
   },
   copy: {
     themeName: "Echoes of Euphoria",
-    themeBadge: "Shortlist Preview • Theme Announcing Soon",
+    themeBadge: "29–30 Jan 2027 • Echoes of Euphoria",
     heroEyebrow: "Annual College Cultural, Music & Dance Festival",
     subheadline:
       "A celebration of culture, art and expression — sunlit courtyard choruses, packed amphitheater steps, and shared joy that carries till dusk.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • ECHOES OF EUPHORIA PREVIEW • LIVE MUSIC • DANCE BATTLES • FASHION",
-    posterCaption: "UTOPIA 2027 Courtyard • Echoes of Euphoria Preview",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • LIVE MUSIC • DANCE BATTLES • FASHION",
+    posterCaption: "UTOPIA 2027 Courtyard • MCKVIE Campus, Liluah",
     sectionIntros: {
       about: "Every voice in the courtyard multiplying the energy on stage.",
       playable: "Trigger sunlit harmonic chords and watch acoustic echoes radiate.",
       events: "High-energy crew battles, vocals, and main-stage spectacles.",
-      sponsors: "Joyful consumer moments anchored across 15,000+ youth touchpoints.",
+      sponsors: "Joyful consumer moments anchored across two packed winter campus days.",
     },
   },
   logoSlot: {

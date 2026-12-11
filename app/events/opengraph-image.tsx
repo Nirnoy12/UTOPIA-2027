@@ -50,12 +50,12 @@ export default function EventsOGImage() {
             Dance • Music • Fashion • Theatre
           </div>
           <div style={{ fontSize: 28, opacity: 0.78 }}>
-            30+ inter-college cultural stages &amp; INR 5L+ awards and honors.
+            Day &amp; Night inter-college cultural stages &amp; two celebrity headline pro-shows.
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, fontWeight: 600, color: accent }}>
-          <span>20 January 2027 (Tentative) • Venue TBA</span>
+          <span>29 – 30 January 2027 • MCKVIE Liluah</span>
           <span style={{ color: ink, opacity: 0.7 }}>{skin.copy.themeName}</span>
         </div>
       </div>

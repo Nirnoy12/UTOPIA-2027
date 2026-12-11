@@ -122,13 +122,13 @@ export const symphonyOfDreamsSkin: ThemeSkin = {
   },
   copy: {
     themeName: "A Symphony of Dreams",
-    themeBadge: "Shortlist Preview • Theme Announcing Soon",
+    themeBadge: "29–30 Jan 2027 • A Symphony of Dreams",
     heroEyebrow: "Annual College Cultural, Music & Dance Festival",
     subheadline:
       "A celebration of culture, art and expression — twilight ragas, choreographed ensembles, and unhurried stages after sundown.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • A SYMPHONY OF DREAMS PREVIEW • ACOUSTICS • ENSEMBLES • THEATRE",
-    posterCaption: "UTOPIA 2027 Vellum Folio • A Symphony of Dreams Preview",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • ACOUSTICS • ENSEMBLES • THEATRE",
+    posterCaption: "UTOPIA 2027 Vellum Folio • MCKVIE Campus, Liluah",
     sectionIntros: {
       about: "When dusk gathers across the quad, individual performances weave into one score.",
       playable: "Draw your cursor across the evening staves to hear soft pentatonic chords.",

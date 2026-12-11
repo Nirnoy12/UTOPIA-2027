@@ -230,7 +230,7 @@ export function Preloader() {
               {String(count).padStart(3, "0")}
             </span>
             <span className="font-mono text-[9px] uppercase tracking-[0.26em] text-[#fcf6ea]/65">
-              20 Jan 2027 · TBD
+              29–30 Jan 2027 · MCKVIE
             </span>
           </div>
         </div>

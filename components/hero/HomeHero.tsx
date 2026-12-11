@@ -10,10 +10,7 @@ import { useMotionSystem } from "@/components/motion/MotionProvider";
 import { useSkin } from "@/components/skins/SkinProvider";
 import { Button } from "@/components/ui/Button";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
-import {
-  counterOnBeat,
-  useDeviceCapabilities,
-} from "@/lib/motion";
+import { useDeviceCapabilities } from "@/lib/motion";
 
 const UniverseScene = dynamic(
   () => import("@/components/webgl/UniverseScene").then((mod) => mod.UniverseScene),
@@ -25,13 +22,12 @@ const ROTATING_WORDS = ["MOVE", "RESONATE", "COLLIDE", "IGNITE"] as const;
 export function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineLeftRef = useRef<HTMLHeadingElement>(null);
-  const statRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const [wordIdx, setWordIdx] = useState(0);
   const [webglReady, setWebglReady] = useState(false);
 
   const { preloaderDone, layers } = useMotionSystem();
   const { skin } = useSkin();
-  const { isDesktopPointer, prefersReducedMotion, enableWebGL, capabilityTier } =
+  const { prefersReducedMotion, enableWebGL, capabilityTier } =
     useDeviceCapabilities();
 
   // Defer Three.js Universe Scene slightly until initial hydration/TBT settles
@@ -59,7 +55,6 @@ export function HomeHero() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const cleanups: Array<() => void> = [];
     const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
         y: 12,
@@ -70,23 +65,10 @@ export function HomeHero() {
       });
     }, section);
 
-    statRefs.current.forEach((node, idx) => {
-      const stat = SITE_CONFIG.stats[idx];
-      if (!node || !stat) return;
-      cleanups.push(
-        counterOnBeat(node, stat.value, {
-          steps: isDesktopPointer ? 8 : 5,
-          formatter: (v) =>
-            `${stat.prefix ?? ""}${v.toLocaleString("en-IN")}${stat.suffix}`,
-        })
-      );
-    });
-
     return () => {
       ctx.revert();
-      cleanups.forEach((fn) => fn());
     };
-  }, [preloaderDone, prefersReducedMotion, isDesktopPointer, skin]);
+  }, [preloaderDone, prefersReducedMotion, skin]);
 
   return (
     <section
@@ -124,13 +106,18 @@ export function HomeHero() {
             <span className="font-mono text-highlight">01 / 05 · COURTYARD THRESHOLD</span>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5 text-highlight" aria-hidden="true" />
-              {SITE_CONFIG.dateLabel} (Tentative)
+              {SITE_CONFIG.dateLabel}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 font-mono">
+          <a
+            href={SITE_CONFIG.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-highlight"
+          >
             <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-            Venue: {SITE_CONFIG.venueShort} · {skin.label}
-          </span>
+            {SITE_CONFIG.venueShort} · {skin.label}
+          </a>
         </div>
 
         {/* Diagonal Split Collision Headline (Premotio difference collision over 3D orbit) */}
@@ -214,28 +201,22 @@ export function HomeHero() {
             </div>
           </div>
 
-          {/* Live Beat-Synced Festival Telemetry Strip */}
-          <dl className="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4">
-            {SITE_CONFIG.stats.map((stat, idx) => (
+          {/* Larger Factual Festival Highlight Cards */}
+          <dl className="grid grid-cols-1 gap-4 pt-3 sm:grid-cols-2 lg:grid-cols-4">
+            {SITE_CONFIG.stats.map((stat) => (
               <div
                 key={stat.id}
-                className="rounded-2xl border border-[#fcf6ea]/15 bg-[#0a0e19]/65 px-4 py-3 backdrop-blur-md"
+                className="rounded-2xl border border-[#fcf6ea]/18 bg-[#0a0e19]/75 p-5 backdrop-blur-md sm:p-6"
               >
-                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#fcf6ea]/65">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#fcf6ea]/70">
                   {stat.label}
                 </dt>
-                <dd className="mt-1 font-display text-2xl font-bold tracking-tight text-[#fcf6ea] sm:text-3xl">
-                  <span
-                    ref={(el) => {
-                      statRefs.current[idx] = el;
-                    }}
-                    className="tabular-nums-strict text-highlight"
-                  >
-                    {stat.prefix}
-                    {stat.value.toLocaleString("en-IN")}
-                    {stat.suffix}
-                  </span>
+                <dd className="mt-2 font-display text-3xl font-extrabold tracking-tight text-highlight sm:text-4xl">
+                  {stat.displayValue}
                 </dd>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#fcf6ea]/70">
+                  {stat.detail}
+                </p>
               </div>
             ))}
           </dl>

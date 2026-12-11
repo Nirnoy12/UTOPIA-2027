@@ -341,10 +341,10 @@ export function TeamDirectory() {
                       <Camera className="h-8 w-8 text-[#111217]/45" aria-hidden="true" />
                     </div>
                     <p className="mt-4 font-mono text-xs uppercase tracking-[0.22em] text-[#111217]/60">
-                      Team Member Portrait Pending
+                      Organizing Committee Profile
                     </p>
                     <p className="mt-1 max-w-[24ch] text-xs text-[#111217]/45">
-                      Add photo path in data/team.ts to drop right into this frame.
+                      {fullscreenMember.group} · {fullscreenMember.department}
                     </p>
                   </div>
                 )}

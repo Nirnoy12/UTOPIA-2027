@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Sponsors | ${SITE_CONFIG.name}`,
     description:
-      "Reach 15,000+ students across 45+ colleges. Explore sponsorship packages and become a partner.",
+      "Partner with UTOPIA 2027 on 29 & 30 January at MCKV Institute of Engineering, Liluah. Explore sponsorship packages and become a partner.",
     url: `${ENV.siteUrl}/sponsors`,
   },
 };

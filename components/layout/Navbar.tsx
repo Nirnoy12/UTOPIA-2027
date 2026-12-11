@@ -9,9 +9,9 @@ import { useMotionSystem } from "@/components/motion/MotionProvider";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
 import { MOTION_TOKENS, useBeatClock } from "@/lib/motion";
-import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
+import { cn, getExternalLinkProps } from "@/lib/utils";
 
-const DARK_TOP_ROUTES = ["/", "/about", "/sponsors", "/schedule", "/gallery"];
+const LIGHT_TOP_ROUTES = ["/events", "/team", "/contact", "/dev"];
 
 function EqualizerIndicator({
   enabled,
@@ -56,11 +56,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const mobileNavRef = useRef<HTMLElement>(null);
 
-  const isDarkHeroRoute = DARK_TOP_ROUTES.some((r) =>
-    r === "/" ? pathname === "/" : pathname.startsWith(r)
-  );
-  // Keep strong contrast everywhere: light bar on light routes, dark glass bar on dark/gallery routes & when scrolled on dark
-  const useLightTopBar = !isDarkHeroRoute;
+  const useLightTopBar = LIGHT_TOP_ROUTES.some((r) => pathname.startsWith(r));
 
   useEffect(() => {
     const navEl = mobileNavRef.current;
@@ -102,7 +98,7 @@ export function Navbar() {
           <Logo
             variant="compact"
             surface={useLightTopBar ? "paper" : "ink"}
-            subtitle="20 Jan 2027 (TBD)"
+            subtitle="29–30 Jan 2027"
             className="min-w-0"
           />
         </TransitionLink>
@@ -174,7 +170,7 @@ export function Navbar() {
 
           <a
             href={SPONSOR_FORM_URL}
-            {...EXTERNAL_LINK_PROPS}
+            {...getExternalLinkProps(SPONSOR_FORM_URL)}
             data-cursor="magnetic"
             className={cn(
               "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-all duration-fast active:scale-95 sm:h-10 sm:px-5",

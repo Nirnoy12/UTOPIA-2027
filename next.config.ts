@@ -16,6 +16,19 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  async redirects() {
+    return [
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/event", destination: "/events", permanent: true },
+      { source: "/teams", destination: "/team", permanent: true },
+      { source: "/sponsor", destination: "/sponsors", permanent: true },
+      { source: "/sponsorship", destination: "/sponsors", permanent: true },
+      { source: "/sponsorships", destination: "/sponsors", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/coming-soon", destination: "/revealing-soon", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

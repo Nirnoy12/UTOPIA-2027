@@ -48,11 +48,11 @@ export default function SponsorsOGImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", fontSize: 68, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.05 }}>
             <span>Partner with</span>
-            <span style={{ color: accent }}>15,000+</span>
-            <span>Campus Creators</span>
+            <span style={{ color: accent }}>MCKVIE</span>
+            <span>Campus Culture</span>
           </div>
           <div style={{ fontSize: 28, opacity: 0.78, maxWidth: "900px" }}>
-            Title, Platinum, Gold, Silver &amp; Associate packages open for 20 January 2027 (Tentative).
+            Title, Platinum, Gold, Silver &amp; Associate packages open for 29 – 30 January 2027 at MCKVIE.
           </div>
         </div>
 

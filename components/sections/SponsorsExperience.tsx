@@ -27,8 +27,8 @@ import {
   SPONSOR_TIERS,
   WHY_SPONSOR_POINTS,
 } from "@/data/sponsors";
-import { counterOnBeat, stampLand, useDeviceCapabilities } from "@/lib/motion";
-import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
+import { stampLand, useDeviceCapabilities } from "@/lib/motion";
+import { cn, getExternalLinkProps } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,16 +36,16 @@ const PLACEMENT_ZONES = [
   {
     id: "main-led",
     label: "Main Amphitheatre LED",
-    metric: "15,000+ Direct Eyeballs",
-    spec: "60-sec brand films between headline sets + full wing banners",
+    metric: "Two Headline Pro-Shows",
+    spec: "60-sec brand films between headline artist sets + full wing banners",
     badge: "TITLE & PLATINUM",
     positionClass: "left-1/2 top-[34%] -translate-x-1/2",
   },
   {
     id: "courtyard-arch",
     label: "Courtyard Entry Archway",
-    metric: "100% Daily Footfall",
-    spec: "Twin heritage arches greeting all 45+ visiting college contingents",
+    metric: "Full Campus Footfall",
+    spec: "Twin heritage arches greeting students and visiting college contingents",
     badge: "TITLE / GOLD",
     positionClass: "left-[22%] top-[54%]",
   },
@@ -60,7 +60,7 @@ const PLACEMENT_ZONES = [
   {
     id: "aftermovie",
     label: "Official Film & Pass Kit",
-    metric: "50K+ Digital Reels",
+    metric: "Digital Recap & Passes",
     spec: "Opening title slate on official UTOPIA recap + printed lanyard lockup",
     badge: "FESTIVAL WIDE",
     positionClass: "left-[16%] bottom-[18%]",
@@ -70,52 +70,31 @@ const PLACEMENT_ZONES = [
 export function SponsorsExperience() {
   const rootRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
-  const statRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const [openFaq, setOpenFaq] = useState<string | null>(SPONSOR_FAQS[0]?.id ?? null);
   const [activeZoneId, setActiveZoneId] = useState<string>(PLACEMENT_ZONES[0].id);
   const [previewBrand, setPreviewBrand] = useState<string>("YOUR BRAND");
 
   const { skin } = useSkin();
-  const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
+  const { prefersReducedMotion } = useDeviceCapabilities();
 
   const activeZone =
     PLACEMENT_ZONES.find((z) => z.id === activeZoneId) ?? PLACEMENT_ZONES[0];
 
   useEffect(() => {
     if (prefersReducedMotion || !rootRef.current) return;
-    const cleanups: Array<() => void> = [];
+    let tl: gsap.core.Timeline | null = null;
 
     const ctx = gsap.context(() => {
       if (ctaRef.current) {
-        const tween = stampLand(ctaRef.current, 0.08);
-        cleanups.push(() => tween.kill());
+        tl = stampLand(ctaRef.current, 0.08);
       }
-
-      statRefs.current.forEach((node, idx) => {
-        const stat = SITE_CONFIG.stats[idx];
-        if (!node || !stat) return;
-        ScrollTrigger.create({
-          trigger: node,
-          start: "top 92%",
-          once: true,
-          onEnter: () => {
-            cleanups.push(
-              counterOnBeat(node, stat.value, {
-                steps: isDesktopPointer ? 8 : 5,
-                formatter: (v) =>
-                  `${stat.prefix ?? ""}${v.toLocaleString("en-IN")}${stat.suffix}`,
-              })
-            );
-          },
-        });
-      });
     }, rootRef);
 
     return () => {
+      tl?.kill();
       ctx.revert();
-      cleanups.forEach((fn) => fn());
     };
-  }, [prefersReducedMotion, isDesktopPointer]);
+  }, [prefersReducedMotion]);
 
   return (
     <div ref={rootRef} className="overflow-x-clip">
@@ -147,7 +126,7 @@ export function SponsorsExperience() {
                   2027 Sponsorship Prospectus
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#fcf6ea]/70">
-                  {SITE_CONFIG.dateLabel} (Tentative) · Venue TBA
+                  {SITE_CONFIG.dateLabel} · {SITE_CONFIG.venueShort}
                 </span>
               </div>
 
@@ -159,7 +138,7 @@ export function SponsorsExperience() {
               </h1>
 
               <p className="max-w-2xl text-base leading-relaxed text-[#fcf6ea]/85 sm:text-lg">
-                {skin.copy.sectionIntros.sponsors} Claim main-stage LED naming, campus courtyard arches, or sampling pavilions in front of 45+ visiting colleges.
+                {skin.copy.sectionIntros.sponsors} Claim main-stage LED naming, campus courtyard arches, or sampling pavilions across both festival days at MCKVIE Liluah.
               </p>
 
               <div ref={ctaRef} className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -187,30 +166,24 @@ export function SponsorsExperience() {
               </div>
             </div>
 
-            {/* Proof Telemetry Box */}
+            {/* Factual Campus Highlight Box */}
             <div className="rounded-3xl border border-[#fcf6ea]/15 bg-[#0d111d]/80 p-6 backdrop-blur-xl sm:p-8 lg:col-span-5">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight">
-                Projected Campus Scale (Placeholders)
+                Edition Highlights &amp; Venue
               </p>
-              <div className="mt-5 grid grid-cols-2 gap-5">
-                {SITE_CONFIG.stats.map((stat, idx) => (
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                {SITE_CONFIG.stats.map((stat) => (
                   <div key={stat.id} className="border-t border-[#fcf6ea]/15 pt-4">
-                    <span
-                      ref={(el) => {
-                        statRefs.current[idx] = el;
-                      }}
-                      className="font-display text-3xl font-bold tracking-tight text-[#fcf6ea] tabular-nums-strict sm:text-4xl"
-                    >
-                      {stat.prefix}
-                      {stat.value.toLocaleString("en-IN")}
-                      {stat.suffix}
+                    <span className="font-display text-2xl font-extrabold tracking-tight text-highlight sm:text-3xl">
+                      {stat.displayValue}
                     </span>
-                    <p className="mt-1 text-xs font-medium text-[#fcf6ea]/70">{stat.label}</p>
+                    <p className="mt-1 text-sm font-semibold text-[#fcf6ea]">{stat.label}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#fcf6ea]/65">{stat.detail}</p>
                   </div>
                 ))}
               </div>
               <p className="mt-5 border-t border-[#fcf6ea]/15 pt-4 text-xs text-[#fcf6ea]/65">
-                Early MoUs include guaranteed date-shift protection synced with {SITE_CONFIG.dateLabel}.
+                {SITE_CONFIG.hostInstitute} · {SITE_CONFIG.dateLabel}
               </p>
             </div>
           </div>
@@ -320,7 +293,7 @@ export function SponsorsExperience() {
                 </span>
                 <a
                   href={SPONSOR_FORM_URL}
-                  {...EXTERNAL_LINK_PROPS}
+                  {...getExternalLinkProps(SPONSOR_FORM_URL)}
                   className="inline-flex items-center gap-1 font-semibold text-highlight hover:underline"
                 >
                   Lock This Zone
@@ -420,7 +393,7 @@ export function SponsorsExperience() {
 
                   <a
                     href={SPONSOR_FORM_URL}
-                    {...EXTERNAL_LINK_PROPS}
+                    {...getExternalLinkProps(SPONSOR_FORM_URL)}
                     className={cn(
                       "mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold transition-colors",
                       tier.featured
@@ -478,7 +451,7 @@ export function SponsorsExperience() {
           {/* Past Partners Strip */}
           <div className="mt-20">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-              Past Coalition Partners (Placeholders)
+              Partner Coalition Showcase
             </p>
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
               {PAST_SPONSORS.map((partner) => (

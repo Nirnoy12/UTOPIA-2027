@@ -3,7 +3,7 @@
 import Link, { LinkProps } from "next/link";
 import { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
 import { useMotionSystem } from "@/components/motion/MotionProvider";
-import { EXTERNAL_LINK_PROPS } from "@/lib/utils";
+import { EXTERNAL_LINK_PROPS, isExternalHref } from "@/lib/utils";
 
 type TransitionLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps> &
   LinkProps & {
@@ -14,14 +14,14 @@ type TransitionLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof L
 export function TransitionLink({
   href,
   children,
-  external,
+  external: _external,
   onClick,
   ...rest
 }: TransitionLinkProps) {
+  void _external;
   const { navigateWithTransition } = useMotionSystem();
   const hrefStr = typeof href === "string" ? href : href.pathname || "/";
-  const isExternal =
-    external || hrefStr.startsWith("http") || hrefStr.startsWith("mailto:") || hrefStr.startsWith("tel:");
+  const isExternal = isExternalHref(hrefStr);
 
   if (isExternal) {
     return (

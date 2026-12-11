@@ -3,7 +3,7 @@
 import { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
+import { cn, EXTERNAL_LINK_PROPS, isExternalHref } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -70,9 +70,9 @@ export function Button(props: ButtonProps) {
   let element: ReactNode;
 
   if ("href" in props && props.href !== undefined) {
-    const { href, external, ...linkRest } = rest as Omit<ButtonAsLink, keyof BaseProps>;
-    const isExternal =
-      external || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:");
+    const { href, external: _external, ...linkRest } = rest as Omit<ButtonAsLink, keyof BaseProps>;
+    void _external;
+    const isExternal = isExternalHref(href);
 
     if (isExternal) {
       element = (

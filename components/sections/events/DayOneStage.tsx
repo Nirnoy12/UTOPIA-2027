@@ -13,7 +13,7 @@ import {
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { EventItem } from "@/data/events";
 import { useDeviceCapabilities } from "@/lib/motion";
-import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
+import { cn, getExternalLinkProps } from "@/lib/utils";
 
 export type EventsViewMode = "choose" | "day-1" | "day-2" | "offstage";
 
@@ -145,7 +145,7 @@ export function CollectorFoilCard({
         <div className="flex items-center gap-2">
           <a
             href={event.registrationUrl}
-            {...EXTERNAL_LINK_PROPS}
+            {...getExternalLinkProps(event.registrationUrl)}
             className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-accent px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#fcf6ea] transition-colors hover:bg-highlight hover:text-[#07090f]"
           >
             Register
@@ -486,7 +486,7 @@ export function DayOneStage({
                   <div className="flex flex-wrap items-center gap-4 pt-3 font-mono text-xs uppercase tracking-[0.18em]">
                     <a
                       href={activeEvent.registrationUrl}
-                      {...EXTERNAL_LINK_PROPS}
+                      {...getExternalLinkProps(activeEvent.registrationUrl)}
                       className="inline-flex items-center gap-1.5 rounded-full bg-accent px-6 py-2.5 font-bold text-[#fcf6ea] transition-transform hover:-translate-y-0.5 hover:bg-highlight hover:text-[#07090f]"
                     >
                       Register Now
@@ -566,7 +566,7 @@ export function DayOneStage({
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-highlight">
-                20 Jan 2027 · Signature Foil Lineup
+                29 Jan 2027 · Signature Foil Lineup
               </span>
               <h2 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
                 Every Day 1 Spotlight

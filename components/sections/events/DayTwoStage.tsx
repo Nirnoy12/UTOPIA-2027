@@ -8,7 +8,7 @@ import { CollectorFoilCard, EventsViewMode } from "@/components/sections/events/
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { EventItem } from "@/data/events";
 import { useDeviceCapabilities } from "@/lib/motion";
-import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
+import { cn, getExternalLinkProps } from "@/lib/utils";
 
 /**
  * DAY 2 EXPERIENCE (Replicating Justin Jefferson Awwwards Video 2: 00:01–00:18):
@@ -142,7 +142,7 @@ export function DayTwoStage({
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight">
-                  Day 02 · 21 Jan 2027 (Tentative) · Grand Finale
+                  Day 02 · 30 Jan 2027 · Grand Finale
                 </span>
                 <h1 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-5xl">
                   The Closing Stages
@@ -236,7 +236,7 @@ export function DayTwoStage({
             </span>
             <a
               href={activePolaroid.registrationUrl}
-              {...EXTERNAL_LINK_PROPS}
+              {...getExternalLinkProps(activePolaroid.registrationUrl)}
               className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] hover:bg-highlight hover:text-[#07090f]"
             >
               Register
@@ -300,7 +300,7 @@ export function DayTwoStage({
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
                   href={activeSpotlight.registrationUrl}
-                  {...EXTERNAL_LINK_PROPS}
+                  {...getExternalLinkProps(activeSpotlight.registrationUrl)}
                   className="inline-flex items-center gap-1.5 rounded-full bg-accent px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#fcf6ea] hover:bg-highlight hover:text-[#07090f]"
                 >
                   Register Now

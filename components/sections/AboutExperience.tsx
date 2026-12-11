@@ -3,15 +3,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Plus } from "lucide-react";
 import { AboutActs } from "@/components/sections/AboutActs";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { TBA } from "@/components/ui/TBA";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
 import { MOTION_TOKENS, splitReveal, useDeviceCapabilities } from "@/lib/motion";
-import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
+import { cn, EXTERNAL_LINK_PROPS, getExternalLinkProps } from "@/lib/utils";
 
 const HERO_SLIDES = [
   {
@@ -97,7 +96,7 @@ const DISCIPLINES = [
     title: "Dance Battles & Cyphers",
     image: "/images/art/dance-cypher.jpg",
     detail:
-      "Forty-five visiting college crews face off under floodlights with high-voltage choreography and raw street cyphers.",
+      "Visiting college crews face off under floodlights with high-voltage choreography and raw street cyphers.",
   },
   {
     id: "fashion",
@@ -111,7 +110,7 @@ const DISCIPLINES = [
     title: "Brand Activations",
     image: "/images/art/sponsor-stage.jpg",
     detail:
-      "Curated sampling booths, stage integrations, and experiential installations connecting youth-first brands with 15,000+ attendees.",
+      "Curated sampling booths, stage integrations, and experiential installations connecting youth-first brands with the campus crowd.",
   },
 ] as const;
 
@@ -119,7 +118,7 @@ const VOICES = [
   {
     id: "voice-1",
     quote:
-      "Every winter UTOPIA transforms concrete steps into a living amphitheatre. Walking out with forty-five visiting college crews cheering in unison is a feeling our performers carry long after graduation.",
+      "Every winter UTOPIA transforms concrete steps into a living amphitheatre. Walking out with visiting college crews cheering in unison is a feeling our performers carry long after graduation.",
     author: "Cultural Contingent Lead",
     org: "Inter-College Dance Collective",
   },
@@ -305,7 +304,7 @@ export function AboutExperience() {
             className="max-w-6xl font-display font-bold leading-[0.98] tracking-[-0.04em] text-[#141414]"
             style={{ fontSize: "clamp(2.25rem, 5.1vw, 4.75rem)" }}
           >
-            {SITE_CONFIG.name}, an annual college cultural, music, and dance festival uniting forty-five campuses under one winter sky.
+            {SITE_CONFIG.name}, the annual cultural festival of MCKV Institute of Engineering uniting campuses across two electric winter days.
           </h1>
 
           <div className="mt-16 grid gap-10 border-t border-[#141414]/15 pt-10 md:grid-cols-12">
@@ -315,10 +314,19 @@ export function AboutExperience() {
               </p>
             </div>
 
-            <div className="space-y-1 text-sm leading-relaxed text-[#141414]/85 md:col-span-3">
+            <div className="space-y-1.5 text-sm leading-relaxed text-[#141414]/85 md:col-span-3">
               <p className="font-medium text-[#141414]">{SITE_CONFIG.hostInstitute}</p>
-              <p>{SITE_CONFIG.dateLabel} (Tentative)</p>
-              <p>{SITE_CONFIG.venue}</p>
+              <p>{SITE_CONFIG.dateLabel}</p>
+              <p>{SITE_CONFIG.venueAddress}</p>
+              <a
+                href={SITE_CONFIG.mapsUrl}
+                {...EXTERNAL_LINK_PROPS}
+                className="inline-flex items-center gap-1 pt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-accent transition-colors hover:text-[#141414]"
+              >
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                Google Maps
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
             </div>
 
             <div className="space-y-5 text-sm leading-relaxed text-[#141414]/80 sm:text-base md:col-span-6">
@@ -340,16 +348,20 @@ export function AboutExperience() {
             </div>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 gap-6 border-t border-[#141414]/15 pt-10 sm:grid-cols-4">
+          <div className="mt-16 grid grid-cols-1 gap-5 border-t border-[#141414]/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
             {SITE_CONFIG.stats.map((stat) => (
-              <div key={stat.id}>
-                <p className="font-display text-3xl font-bold tracking-tight text-[#141414] tabular-nums-strict sm:text-4xl">
-                  {stat.prefix}
-                  {stat.value.toLocaleString("en-IN")}
-                  <span className="text-accent">{stat.suffix}</span>
-                </p>
-                <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#141414]/70">
+              <div
+                key={stat.id}
+                className="rounded-sm border border-[#141414]/15 bg-[#F5F4F0] p-6 sm:p-7"
+              >
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
                   {stat.label}
+                </p>
+                <p className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#141414] sm:text-4xl">
+                  {stat.displayValue}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#141414]/70">
+                  {stat.detail}
                 </p>
               </div>
             ))}
@@ -572,7 +584,7 @@ export function AboutExperience() {
 
                 <a
                   href={SPONSOR_FORM_URL}
-                  {...EXTERNAL_LINK_PROPS}
+                  {...getExternalLinkProps(SPONSOR_FORM_URL)}
                   className="rounded-full bg-[#F5F4F0] px-5 py-2 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-highlight"
                 >
                   Become a Sponsor
@@ -701,13 +713,43 @@ export function AboutExperience() {
             ))}
           </div>
 
-          <div className="mt-16">
-            <TBA
-              badgeText="Theme & Venue Pending"
-              title="2027 Theme Reveal & Official Campus Map Announcing Soon"
-              description="While our core committee locks in the official 2027 theme identity and confirmed campus ground plan, sponsors and college contingents can already review tiers and contact leads."
-              showSponsorCta
-            />
+          {/* Main Event Two Celebrity Headliners + Venue Directions Card */}
+          <div className="mt-16 grid gap-6 lg:grid-cols-12">
+            <div className="grid gap-4 rounded-sm border border-[#141414]/15 bg-[#F5F4F0] p-6 sm:grid-cols-2 lg:col-span-8">
+              {SITE_CONFIG.headliners.map((artist) => (
+                <div key={artist.night} className="space-y-2 border-l-2 border-accent pl-4">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                    {artist.night} · {artist.time}
+                  </p>
+                  <h3 className="font-display text-xl font-bold text-[#141414]">
+                    {artist.artist}
+                  </h3>
+                  <p className="text-xs font-medium text-[#141414]/75">{artist.genre}</p>
+                  <p className="text-xs text-[#141414]/60">{artist.stage}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col justify-between gap-4 rounded-sm border border-[#141414]/20 bg-[#0B0B0C] p-6 text-[#F5F4F0] lg:col-span-4">
+              <div className="space-y-2">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-highlight">
+                  Campus Venue
+                </p>
+                <p className="font-display text-lg font-bold">{SITE_CONFIG.hostInstitute}</p>
+                <p className="text-xs leading-relaxed text-[#F5F4F0]/75">
+                  {SITE_CONFIG.venueAddress}
+                </p>
+              </div>
+              <a
+                href={SITE_CONFIG.mapsUrl}
+                {...EXTERNAL_LINK_PROPS}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F5F4F0] px-4 py-2.5 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-highlight"
+              >
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                Open Campus on Google Maps
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

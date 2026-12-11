@@ -122,15 +122,15 @@ export const retroReimaginedSkin: ThemeSkin = {
   },
   copy: {
     themeName: "Retro Reimagined",
-    themeBadge: "Shortlist Preview • Theme Announcing Soon",
+    themeBadge: "29–30 Jan 2027 • Retro Reimagined",
     heroEyebrow: "Annual College Cultural, Music & Dance Festival",
     subheadline:
       "A celebration of culture, art and expression — vintage cinema warmth, hand-stamped tickets, and cassette soul cut for today.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • RETRO REIMAGINED PREVIEW • SIDE A: MUSIC • SIDE B: DANCE & ZINES",
-    posterCaption: "UTOPIA 2027 Ticket Stub • Retro Reimagined Preview",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • SIDE A: MUSIC • SIDE B: DANCE & ZINES",
+    posterCaption: "UTOPIA 2027 Ticket Stub • MCKVIE Campus, Liluah",
     sectionIntros: {
-      about: "Classic campus mixtape nostalgia pressed fresh for forty-five colleges.",
+      about: "Classic campus mixtape nostalgia pressed fresh for visiting college contingents.",
       playable: "Cue the tape deck & drop vintage breaks directly inside your browser.",
       events: "Perforated event stubs ready for campus teams and soloists.",
       sponsors: "Memorable analog print craft meeting crisp youth brand reach.",

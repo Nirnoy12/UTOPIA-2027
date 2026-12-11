@@ -177,7 +177,7 @@ export default async function EventDetailPage({ params }: PageProps) {
                   size="lg"
                   className="w-full !rounded-full !border-0 !bg-accent !text-[#fcf6ea] hover:!bg-highlight hover:!text-[#07090f]"
                 >
-                  Register Team (Placeholder)
+                  Register Team
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
                 <Button

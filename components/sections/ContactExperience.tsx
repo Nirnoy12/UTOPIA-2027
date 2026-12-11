@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Clock, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Clock, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { Button } from "@/components/ui/Button";
 import { CONTACT_META, COORDINATOR_CONTACTS, INQUIRY_TOPICS } from "@/data/contact";
@@ -91,7 +91,7 @@ export function ContactExperience() {
                   Dispatch Received, {name}.
                 </h2>
                 <p className="mt-2 max-w-md text-sm text-ink-muted">
-                  Your note regarding <strong className="text-ink">{topic}</strong> has been logged in our placeholder preview queue. For sponsorship MoUs, please also complete our official Sponsor Inquiry Form.
+                  Your note regarding <strong className="text-ink">{topic}</strong> has been logged in our inquiry desk queue. For sponsorship MoUs, please also complete our official Sponsor Inquiry Form.
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <Button href={SPONSOR_FORM_URL} external variant="primary" size="md">
@@ -255,24 +255,33 @@ export function ContactExperience() {
               </div>
             ))}
 
-            {/* Venue Map TBA Visual */}
+            {/* Campus Address & Google Maps Card */}
             <div className="relative overflow-hidden rounded-3xl border border-ink/20 bg-[#070910] p-6 text-[#fcf6ea]">
               <Image
                 src="/images/art/hero-courtyard.jpg"
-                alt="Campus courtyard location preview"
+                alt="MCKV Institute of Engineering campus courtyard"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover opacity-35"
               />
-              <div className="relative z-10 space-y-2">
+              <div className="relative z-10 space-y-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-highlight px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#07090f]">
                   <MapPin className="h-3 w-3" aria-hidden="true" />
                   {CONTACT_META.campusLabel}
                 </span>
-                <p className="pt-2 text-sm leading-relaxed text-[#fcf6ea]/85">
+                <p className="pt-1 text-sm leading-relaxed text-[#fcf6ea]/90">
                   {CONTACT_META.campusAddress}
                 </p>
-                <div className="flex flex-wrap gap-2 pt-2">
+                <a
+                  href={CONTACT_META.mapsUrl}
+                  {...EXTERNAL_LINK_PROPS}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#fcf6ea] px-4 py-2 text-xs font-semibold text-[#07090f] transition-colors hover:bg-highlight"
+                >
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  Open Campus on Google Maps
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <div className="flex flex-wrap gap-2 pt-1">
                   {SITE_CONFIG.socials.map((s) => (
                     <a
                       key={s.label}

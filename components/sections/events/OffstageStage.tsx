@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { EventsViewMode } from "@/components/sections/events/DayOneStage";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { EventItem } from "@/data/events";
-import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
+import { cn, getExternalLinkProps } from "@/lib/utils";
 
 const NODE_POSITIONS = [
   { x: 16, y: 26 },
@@ -111,7 +111,7 @@ export function OffstageStage({
                 <div className="mt-4 flex flex-wrap gap-2">
                   <a
                     href={events[0].registrationUrl}
-                    {...EXTERNAL_LINK_PROPS}
+                    {...getExternalLinkProps(events[0].registrationUrl)}
                     className="inline-flex items-center gap-1 rounded-full bg-accent px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] hover:bg-highlight hover:text-[#07090f]"
                   >
                     Register
@@ -163,7 +163,7 @@ export function OffstageStage({
                 <div className="mt-4 flex flex-wrap gap-2">
                   <a
                     href={events[1].registrationUrl}
-                    {...EXTERNAL_LINK_PROPS}
+                    {...getExternalLinkProps(events[1].registrationUrl)}
                     className="inline-flex items-center gap-1 rounded-full bg-accent px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] hover:bg-highlight hover:text-[#07090f]"
                   >
                     Register
@@ -239,7 +239,7 @@ export function OffstageStage({
                   <div className="mt-4 flex flex-wrap gap-2">
                     <a
                       href={ev.registrationUrl}
-                      {...EXTERNAL_LINK_PROPS}
+                      {...getExternalLinkProps(ev.registrationUrl)}
                       className="inline-flex items-center gap-1 rounded-full bg-accent px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#fcf6ea] hover:bg-highlight hover:text-[#07090f]"
                     >
                       Register
@@ -370,7 +370,7 @@ export function OffstageStage({
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={selectedNodeEvent.registrationUrl}
-                {...EXTERNAL_LINK_PROPS}
+                {...getExternalLinkProps(selectedNodeEvent.registrationUrl)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-accent px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#fcf6ea] hover:bg-highlight hover:text-[#07090f]"
               >
                 Register Now

@@ -49,7 +49,7 @@ export function CountdownTimer({
 
   return (
     <div
-      aria-label="Countdown to UTOPIA 2027 tentative date"
+      aria-label="Countdown to UTOPIA 2027"
       className="grid grid-cols-4 gap-2"
     >
       {units.map((unit, idx) => {

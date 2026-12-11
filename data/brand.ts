@@ -30,8 +30,8 @@ export const BRAND_ASSETS: BrandAssetsConfig = {
   wordmarkPrimary: "UTOPIA",
   wordmarkYear: "2027",
   monogramText: "U'27",
-  placeholderAriaLabel: "UTOPIA 2027 (placeholder wordmark pending final logo)",
-  placeholderNotice: "Wordmark Placeholder • Official Logo Pending",
+  placeholderAriaLabel: "UTOPIA 2027 — MCKV Institute of Engineering",
+  placeholderNotice: "MCKVIE Liluah • 29–30 January 2027",
   assets: {
     logoColorSvg: "/brand/logo-color.svg",
     logoMonoInkSvg: "/brand/logo-mono-ink.svg",

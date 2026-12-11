@@ -15,7 +15,7 @@ import { EVENTS_DATA } from "@/data/events";
 import { SCHEDULE_SLOTS } from "@/data/schedule";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
 import { PAST_SPONSORS } from "@/data/sponsors";
-import { counterOnBeat, useDeviceCapabilities } from "@/lib/motion";
+import { useDeviceCapabilities } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,43 +68,11 @@ const DistortionSandbox = dynamic(
 
 export function HomeShowcase() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const proofRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const { skin } = useSkin();
-  const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
+  useDeviceCapabilities();
 
   const featuredEvents = EVENTS_DATA.filter((e) => e.featured).slice(0, 3);
   const schedulePreview = SCHEDULE_SLOTS.slice(0, 3);
-
-  useEffect(() => {
-    if (prefersReducedMotion || !rootRef.current) return;
-
-    const cleanups: Array<() => void> = [];
-    const ctx = gsap.context(() => {
-      proofRefs.current.forEach((node, idx) => {
-        const stat = SITE_CONFIG.stats[idx];
-        if (!node || !stat) return;
-        ScrollTrigger.create({
-          trigger: node,
-          start: "top 88%",
-          once: true,
-          onEnter: () => {
-            cleanups.push(
-              counterOnBeat(node, stat.value, {
-                steps: isDesktopPointer ? 8 : 5,
-                formatter: (v) =>
-                  `${stat.prefix ?? ""}${v.toLocaleString("en-IN")}${stat.suffix}`,
-              })
-            );
-          },
-        });
-      });
-    }, rootRef);
-
-    return () => {
-      ctx.revert();
-      cleanups.forEach((fn) => fn());
-    };
-  }, [prefersReducedMotion, isDesktopPointer]);
 
   return (
     <div ref={rootRef} className="relative z-10 overflow-x-clip">
@@ -260,10 +228,10 @@ export function HomeShowcase() {
               <div className="flex items-center justify-between gap-4 border-b border-ink/15 pb-4">
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                    Tentative Program Spine
+                    29–30 Jan Program Spine
                   </span>
                   <h3 className="mt-1 font-display text-2xl font-bold text-ink">
-                    Day 01 Opening Rhythm
+                    Day 01 Opening Rhythm &amp; Headliners
                   </h3>
                 </div>
                 <Button href="/schedule" variant="outline" size="sm">
@@ -283,9 +251,23 @@ export function HomeShowcase() {
                       </span>
                       <span className="font-semibold text-ink">{slot.title}</span>
                     </div>
-                    <Badge variant={slot.isTBA ? "tba" : "neutral"}>
-                      {slot.isTBA ? "TBA" : slot.venue}
-                    </Badge>
+                    <Badge variant="neutral">{slot.venue}</Badge>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 grid gap-3 border-t border-ink/15 pt-4 sm:grid-cols-2">
+                {SITE_CONFIG.headliners.map((artist) => (
+                  <div
+                    key={artist.night}
+                    className="rounded-2xl border border-ink/15 bg-surface-elevated p-3.5"
+                  >
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
+                      {artist.night} · {artist.time}
+                    </p>
+                    <p className="mt-1 font-display text-base font-bold text-ink">
+                      {artist.artist}
+                    </p>
+                    <p className="text-xs text-ink-muted">{artist.genre}</p>
                   </div>
                 ))}
               </div>
@@ -367,28 +349,21 @@ export function HomeShowcase() {
           </div>
 
           <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-[#fcf6ea]/80 sm:text-base">
-            {skin.copy.sectionIntros.sponsors} Two full winter days of live music, street theatre, fashion, and dance in front of 15,000+ students from 45+ visiting campuses.
+            {skin.copy.sectionIntros.sponsors} Two full winter days of live music, street theatre, fashion, dance, and two celebrity headline concerts at MCKVIE Liluah.
           </p>
 
-          {/* Proof Telemetry Cards */}
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SITE_CONFIG.stats.map((stat, idx) => (
+          {/* Larger Factual Highlight Cards */}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SITE_CONFIG.stats.map((stat) => (
               <div
                 key={stat.id}
-                className="rounded-2xl border border-[#fcf6ea]/15 bg-[#0d111d]/75 p-5 backdrop-blur-md"
+                className="rounded-2xl border border-[#fcf6ea]/18 bg-[#0d111d]/80 p-6 backdrop-blur-md sm:p-7"
               >
-                <span
-                  ref={(el) => {
-                    proofRefs.current[idx] = el;
-                  }}
-                  className="font-display text-3xl font-bold tracking-tight text-highlight tabular-nums-strict sm:text-4xl"
-                >
-                  {stat.prefix}
-                  {stat.value.toLocaleString("en-IN")}
-                  {stat.suffix}
+                <span className="font-display text-3xl font-extrabold tracking-tight text-highlight sm:text-4xl">
+                  {stat.displayValue}
                 </span>
-                <p className="mt-2 font-semibold text-[#fcf6ea]">{stat.label}</p>
-                <p className="mt-1 text-xs text-[#fcf6ea]/65">{stat.detail}</p>
+                <p className="mt-2 text-base font-semibold text-[#fcf6ea]">{stat.label}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#fcf6ea]/70">{stat.detail}</p>
               </div>
             ))}
           </div>
@@ -421,7 +396,7 @@ export function HomeShowcase() {
           {/* Past Partners Ledger */}
           <div className="mt-14 border-t border-[#fcf6ea]/15 pt-8">
             <p className="text-center font-mono text-[10px] uppercase tracking-[0.22em] text-[#fcf6ea]/55">
-              Previous Partner Coalitions (Placeholders)
+              Festival Partner Coalitions
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {PAST_SPONSORS.map((partner) => (

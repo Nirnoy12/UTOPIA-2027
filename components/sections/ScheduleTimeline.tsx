@@ -92,7 +92,7 @@ export function ScheduleTimeline() {
           <div className="space-y-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/40 bg-highlight/12 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
               {isEvening ? <Moon className="h-3 w-3" /> : <Sun className="h-3 w-3" />}
-              Tentative Timeline · {dayMeta.dateLabel}
+              Festival Timeline · {dayMeta.dateLabel}
             </span>
             <h1
               className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#fcf6ea]"
@@ -174,7 +174,7 @@ export function ScheduleTimeline() {
                     Slot Time
                   </span>
                   <span className="mt-0.5 font-display text-sm font-bold text-[#fcf6ea] tabular-nums-strict">
-                    {activeSlot?.time ?? "TBA"}
+                    {activeSlot?.time ?? "09:30 AM"}
                   </span>
                 </div>
               </div>

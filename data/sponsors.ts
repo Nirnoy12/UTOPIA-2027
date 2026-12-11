@@ -43,14 +43,14 @@ export interface SponsorFAQItem {
 export const WHY_SPONSOR_POINTS: WhySponsorPoint[] = [
   {
     id: "reach",
-    metric: "15,000+ Footfall",
-    title: "45+ Campuses in One Courtyard",
+    metric: "29–30 Jan 2027",
+    title: "Campus & Inter-College Reach",
     description:
-      "Meet engineering, management, arts, and design students face-to-face across two full festival days of stage shows and daytime footfall.",
+      "Meet engineering, management, arts, and design students face-to-face across two full festival days of stage shows and daytime footfall at MCKVIE Liluah.",
   },
   {
     id: "visibility",
-    metric: "30+ Live Stages",
+    metric: "2 Headline Nights",
     title: "Center-Stage & Campus Presence",
     description:
       "From wide amphitheatre backdrops and courtyard arches to printed passes, event banners, and festival digital reels.",
@@ -246,9 +246,9 @@ export const SPONSOR_FAQS: SponsorFAQItem[] = [
   },
   {
     id: "faq-2",
-    question: "What happens if the tentative fest date shifts from 20 January 2027?",
+    question: "How are Title and Platinum partners integrated into the two celebrity pro-show nights?",
     answer:
-      "All early MOU agreements carry automatic date-transfer protection so your locked tier, slot exclusivity, and deliverables move seamlessly to the confirmed calendar.",
+      "Title and Platinum partners receive co-presenting billing across both 29 and 30 January main-stage concerts, LED backdrop reels before each headline artist set, and VIP stage hospitality.",
   },
   {
     id: "faq-3",

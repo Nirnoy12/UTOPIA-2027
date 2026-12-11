@@ -122,13 +122,13 @@ export const beyondTheOrdinarySkin: ThemeSkin = {
   },
   copy: {
     themeName: "Beyond The Ordinary",
-    themeBadge: "Theme TBD • Beyond Preview",
+    themeBadge: "29–30 Jan 2027 • Beyond Edition",
     heroEyebrow: "Annual College Cultural, Music & Dance Festival",
     subheadline:
       "A celebration of culture, art and expression — unexpected stage forms, bold collaborations, and original performances past the script.",
     marqueeLine:
-      "20 JANUARY 2027 (TENTATIVE) • VENUE TBA • BEYOND THE ORDINARY PREVIEW • DANCE • MUSIC • FASHION • FILM • ART",
-    posterCaption: "UTOPIA 2027 Monograph • Beyond The Ordinary Preview",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • DANCE • MUSIC • FASHION • FILM • ART",
+    posterCaption: "UTOPIA 2027 Monograph • MCKVIE Campus, Liluah",
     sectionIntros: {
       about: "Built for artists who stretch every stage dimension past convention.",
       playable: "Test the gallery chamber strings — precision acoustic harmonics on cue.",

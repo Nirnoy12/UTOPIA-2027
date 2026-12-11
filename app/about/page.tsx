@@ -6,7 +6,7 @@ import { ENV } from "@/lib/env";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Discover UTOPIA 2027 — an annual Indian college cultural, music, and dance festival bringing 45+ colleges and 15,000+ attendees together.",
+    "Discover UTOPIA 2027 — the annual college cultural, music, and dance festival of MCKV Institute of Engineering on 29 & 30 January 2027.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: `About | ${SITE_CONFIG.name}`,
