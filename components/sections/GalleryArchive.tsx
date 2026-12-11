@@ -47,7 +47,9 @@ export function GalleryArchive() {
   const trackRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef<number>(0);
   const modalScrollRef = useRef<HTMLDivElement>(null);
-  const clusterSectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  const cycleGroupRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const clusterItemRefs = useRef<Record<string, HTMLElement | null>>({});
+  const suppressWrapUntilRef = useRef<number>(0);
 
   const coordXRef = useRef<HTMLSpanElement>(null);
   const coordZRef = useRef<HTMLSpanElement>(null);
@@ -58,6 +60,10 @@ export function GalleryArchive() {
     if (selectedCategory === "All") return GALLERY_CLUSTERS;
     return GALLERY_CLUSTERS.filter((c) => c.category === selectedCategory);
   }, [selectedCategory]);
+
+  // Render enough vertical loop cycles so infinitely scrolling up or down never hits an edge
+  const cycleCount = filteredClusters.length <= 2 ? 5 : 3;
+  const centerCycle = Math.floor(cycleCount / 2);
 
   const useDesktopCanvas = isDesktopPointer && enableWebGL && !prefersReducedMotion;
 
@@ -96,18 +102,46 @@ export function GalleryArchive() {
   const stepCluster = useCallback(
     (dir: -1 | 1) => {
       if (!currentModalCluster || filteredClusters.length === 0) return;
-      const idx = filteredClusters.findIndex((c) => c.id === currentModalCluster.id);
-      const nextIdx = (idx + dir + filteredClusters.length) % filteredClusters.length;
-      const nextCluster = filteredClusters[nextIdx];
+      const rootEl = modalScrollRef.current;
+      if (!rootEl) return;
+
+      // Pick the rendered element currently nearest the viewport center so Prev/Next
+      // smoothly steps forward/backward along the infinite loop without reversing across cycles.
+      const focusY = rootEl.scrollTop + rootEl.clientHeight * 0.45;
+      const orderedEls: { el: HTMLElement; cluster: GalleryCluster }[] = [];
+      for (let cycleIdx = 0; cycleIdx < cycleCount; cycleIdx += 1) {
+        for (const c of filteredClusters) {
+          const el = clusterItemRefs.current[`${cycleIdx}-${c.id}`];
+          if (el) orderedEls.push({ el, cluster: c });
+        }
+      }
+      if (orderedEls.length === 0) return;
+
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      orderedEls.forEach(({ el }, i) => {
+        const center = el.offsetTop + el.offsetHeight * 0.5;
+        const d = Math.abs(center - focusY);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      });
+
+      const targetIdx = Math.max(0, Math.min(orderedEls.length - 1, bestIdx + dir));
+      const targetItem = orderedEls[targetIdx];
+      suppressWrapUntilRef.current = performance.now() + 550;
       setSingleFrame(null);
-      setActiveModalCluster(nextCluster);
-      const section = clusterSectionRefs.current[nextCluster.id];
-      section?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveModalCluster(targetItem.cluster);
+      rootEl.scrollTo({
+        top: Math.max(0, targetItem.el.offsetTop - 92),
+        behavior: "smooth",
+      });
     },
-    [currentModalCluster, filteredClusters]
+    [currentModalCluster, filteredClusters, cycleCount]
   );
 
-  // Align modal to clicked cluster ONLY on initial open and observe vertical scroll between clusters
+  // Align modal to clicked cluster in middle cycle & handle seamless infinite vertical wrapping
   useEffect(() => {
     if (!zoomedCluster) return;
 
@@ -115,54 +149,87 @@ export function GalleryArchive() {
     const prevHtml = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
 
-    const rafId = requestAnimationFrame(() => {
-      const target = clusterSectionRefs.current[zoomedCluster.id];
-      if (target) {
-        target.scrollIntoView({ behavior: "auto", block: "start" });
-      }
-    });
-
     const rootEl = modalScrollRef.current;
-    let observer: IntersectionObserver | null = null;
-    if (rootEl) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          let bestEntry: IntersectionObserverEntry | null = null;
-          for (const entry of entries) {
-            if (
-              entry.isIntersecting &&
-              (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio)
-            ) {
-              bestEntry = entry;
-            }
-          }
-          if (bestEntry) {
-            const id = (bestEntry.target as HTMLElement).dataset.clusterId;
-            const found = filteredClusters.find((c) => c.id === id);
-            if (found) setActiveModalCluster(found);
-          }
-        },
-        {
-          root: rootEl,
-          rootMargin: "-12% 0px -30% 0px",
-          threshold: [0.15, 0.35, 0.6],
-        }
-      );
-
-      for (const cluster of filteredClusters) {
-        const el = clusterSectionRefs.current[cluster.id];
-        if (el) observer.observe(el);
+    const alignInitial = () => {
+      if (!rootEl) return;
+      const target = clusterItemRefs.current[`${centerCycle}-${zoomedCluster.id}`];
+      if (target) {
+        rootEl.scrollTop = Math.max(0, target.offsetTop - 92);
       }
-    }
+    };
+
+    const rafId = requestAnimationFrame(alignInitial);
+
+    let scrollRaf = 0;
+    const syncActiveClusterFromScroll = () => {
+      if (!rootEl) return;
+      const focusY = rootEl.scrollTop + rootEl.clientHeight * 0.45;
+      let closestCluster: GalleryCluster | null = null;
+      let closestDist = Infinity;
+
+      for (let cycleIdx = 0; cycleIdx < cycleCount; cycleIdx += 1) {
+        for (const cluster of filteredClusters) {
+          const el = clusterItemRefs.current[`${cycleIdx}-${cluster.id}`];
+          if (!el) continue;
+          const center = el.offsetTop + el.offsetHeight * 0.5;
+          const dist = Math.abs(center - focusY);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestCluster = cluster;
+          }
+        }
+      }
+
+      if (closestCluster) {
+        setActiveModalCluster((prev) =>
+          prev?.id === closestCluster?.id ? prev : closestCluster
+        );
+      }
+    };
+
+    const onModalScroll = () => {
+      if (!rootEl) return;
+
+      const c0 = cycleGroupRefs.current[0];
+      const c1 = cycleGroupRefs.current[1];
+      const centerGroup = cycleGroupRefs.current[centerCycle];
+
+      if (
+        c0 &&
+        c1 &&
+        centerGroup &&
+        performance.now() > suppressWrapUntilRef.current
+      ) {
+        const cycleHeight = c1.offsetTop - c0.offsetTop;
+        if (cycleHeight > 0) {
+          const centerStart = centerGroup.offsetTop;
+          if (rootEl.scrollTop < centerStart - cycleHeight * 0.45) {
+            rootEl.scrollTop += cycleHeight;
+          } else if (rootEl.scrollTop > centerStart + cycleHeight * 1.45) {
+            rootEl.scrollTop -= cycleHeight;
+          }
+        }
+      }
+
+      if (!scrollRaf) {
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0;
+          syncActiveClusterFromScroll();
+        });
+      }
+    };
+
+    rootEl?.addEventListener("scroll", onModalScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
-      observer?.disconnect();
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      rootEl?.removeEventListener("scroll", onModalScroll);
       document.documentElement.style.overflow = prevHtml;
     };
-  }, [zoomedCluster, filteredClusters]);
+  }, [zoomedCluster, filteredClusters, cycleCount, centerCycle]);
 
-  // Keyboard navigation decoupled from scroll alignment
+  // Keyboard navigation decoupled from scroll wrapping
   useEffect(() => {
     if (!zoomedCluster) return;
     const onKey = (e: KeyboardEvent) => {
@@ -321,7 +388,7 @@ export function GalleryArchive() {
               Past Editions Grid.
             </h1>
             <p className="mt-2 text-sm text-[#fcf6ea]/75">
-              Tap any multi-frame cluster to zoom into its continuous photo mosaic.
+              Tap any multi-frame cluster to zoom into the infinite photo showcase.
             </p>
 
             <div role="tablist" aria-label="Filter gallery clusters" className="mt-5 flex flex-wrap gap-1.5">
@@ -390,7 +457,7 @@ export function GalleryArchive() {
       )}
 
       {/* ================================================================= */}
-      {/* FULLSCREEN CONTINUOUS SCROLLABLE CLUSTER SHOWCASE                 */}
+      {/* FULLSCREEN INFINITELY SCROLLABLE PURE PHOTO GRID SHOWCASE          */}
       {/* ================================================================= */}
       <AnimatePresence>
         {zoomedCluster && currentModalCluster && (
@@ -406,8 +473,8 @@ export function GalleryArchive() {
             transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 z-[80] overflow-y-auto bg-[#07080d] text-[#fcf6ea]"
           >
-            {/* Sticky Zoomed Cluster Controls (updates live as user scrolls grids) */}
-            <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-[#fcf6ea]/15 bg-[#07080d]/90 px-4 py-3.5 backdrop-blur-xl sm:px-8">
+            {/* Minimal Sticky Controls + Live Cluster Indicator */}
+            <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-[#fcf6ea]/10 bg-[#07080d]/85 px-4 py-3 backdrop-blur-xl sm:px-8">
               <button
                 type="button"
                 onClick={closeZoomedModal}
@@ -430,6 +497,14 @@ export function GalleryArchive() {
               </div>
 
               <div className="flex items-center gap-2">
+                <a
+                  href={SPONSOR_FORM_URL}
+                  {...EXTERNAL_LINK_PROPS}
+                  className="hidden items-center gap-1 rounded-full border border-[#fcf6ea]/20 px-3.5 py-2 text-[11px] font-semibold text-[#fcf6ea]/85 transition-colors hover:border-accent hover:bg-accent hover:text-[#fcf6ea] md:inline-flex"
+                >
+                  Become a Sponsor
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
                 <button
                   type="button"
                   onClick={() => stepCluster(-1)}
@@ -457,82 +532,61 @@ export function GalleryArchive() {
               </div>
             </div>
 
-            {/* Vertically Stacked 3x2 Cluster Showcases (Scroll smoothly cluster -> cluster) */}
-            <div className="mx-auto max-w-[1440px] space-y-16 p-3 pb-24 sm:space-y-24 sm:p-6">
-              {filteredClusters.map((cluster, cIdx) => (
-                <article
-                  key={cluster.id}
+            {/* Infinite Vertical Loop of Pure 3x2 Photo Grids Divided Only by Clean Dark Space */}
+            <div className="mx-auto max-w-[1440px] px-3 pt-10 sm:px-6 sm:pt-16">
+              {Array.from({ length: cycleCount }).map((_, cycleIdx) => (
+                <div
+                  key={cycleIdx}
                   ref={(el) => {
-                    clusterSectionRefs.current[cluster.id] = el;
+                    cycleGroupRefs.current[cycleIdx] = el;
                   }}
-                  data-cluster-id={cluster.id}
-                  className="scroll-mt-20 border-b border-[#fcf6ea]/10 pb-14 last:border-b-0 sm:pb-20"
+                  className="flex flex-col gap-32 pb-32 sm:gap-44 sm:pb-44"
                 >
-                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 px-1">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight">
-                      Cluster 0{cIdx + 1} · {cluster.category} · {cluster.year}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#fcf6ea]/45">
-                      Scroll For Next Grid
-                    </span>
-                  </div>
-
-                  {/* Overhead 3x2 Gap-Tight Mosaic + Floating Tag Pill */}
-                  <div className="relative grid gap-2 sm:gap-3 md:grid-cols-3">
-                    {cluster.frames.map((frame, fIdx) => (
-                      <button
-                        key={fIdx}
-                        type="button"
-                        onClick={() => setSingleFrame({ cluster, frameIdx: fIdx })}
-                        data-cursor="view"
-                        className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#10131e] text-left"
+                  {filteredClusters.map((cluster) => {
+                    const itemKey = `${cycleIdx}-${cluster.id}`;
+                    return (
+                      <section
+                        key={itemKey}
+                        ref={(el) => {
+                          clusterItemRefs.current[itemKey] = el;
+                        }}
+                        aria-label={cluster.title}
+                        className="relative"
                       >
-                        <Image
-                          src={frame.src}
-                          alt={frame.label}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#07080d]/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                        <span className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#fcf6ea] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                          0{fIdx + 1} · {frame.label}
-                        </span>
-                      </button>
-                    ))}
+                        <div className="relative grid gap-2 sm:gap-3 md:grid-cols-3">
+                          {cluster.frames.map((frame, fIdx) => (
+                            <button
+                              key={fIdx}
+                              type="button"
+                              onClick={() => setSingleFrame({ cluster, frameIdx: fIdx })}
+                              data-cursor="view"
+                              className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#10131e] text-left"
+                            >
+                              <Image
+                                src={frame.src}
+                                alt={frame.label}
+                                fill
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#07080d]/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                              <span className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#fcf6ea] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                                0{fIdx + 1} · {frame.label}
+                              </span>
+                            </button>
+                          ))}
 
-                    {/* Floating Center Intersection Glass Tag Pill */}
-                    <div className="pointer-events-none hidden md:flex md:absolute md:left-1/2 md:top-1/2 md:z-20 md:-translate-x-1/2 md:-translate-y-1/2">
-                      <span className="rounded-full border border-[#fcf6ea]/25 bg-[#090b12]/90 px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#fcf6ea] shadow-[0_14px_38px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-                        + {cluster.tags.join("  •  ")} +
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Cluster Story Summary Footer + Quick Sponsor CTA */}
-                  <div className="mt-6 flex flex-col justify-between gap-6 rounded-3xl border border-[#fcf6ea]/15 bg-[#0d1019] p-6 sm:flex-row sm:items-center sm:p-8">
-                    <div className="space-y-1.5">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
-                        Edition {cluster.year} · {cluster.category}
-                      </span>
-                      <h2 className="font-display text-3xl font-bold tracking-tight">
-                        {cluster.title}
-                      </h2>
-                      <p className="max-w-2xl text-sm leading-relaxed text-[#fcf6ea]/75">
-                        {cluster.summary}
-                      </p>
-                    </div>
-
-                    <a
-                      href={SPONSOR_FORM_URL}
-                      {...EXTERNAL_LINK_PROPS}
-                      className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-semibold text-[#fcf6ea] transition-colors hover:bg-highlight hover:text-[#07080d]"
-                    >
-                      Become a Sponsor
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </div>
-                </article>
+                          {/* Subtle Floating Intersection Tag Pill */}
+                          <div className="pointer-events-none hidden md:flex md:absolute md:left-1/2 md:top-1/2 md:z-20 md:-translate-x-1/2 md:-translate-y-1/2">
+                            <span className="rounded-full border border-[#fcf6ea]/25 bg-[#090b12]/90 px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#fcf6ea] shadow-[0_14px_38px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+                              + {cluster.tags.join("  •  ")} +
+                            </span>
+                          </div>
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
               ))}
             </div>
 
