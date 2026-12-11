@@ -9,7 +9,7 @@ import { CountdownTimer } from "@/components/hero/CountdownTimer";
 import { useMotionSystem } from "@/components/motion/MotionProvider";
 import { useSkin } from "@/components/skins/SkinProvider";
 import { Button } from "@/components/ui/Button";
-import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
+import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { useDeviceCapabilities } from "@/lib/motion";
 
 const UniverseScene = dynamic(
@@ -161,8 +161,7 @@ export function HomeHero() {
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="flex flex-wrap items-center gap-3 lg:col-span-7">
               <Button
-                href={SPONSOR_FORM_URL}
-                external
+                href={SPONSORS_PATH}
                 variant="primary"
                 size="lg"
                 magnetic

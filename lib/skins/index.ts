@@ -25,7 +25,7 @@ export const THEME_SKIN_LIST: ThemeSkin[] = [
 ];
 
 export function isValidSkinId(value?: string | null): value is ThemeSkinId {
-  return Boolean(value && value in THEME_SKINS);
+  return Boolean(value && Object.prototype.hasOwnProperty.call(THEME_SKINS, value));
 }
 
 export function getSkinById(id?: string | null): ThemeSkin {

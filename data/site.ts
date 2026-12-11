@@ -1,10 +1,5 @@
 import { ENV } from "@/lib/env";
-import type { ThemeSkinId } from "@/lib/skins/contract";
-
-// One-line skin selector (overrideable via NEXT_PUBLIC_THEME_PRESET in env)
-export const ACTIVE_SKIN_ID: ThemeSkinId = ENV.themePreset;
-
-// Single source of truth for all "Become a Sponsor" CTAs across the site
+export const SPONSORS_PATH = "/sponsors";
 export const SPONSOR_FORM_URL = ENV.sponsorFormUrl;
 
 export const MCKVIE_MAPS_URL =
@@ -31,7 +26,6 @@ export interface SocialLink {
 export const SITE_CONFIG = {
   name: "UTOPIA 2027",
   shortMark: "U'27",
-  activeSkinId: ACTIVE_SKIN_ID,
   edition: "2027 Edition",
   tagline: "A celebration of culture, art and expression",
   description:

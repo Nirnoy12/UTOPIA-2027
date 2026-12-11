@@ -5,8 +5,8 @@ Use this checklist when locking the winning 2027 theme, official competition log
 ---
 
 ## 1. Lock the Winning `ThemeSkin`
-- [ ] Review all 5 shortlist themes in [theme-briefs.md](file:///c:/Users/nirno/Codes/utopia-2027/docs/theme-briefs.md) using the dev HUD (`NEXT_PUBLIC_ENABLE_THEME_SWITCHER=true` and `?skin=tradition-meets-tomorrow|beyond-the-ordinary|echoes-of-euphoria|retro-reimagined|a-symphony-of-dreams`).
-- [ ] Change `NEXT_PUBLIC_THEME_PRESET` in `.env.local` + Vercel Project Settings (or `ACTIVE_SKIN_ID` in [data/site.ts](file:///c:/Users/nirno/Codes/utopia-2027/data/site.ts)) — this one-line change swaps palette, fonts, SVG motifs, hero artwork, motion rhythm, BeatClock BPM, and playable instrument skin.
+- [ ] Review the five themes in [theme-briefs.md](theme-briefs.md) by setting `THEME_PRESET` locally and rebuilding.
+- [ ] Set `THEME_PRESET` in the Vercel build environment to publish the selected palette, fonts, motifs, artwork, and motion settings.
 - [ ] Tune copy tokens (`tagline`, `heroEyebrow`, `subheadline`, `marqueeLine`, `sectionIntros`) inside the chosen skin file (`/lib/skins/*.ts`) and fallback defaults in [data/site.ts](file:///c:/Users/nirno/Codes/utopia-2027/data/site.ts).
 
 ## 2. Swap In the Competition-Winning Logo (`< 30 Minutes`)
@@ -32,6 +32,6 @@ Use this checklist when locking the winning 2027 theme, official competition log
 - [ ] [contact.ts](file:///c:/Users/nirno/Codes/utopia-2027/data/contact.ts): Real coordinator emails/numbers and replace venue map placeholder with confirmed coordinates/embed.
 
 ## 5. Production Guardrails Before Launch
-- [ ] Confirm `NEXT_PUBLIC_ENABLE_THEME_SWITCHER=false` in Vercel Production.
+- [ ] Confirm the intended `THEME_PRESET` in the Vercel production build environment.
 - [ ] Optionally enable `@vercel/analytics` & `@vercel/speed-insights` and set `NEXT_PUBLIC_ENABLE_ANALYTICS=true`.
 - [ ] Verify `/dev/design-qa` and `?motion=debug` remain disabled/inactive in production.

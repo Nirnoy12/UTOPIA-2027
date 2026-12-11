@@ -8,9 +8,9 @@ import { AboutActs } from "@/components/sections/AboutActs";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
+import { SITE_CONFIG } from "@/data/site";
 import { MOTION_TOKENS, splitReveal, useDeviceCapabilities } from "@/lib/motion";
-import { cn, EXTERNAL_LINK_PROPS, getExternalLinkProps } from "@/lib/utils";
+import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 const HERO_SLIDES = [
   {
@@ -644,13 +644,6 @@ export function AboutExperience() {
                   Discover sponsorship tiers
                 </TransitionLink>
 
-                <a
-                  href={SPONSOR_FORM_URL}
-                  {...getExternalLinkProps(SPONSOR_FORM_URL)}
-                  className="rounded-full bg-[#F5F4F0] px-5 py-2 text-xs font-semibold text-[#0B0B0C] transition-colors hover:bg-highlight"
-                >
-                  Become a Sponsor
-                </a>
               </div>
             </div>
           </div>

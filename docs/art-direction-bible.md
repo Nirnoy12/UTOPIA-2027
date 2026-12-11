@@ -119,7 +119,7 @@ Photography and illustrated placeholders never drop raw onto paper. Every visual
 
 ## 9. Theme Skin System (Theme-Proof Shortlist Architecture & Logo Slot)
 
-Because the 2027 festival theme (5 shortlisted candidates) and official competition logo are still pending, all theme-specific visual, sonic, typographic, motif, and copy decisions live strictly inside **typed Skin modules** (`/lib/skins/*.ts`). Pages, routes, UI primitives, and `/data` structures remain 100% theme-neutral. Switching active themes for launch or dev preview is a **one-line config change** (`ACTIVE_SKIN_ID` in `data/site.ts`, with `?skin=` / dev switcher panel when `NEXT_PUBLIC_ENABLE_THEME_SWITCHER=true`).
+Because the 2027 festival theme (5 shortlisted candidates) and official competition logo are still pending, all theme-specific visual, sonic, typographic, motif, and copy decisions live strictly inside **typed Skin modules** (`/lib/skins/*.ts`). Pages, routes, UI primitives, and `/data` structures remain 100% theme-neutral. Switching active themes for launch or dev preview is a **one-line config change** (`THEME_PRESET` in the server build environment).
 
 ### A. Typed `ThemeSkin` Contract (`/lib/skins/contract.ts`)
 

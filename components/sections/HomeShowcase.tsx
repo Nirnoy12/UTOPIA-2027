@@ -13,8 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { EVENTS_DATA } from "@/data/events";
 import { SCHEDULE_SLOTS } from "@/data/schedule";
-import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
-import { PAST_SPONSORS } from "@/data/sponsors";
+import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { useDeviceCapabilities } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -371,8 +370,7 @@ export function HomeShowcase() {
           {/* Primary Sponsor Action Dock */}
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
             <Button
-              href={SPONSOR_FORM_URL}
-              external
+              href={SPONSORS_PATH}
               variant="primary"
               size="lg"
               magnetic
@@ -383,37 +381,16 @@ export function HomeShowcase() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>
             <Button
-              href="/sponsors"
+              href="/sponsors#event-sponsorship"
               variant="outline"
               size="lg"
               className="!rounded-full !border-[#fcf6ea]/25 !bg-[#fcf6ea]/5 !text-[#fcf6ea] backdrop-blur-md hover:!border-highlight hover:!text-highlight"
             >
-              Inspect Tiers & Placement Lab
+              Explore Event Sponsorship
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
 
-          {/* Past Partners Ledger */}
-          <div className="mt-14 border-t border-[#fcf6ea]/15 pt-8">
-            <p className="text-center font-mono text-[10px] uppercase tracking-[0.22em] text-[#fcf6ea]/55">
-              Festival Partner Coalitions
-            </p>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {PAST_SPONSORS.map((partner) => (
-                <div
-                  key={partner.id}
-                  className="flex flex-col items-center justify-center rounded-xl border border-[#fcf6ea]/15 bg-[#0d111d]/60 px-3 py-4 text-center"
-                >
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-highlight">
-                    {partner.tierLabel}
-                  </span>
-                  <span className="mt-1 text-xs font-semibold text-[#fcf6ea]">
-                    {partner.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
     </div>

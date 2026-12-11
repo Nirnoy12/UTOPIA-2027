@@ -7,9 +7,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useMotionSystem } from "@/components/motion/MotionProvider";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
+import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { MOTION_TOKENS, useBeatClock } from "@/lib/motion";
-import { cn, getExternalLinkProps } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const LIGHT_TOP_ROUTES = ["/events", "/team", "/contact", "/dev"];
 
@@ -89,7 +89,7 @@ export function Navbar() {
             : "bg-[#07080d]/78"
       )}
     >
-      <div className="mx-auto flex h-[var(--nav-height)] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-[var(--nav-height)] max-w-[1440px] items-center justify-between gap-3 px-4 max-[359px]:gap-2 max-[359px]:px-3 sm:px-8 lg:px-10">
         {/* Left Wordmark — always high contrast */}
         <TransitionLink
           href="/"
@@ -141,7 +141,7 @@ export function Navbar() {
         </nav>
 
         {/* Right Action Cluster (Sound + Persistent Sponsor CTA, ZERO hamburger button) */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 max-[359px]:gap-1.5">
           <button
             type="button"
             onClick={() => void toggleSound()}
@@ -150,7 +150,7 @@ export function Navbar() {
               soundEnabled ? "Sound On, click to mute audio" : "Sound Off, click to enable audio"
             }
             className={cn(
-              "inline-flex h-9 items-center gap-2 rounded-full border px-3 text-[11px] font-medium transition-all sm:px-3.5",
+              "inline-flex h-9 items-center gap-2 rounded-full border px-3 text-[11px] font-medium transition-all max-[359px]:px-2.5 sm:px-3.5",
               soundEnabled
                 ? "border-highlight/60 bg-[#0B0B0C]/90 text-highlight"
                 : useLightTopBar
@@ -168,12 +168,11 @@ export function Navbar() {
             </span>
           </button>
 
-          <a
-            href={SPONSOR_FORM_URL}
-            {...getExternalLinkProps(SPONSOR_FORM_URL)}
+          <TransitionLink
+            href={SPONSORS_PATH}
             data-cursor="magnetic"
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-all duration-fast active:scale-95 sm:h-10 sm:px-5",
+              "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-all duration-fast active:scale-95 max-[359px]:px-2.5 sm:h-10 sm:px-5",
               useLightTopBar
                 ? "bg-[#141414] text-[#F5F4F0] hover:bg-accent"
                 : "bg-[#F5F4F0] text-[#0B0B0C] hover:bg-highlight"
@@ -182,7 +181,7 @@ export function Navbar() {
             <span className="hidden sm:inline">Become a Sponsor</span>
             <span className="sm:hidden">Sponsor</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          </TransitionLink>
         </div>
       </div>
 

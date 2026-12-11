@@ -3,11 +3,9 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { useSkin } from "@/components/skins/SkinProvider";
-import { SPONSOR_FORM_URL } from "@/data/site";
+import { SPONSORS_PATH } from "@/data/site";
 
 export function SponsorBanner() {
-  const { skin } = useSkin();
 
   return (
     <section className="relative overflow-hidden border-t border-[#fcf6ea]/15 bg-[#070910] py-20 text-[#fcf6ea]">
@@ -33,14 +31,13 @@ export function SponsorBanner() {
               Put your brand on the waterfront stage.
             </h2>
             <p className="text-sm leading-relaxed text-[#fcf6ea]/80 sm:text-base">
-              {skin.copy.sectionIntros.sponsors} Claim title naming, LED loops, courtyard arches, or custom experience booths before inventory locks.
+              Explore festival sponsorship packages and partnerships for individual events.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Button
-              href={SPONSOR_FORM_URL}
-              external
+              href={SPONSORS_PATH}
               variant="primary"
               size="lg"
               magnetic

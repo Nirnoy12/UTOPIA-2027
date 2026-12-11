@@ -1,7 +1,7 @@
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { SPONSOR_FORM_URL } from "@/data/site";
+import { SPONSORS_PATH } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 interface TBAProps {
@@ -39,7 +39,7 @@ export function TBA({
         </div>
 
         {showSponsorCta && (
-          <Button href={SPONSOR_FORM_URL} external variant="outline" size="sm" className="shrink-0">
+          <Button href={SPONSORS_PATH} variant="outline" size="sm" className="shrink-0">
             Become a Sponsor
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>

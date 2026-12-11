@@ -65,7 +65,7 @@ Once the winning designer supplies the primary hex code(s), derive the final pro
 
 - [ ] **01 · Drop Assets (3 min):** Save `logo-color.svg`, `logo-mono-ink.svg`, `logo-mono-light.svg`, `mark-color.svg`, `mark-mono.svg`, and `icon-512.png` into `/public/brand/`.
 - [ ] **02 · Flip Registry Flag (2 min):** Open `data/brand.ts`, set `isFinalLogo: true`, verify `width`/`height`/`alt` proportions, and update `aspectRatio`.
-- [ ] **03 · Derive Skin Tokens (8 min):** Pick the matching shortlist skin in `/lib/skins/` (or create `final-2027.ts`), paste derived 3-color HSL tokens (`canvas`, `ink`, `accent` + grain opacity), and set `ACTIVE_SKIN_ID` in `data/site.ts`.
+- [ ] **03 · Derive Skin Tokens (8 min):** Pick the matching shortlist skin in `/lib/skins/` (or create `final-2027.ts`), paste derived 3-color HSL tokens (`canvas`, `ink`, `accent` + grain opacity), and set `THEME_PRESET` in the server build environment.
 - [ ] **04 · Sync Favicon & OG (5 min):** Replace `app/icon.svg` with `mark-color.svg` (or `icon-512.png`), check `app/opengraph-image.tsx` embeds `<Logo />` assets cleanly, and set `viewport.themeColor` in `app/layout.tsx`.
 - [ ] **05 · Remove Placeholder Copy Badges (2 min):** Update `SITE_CONFIG.themeName` and `SITE_CONFIG.themeStatus` in `data/site.ts` from `"Theme Announcing Soon"` to the winning title.
-- [ ] **06 · QA & Build Verification (10 min):** Run `npm run lint && npm run build`, inspect `/dev/design-qa` (`NEXT_PUBLIC_ENABLE_THEME_SWITCHER=true`) for contrast/clear-space, test Navbar/Preloader/Hero/Footer/OG card at `390×844` and `1440×900`, then reset `NEXT_PUBLIC_ENABLE_THEME_SWITCHER=false` for production deploy.
+- [ ] **06 · QA & Build Verification (10 min):** Run `npm run lint && npm run build`, inspect `/dev/design-qa` for contrast/clear-space, test Navbar/Preloader/Hero/Footer/OG card at `390×844` and `1440×900`.

@@ -1,6 +1,6 @@
 # UTOPIA 2027 — Design Direction & Swappable Presets
 
-Documents the visual identity pairing across all three light/warm festival presets. All presets derive colors via HSL variables in `app/globals.css` so the team can preview via the dev switcher (`NEXT_PUBLIC_ENABLE_THEME_SWITCHER=true`) or swap presets in one line when the 2027 theme locks.
+Documents the visual identity pairing across all three light/warm festival presets. All presets derive colors via HSL variables in `app/globals.css` so the team can change `THEME_PRESET` in the server build environment and rebuild.
 
 ---
 

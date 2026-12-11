@@ -1,74 +1,21 @@
 "use client";
 
-import {
-  createContext,
-  ReactNode,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
-import { ACTIVE_SKIN_ID } from "@/data/site";
-import { ENV } from "@/lib/env";
+import { createContext, type ReactNode, useContext, useEffect, useMemo } from "react";
 import { applySkinToDocument, getSkinById } from "@/lib/skins";
-import { ThemeSkin, ThemeSkinId } from "@/lib/skins/contract";
+import type { ThemeSkinId } from "@/lib/skins/contract";
 
-interface SkinContextValue {
-  skin: ThemeSkin;
-  skinId: ThemeSkinId;
-  setSkinId: (next: ThemeSkinId) => void;
-}
-
-const initialSkin = getSkinById(ACTIVE_SKIN_ID);
-
-const SkinContext = createContext<SkinContextValue>({
-  skin: initialSkin,
-  skinId: initialSkin.id,
-  setSkinId: () => {},
-});
+const SkinContext = createContext({ skin: getSkinById() });
 
 export function useSkin() {
   return useContext(SkinContext);
 }
 
-export function SkinProvider({ children }: { children: ReactNode }) {
-  const [skinId, setSkinIdState] = useState<ThemeSkinId>(initialSkin.id);
-
-  const skin = useMemo(() => getSkinById(skinId), [skinId]);
-
-  const setSkinId = useCallback((next: ThemeSkinId) => {
-    setSkinIdState(next);
-  }, []);
+export function SkinProvider({ children, skinId }: { children: ReactNode; skinId: ThemeSkinId }) {
+  const value = useMemo(() => ({ skin: getSkinById(skinId) }), [skinId]);
 
   useEffect(() => {
-    applySkinToDocument(skin);
-  }, [skin]);
-
-  useEffect(() => {
-    if (!ENV.enableThemeSwitcher) return;
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const querySkin = params.get("skin");
-      if (querySkin) {
-        const matched = getSkinById(querySkin);
-        if (matched.id === querySkin) {
-          setSkinIdState(matched.id);
-        }
-      }
-    } catch {
-      // Ignore invalid URL query parsing
-    }
-  }, []);
-
-  const value = useMemo(
-    () => ({
-      skin,
-      skinId: skin.id,
-      setSkinId,
-    }),
-    [skin, setSkinId]
-  );
+    applySkinToDocument(value.skin);
+  }, [value]);
 
   return <SkinContext.Provider value={value}>{children}</SkinContext.Provider>;
 }

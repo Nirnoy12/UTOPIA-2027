@@ -1,13 +1,12 @@
 import { ImageResponse } from "next/og";
 import { BRAND_ASSETS } from "@/data/brand";
-import { ACTIVE_SKIN_ID } from "@/data/site";
-import { getSkinById } from "@/lib/skins";
+import { activeSkin } from "@/lib/skins/config";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function EventsOGImage() {
-  const skin = getSkinById(ACTIVE_SKIN_ID);
+  const skin = activeSkin;
   const bg = skin.palette.canvas.themeColorHex;
   const ink = `hsl(${skin.palette.ink.h}, ${skin.palette.ink.s}%, ${skin.palette.ink.l}%)`;
   const accent = `hsl(${skin.palette.accent.h}, ${skin.palette.accent.s}%, ${skin.palette.accent.l}%)`;

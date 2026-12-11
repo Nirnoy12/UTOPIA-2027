@@ -2,8 +2,8 @@
 
 import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
 import { TransitionLink } from "@/components/ui/TransitionLink";
-import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
-import { EXTERNAL_LINK_PROPS, getExternalLinkProps } from "@/lib/utils";
+import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
+import { EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 const EXPLORE_LINKS = [
   { label: "About Us", href: "/about" },
@@ -54,15 +54,14 @@ export function Footer() {
               An idea, a partnership?{" "}
               <span className="text-[#F5F4F0]/70">Let&apos;s talk about it!</span>
             </p>
-            <a
-              href={SPONSOR_FORM_URL}
-              {...getExternalLinkProps(SPONSOR_FORM_URL)}
+            <TransitionLink
+              href={SPONSORS_PATH}
               aria-label="Become a Sponsor"
               data-cursor="magnetic"
               className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F5F4F0] text-[#0B0B0C] transition-transform duration-300 hover:scale-105 hover:bg-highlight"
             >
               <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-            </a>
+            </TransitionLink>
           </div>
         </div>
 

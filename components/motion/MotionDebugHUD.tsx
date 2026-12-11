@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { Activity, Pause, Play, SlidersHorizontal, X } from "lucide-react";
 import { MotionLayersState, useMotionSystem } from "@/components/motion/MotionProvider";
 import { useSkin } from "@/components/skins/SkinProvider";
-import { ENV } from "@/lib/env";
 import { beatClock, NAMED_EASINGS, useBeatClock } from "@/lib/motion";
 
 const LAYER_LABELS: Array<{ key: keyof MotionLayersState; label: string }> = [
@@ -22,8 +21,7 @@ export function MotionDebugHUD() {
   const debugQuery = searchParams.get("motion") === "debug";
   const allowed =
     process.env.NODE_ENV !== "production" ||
-    process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" ||
-    ENV.enableThemeSwitcher;
+    process.env.NEXT_PUBLIC_VERCEL_ENV === "preview";
 
   const { skin } = useSkin();
   const { layers, toggleLayer, soundEnabled, toggleSound } = useMotionSystem();

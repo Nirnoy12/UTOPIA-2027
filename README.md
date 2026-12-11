@@ -57,7 +57,7 @@ npm run dev
 5. Push your branch and open a Pull Request targeting `main` so Vercel generates an automatic Preview URL for phone & desktop review.
 
 ### 4. Local Dev Tools (Automatically Hidden in Production)
-- **Theme Skin Switcher (`NEXT_PUBLIC_ENABLE_THEME_SWITCHER=true`):** Preview all 5 shortlisted festival themes live from the floating bottom-right HUD pill or by appending `?skin=<id>`:
+- **Theme presets:** Choose one of the following values for the server build variable `THEME_PRESET` and rebuild. Visitors see the configured theme:
   - `tradition-meets-tomorrow` *(Default — Heritage Modern + generative Tomorrow layer, `Fraunces` + `Figtree`)*
   - `beyond-the-ordinary` *(`Syne` + `Plus Jakarta Sans`)*
   - `echoes-of-euphoria` *(`Bricolage Grotesque` + `DM Sans`)*
@@ -89,13 +89,13 @@ npm run dev
 │   └── ui/                       # Button, Card, Badge, Tabs, Modal, TBA, ImageWithText
 ├── data/
 │   ├── brand.ts                  # BRAND_ASSETS logo swap flag & /public/brand/ asset paths
-│   ├── site.ts                   # ACTIVE_SKIN_ID, SPONSOR_FORM_URL, date/venue, placeholder stats
+│   ├── site.ts                   # Site routes, date and venue
 │   └── ...content.ts             # sponsors.ts, events.ts, schedule.ts, gallery.ts, team.ts, contact.ts
 ├── docs/                         # art-direction-bible, theme-briefs, logo-integration, motion-treatment, storyboard, wow-audit
 ├── lib/
-│   ├── skins/                    # contract.ts, fonts.ts, motifs.tsx, 5 ThemeSkin files, index.ts
+│   ├── skins/                    # config.ts, fonts, motifs and 5 theme presets
 │   ├── motion/                   # easings.ts, beatClock.ts, primitives.ts, capabilities.ts, audioEngine.ts
-│   └── env.ts                    # Environment config & ThemeSkinId normalization
+│   └── env.ts                    # Shared site environment config
 └── public/
     ├── brand/                    # Drop competition-winning SVGs here (see /docs/logo-integration.md)
     ├── docs/                     # Placeholder sponsor brochure PDF
@@ -106,9 +106,9 @@ npm run dev
 
 ## Changing Skins, Sponsor URL & Winning Logo
 
-- **Switch Active Theme Skin (1-Line Change):** Set `NEXT_PUBLIC_THEME_PRESET=<skin-id>` in `.env.local` / Vercel **or** update `ACTIVE_SKIN_ID` in [data/site.ts](file:///c:/Users/nirno/Codes/utopia-2027/data/site.ts). Read [docs/theme-briefs.md](file:///c:/Users/nirno/Codes/utopia-2027/docs/theme-briefs.md) and [docs/todo-when-theme-decided.md](file:///c:/Users/nirno/Codes/utopia-2027/docs/todo-when-theme-decided.md).
+- **Set the active theme:** Set `THEME_PRESET=<skin-id>` in `.env.local` or the Vercel build environment. The default is Tradition Meets Tomorrow. See [the theme briefs](docs/theme-briefs.md) and [launch checklist](docs/todo-when-theme-decided.md).
 - **Swap in Winning Competition Logo (`< 30 min`):** Follow [docs/logo-integration.md](file:///c:/Users/nirno/Codes/utopia-2027/docs/logo-integration.md) — drop exported SVGs into `/public/brand/`, flip `isFinalLogo: true` in [data/brand.ts](file:///c:/Users/nirno/Codes/utopia-2027/data/brand.ts), and sync derived HSL tokens.
-- **Change `SPONSOR_FORM_URL`:** Update `NEXT_PUBLIC_SPONSOR_FORM_URL` in `.env.local` / Vercel (or default fallback in [lib/env.ts](file:///c:/Users/nirno/Codes/utopia-2027/lib/env.ts)). Every `"Become a Sponsor"` button across the site reads from `SPONSOR_FORM_URL` in [data/site.ts](file:///c:/Users/nirno/Codes/utopia-2027/data/site.ts).
+- **Update sponsorship:** Edit tiers, event opportunities and the submission form link in [data/sponsors.ts](data/sponsors.ts). The tier pages direct sponsors to the team for confirmation and link to the submission form.
 
 ---
 
@@ -118,8 +118,7 @@ npm run dev
 2. **Environment Variables (Production & Preview):**
    - `NEXT_PUBLIC_SITE_URL` → `https://utopia-2027.vercel.app` (or custom domain)
    - `NEXT_PUBLIC_SPONSOR_FORM_URL` → live Google Form URL
-   - `NEXT_PUBLIC_THEME_PRESET` → `tradition-meets-tomorrow` *(or winning shortlisted skin ID)*
-   - `NEXT_PUBLIC_ENABLE_THEME_SWITCHER` → `false`
+   - `THEME_PRESET` → `tradition-meets-tomorrow`
    - `NEXT_PUBLIC_ENABLE_ANALYTICS` → `false` *(flip `true` after enabling `@vercel/analytics` & `@vercel/speed-insights`)*
 3. **Preview Deployments:** Every push to a feature branch / PR (such as `feat/phase-2-skin-motion`) generates an isolated Vercel Preview URL for QA before merging to `main`.
 4. **Rollback:** Under **Deployments**, click `...` on a healthy build and select **Instant Rollback**.

@@ -262,13 +262,16 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     };
   }, [enableLenis]);
 
-  // Reset scroll when Next.js switches pathname, then capture live painted Page B for Slide('in')
+  // Set the destination scroll position before capturing the incoming page.
   useEffect(() => {
     if (pathname === routeArrivedRef.current) return;
     routeArrivedRef.current = pathname;
 
+    const hashTarget = document.getElementById(window.location.hash.slice(1));
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
+      lenisRef.current.scrollTo(hashTarget ?? 0, { immediate: true });
+    } else if (hashTarget) {
+      hashTarget.scrollIntoView({ block: "start", behavior: "instant" });
     } else {
       window.scrollTo({ top: 0, behavior: "auto" });
     }

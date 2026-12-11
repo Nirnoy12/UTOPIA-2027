@@ -9,16 +9,14 @@ import { MotionProvider, PageTransitionStage } from "@/components/motion/MotionP
 import { Preloader } from "@/components/motion/Preloader";
 import { ThemeRuntime } from "@/components/motion/ThemeRuntime";
 import { SkinProvider } from "@/components/skins/SkinProvider";
-import { ACTIVE_SKIN_ID, SITE_CONFIG } from "@/data/site";
+import { SITE_CONFIG } from "@/data/site";
 import { ENV } from "@/lib/env";
-import { getSkinById } from "@/lib/skins";
+import { activeSkin } from "@/lib/skins/config";
 import { SKIN_FONT_CLASSES } from "@/lib/skins/fonts";
 import "./globals.css";
 
-const defaultSkin = getSkinById(ACTIVE_SKIN_ID);
-
 export const viewport: Viewport = {
-  themeColor: defaultSkin.palette.canvas.themeColorHex,
+  themeColor: activeSkin.palette.canvas.themeColorHex,
   width: "device-width",
   initialScale: 1,
 };
@@ -75,8 +73,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme={defaultSkin.id}
-      data-skin={defaultSkin.id}
+      data-theme={activeSkin.id}
+      data-skin={activeSkin.id}
       className={SKIN_FONT_CLASSES}
     >
       <body className="relative min-h-screen bg-bg text-ink antialiased">
@@ -109,7 +107,7 @@ export default function RootLayout({
           </defs>
         </svg>
 
-        <SkinProvider>
+        <SkinProvider skinId={activeSkin.id}>
           <MotionProvider>
             <Suspense fallback={null}>
               <ThemeRuntime />
