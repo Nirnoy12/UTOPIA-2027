@@ -109,16 +109,16 @@ void main() {
           * (1.0 - smoothstep(threshLeave + 0.08, threshLeave + 0.44, wave));
   }
 
-  float envelope = smoothstep(0.0, 0.12, uProgress) * (1.0 - smoothstep(0.86, 1.0, uProgress));
+  // Zero-flash, low-luminance right-to-left feather envelope (fully dissolved to 0 before idle)
+  float envelope = smoothstep(0.0, 0.16, uProgress) * (1.0 - smoothstep(0.68, 0.94, uProgress));
   alpha *= envelope;
 
-  // Soft twilight dream mist palette (smoothly feathered pearl highlights + warm accent crest)
-  vec3 pearlGlow = mix(vec3(0.98, 0.95, 0.90), uHighlightColor, 0.25);
-  vec3 coolMist = mix(uShadowColor, mix(uShadowColor, uAccentColor, 0.38), smoothstep(0.3, 0.85, c0) * 0.55);
-  vec3 litCloud = mix(coolMist, pearlGlow, smoothstep(0.30, 0.92, ridge) * 0.58 + crest * 0.34);
-  litCloud += uAccentColor * crest * 0.24;
+  // Calm matte twilight-ink shading (strictly dark low-glare tones, zero bright flashes or strobes)
+  vec3 valleyInk = vec3(0.025, 0.030, 0.055);
+  vec3 ridgeSlate = mix(vec3(0.055, 0.065, 0.105), uAccentColor * 0.16, 0.35);
+  vec3 calmVeil = mix(valleyInk, ridgeSlate, clamp(c0 * 0.65 + ridge * 0.25 + crest * 0.15, 0.0, 1.0));
 
-  gl_FragColor = vec4(litCloud, clamp(alpha * 0.88, 0.0, 0.88));
+  gl_FragColor = vec4(calmVeil, clamp(alpha * 0.92, 0.0, 0.92));
 }
 `;
 

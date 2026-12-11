@@ -105,33 +105,25 @@ export function PageTransitionStage({ children }: { children: ReactNode }) {
     setStageStep("idle");
   }, [mistPhase, prefersReducedMotion, tier]);
 
-  // Keep zero transform/filter when idle so fixed & sticky canvases behave natively;
-  // swipe gently right-to-left on navigation without abrupt blur shocks.
+  // Keep zero transform when idle so fixed & sticky canvases behave natively;
+  // keep opacity: 1 at all times so light <body> cream never flashes behind dark pages.
   const style: React.CSSProperties | undefined = (() => {
     if (stageStep === "idle") return undefined;
     if (stageStep === "out") {
       return {
-        transform: "translate3d(-32px, 0, 0) scale(0.99)",
-        filter: "blur(3px)",
-        opacity: 0.45,
-        transition:
-          "transform 420ms cubic-bezier(0.32, 0, 0.67, 0.9), filter 420ms ease, opacity 380ms ease",
+        transform: "translate3d(-24px, 0, 0)",
+        transition: "transform 400ms cubic-bezier(0.32, 0, 0.67, 0.9)",
       };
     }
     if (stageStep === "in-start") {
       return {
-        transform: "translate3d(38px, 0, 0) scale(1.01)",
-        filter: "blur(4px)",
-        opacity: 0.48,
+        transform: "translate3d(28px, 0, 0)",
         transition: "none",
       };
     }
     return {
-      transform: "translate3d(0, 0, 0) scale(1)",
-      filter: "blur(0px)",
-      opacity: 1,
-      transition:
-        "transform 640ms cubic-bezier(0.22, 1, 0.36, 1), filter 580ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease-out",
+      transform: "translate3d(0, 0, 0)",
+      transition: "transform 580ms cubic-bezier(0.22, 1, 0.36, 1)",
     };
   })();
 
@@ -140,7 +132,7 @@ export function PageTransitionStage({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div style={{ overflowX: "clip" }}>
+    <div style={{ overflowX: "clip", backgroundColor: "#07090f" }}>
       <div style={style}>{children}</div>
     </div>
   );
