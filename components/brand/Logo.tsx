@@ -34,15 +34,15 @@ export function Logo({
   const isAccentSurface = surface === "accent";
 
   const primaryTextColor = isInkSurface
-    ? "text-ink-inverted"
+    ? "text-[#F7F1E8]"
     : isAccentSurface
       ? "text-accent-ink"
       : "text-ink";
 
   const mutedTextColor = isInkSurface
-    ? "text-ink-inverted/80"
+    ? "text-[#F7F1E8]/75"
     : isAccentSurface
-      ? "text-accent-ink/85"
+      ? "text-accent-ink opacity-85"
       : "text-ink-muted";
 
   if (BRAND_ASSETS.isFinalLogo) {

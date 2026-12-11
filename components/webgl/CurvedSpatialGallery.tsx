@@ -8,10 +8,8 @@ interface CurvedSpatialGalleryProps {
   clusters: GalleryCluster[];
   scrollProgressRef: React.MutableRefObject<number>;
   onHoverCluster: (cluster: GalleryCluster | null) => void;
-  onDiveStart?: () => void;
   onSelectCluster: (cluster: GalleryCluster) => void;
-  coordXRef: React.RefObject<HTMLSpanElement | null>;
-  coordZRef: React.RefObject<HTMLSpanElement | null>;
+  isOpen?: boolean;
 }
 
 const CELL_W = 8.4;
@@ -36,10 +34,8 @@ export function CurvedSpatialGallery({
   clusters,
   scrollProgressRef,
   onHoverCluster,
-  onDiveStart,
   onSelectCluster,
-  coordXRef,
-  coordZRef,
+  isOpen = false,
 }: CurvedSpatialGalleryProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const clustersRef = useRef(clusters);
@@ -47,10 +43,10 @@ export function CurvedSpatialGallery({
 
   const hoverCbRef = useRef(onHoverCluster);
   hoverCbRef.current = onHoverCluster;
-  const diveStartCbRef = useRef(onDiveStart);
-  diveStartCbRef.current = onDiveStart;
   const selectCbRef = useRef(onSelectCluster);
   selectCbRef.current = onSelectCluster;
+  const isOpenRef = useRef(isOpen);
+  isOpenRef.current = isOpen;
 
   useEffect(() => {
     const host = hostRef.current;
@@ -219,7 +215,7 @@ export function CurvedSpatialGallery({
     let dragDistance = 0;
     let hoveredSlotIdx: number | null = null;
     let lastReportedClusterId: string | null = null;
-    let diveTarget: { slotIdx: number; cluster: GalleryCluster; progress: number } | null = null;
+    let diveTarget: { slotIdx: number; progress: number } | null = null;
 
     const onPointerDown = (e: PointerEvent) => {
       if (diveTarget) return;
@@ -251,7 +247,7 @@ export function CurvedSpatialGallery({
       isDragging = false;
       host.style.cursor = hoveredSlotIdx !== null ? "pointer" : "grab";
 
-      if (dragDistance < 8 && !diveTarget) {
+      if (dragDistance < 8 && !diveTarget && !isOpenRef.current) {
         raycaster.setFromCamera(pointerNdc, camera);
         const hits = raycaster.intersectObjects(hitTargets, false);
         if (hits.length > 0) {
@@ -260,8 +256,8 @@ export function CurvedSpatialGallery({
           if (slot && slot.clusterIndex >= 0) {
             const c = clustersRef.current[slot.clusterIndex];
             if (c) {
-              diveTarget = { slotIdx: sIdx, cluster: c, progress: 0 };
-              diveStartCbRef.current?.();
+              diveTarget = { slotIdx: sIdx, progress: 0 };
+              selectCbRef.current(c);
             }
           }
         }
@@ -307,14 +303,6 @@ export function CurvedSpatialGallery({
       const fracZ = ((pan.z % CELL_D) + CELL_D) % CELL_D;
       gridLines.position.x = -fracX * 0.35;
       gridLines.position.z = -fracZ * 0.35;
-
-      // Update live telemetry HUD floats
-      if (coordXRef.current) {
-        coordXRef.current.textContent = (pan.x - 18.308716).toFixed(6);
-      }
-      if (coordZRef.current) {
-        coordZRef.current.textContent = (pan.z - 14.602815).toFixed(6);
-      }
 
       // Reposition & wrap every pooled cluster slot around current camera cell
       const baseCellX = Math.floor(pan.x / CELL_W);
@@ -369,7 +357,6 @@ export function CurvedSpatialGallery({
           host.style.cursor = "pointer";
 
           if (slot) {
-            // Compute 4 corner coordinates of glowing boundary outline on curved dome
             const hx = CELL_W * 0.45;
             const hz = CELL_D * 0.37;
             const sx = slot.group.position.x;
@@ -406,11 +393,21 @@ export function CurvedSpatialGallery({
         }
       }
 
-      // Smooth Velvety Camera Dive Swoop (~750ms) flattening overhead onto clicked 3x2 cluster
+      // Single continuous camera dive & settle when opening/closing a cluster
       if (diveTarget) {
-        diveTarget.progress = Math.min(1, diveTarget.progress + 0.022);
+        if (isOpenRef.current) {
+          diveTarget.progress = Math.min(1, diveTarget.progress + 0.032);
+        } else {
+          diveTarget.progress = Math.max(0, diveTarget.progress - 0.055);
+          if (diveTarget.progress <= 0) {
+            diveTarget = null;
+          }
+        }
+      }
+
+      if (diveTarget) {
         const t = diveTarget.progress;
-        const ease = 1 - Math.pow(1 - t, 3.6);
+        const ease = 1 - Math.pow(1 - t, 3.8);
         const slot = slots[diveTarget.slotIdx];
         const tx = slot ? slot.group.position.x : 0;
         const ty = slot ? slot.group.position.y : 0;
@@ -418,7 +415,7 @@ export function CurvedSpatialGallery({
 
         camera.position.set(
           baseCamPos.x + (tx - baseCamPos.x) * ease,
-          baseCamPos.y + (ty + 2.55 - baseCamPos.y) * ease,
+          baseCamPos.y + (ty + 2.75 - baseCamPos.y) * ease,
           baseCamPos.z + (tz + 0.25 - baseCamPos.z) * ease
         );
         lookTarget.set(
@@ -429,17 +426,7 @@ export function CurvedSpatialGallery({
         camera.lookAt(lookTarget);
 
         // Gently fade outer highlight while diving
-        hlMat.opacity = Math.max(0, 0.9 * (1 - t * 1.8));
-
-        if (diveTarget.progress >= 1) {
-          const picked = diveTarget.cluster;
-          diveTarget = null;
-          selectCbRef.current(picked);
-          window.setTimeout(() => {
-            camera.position.copy(baseCamPos);
-            camera.lookAt(0, -1.2, -3.5);
-          }, 180);
-        }
+        hlMat.opacity = Math.max(0, 0.9 * (1 - t * 2.2));
       } else {
         camera.position.copy(baseCamPos);
         camera.lookAt(0, -1.2, -3.5);
@@ -474,7 +461,7 @@ export function CurvedSpatialGallery({
         host.removeChild(renderer.domElement);
       }
     };
-  }, [clusters, scrollProgressRef, coordXRef, coordZRef]);
+  }, [clusters, scrollProgressRef]);
 
   return <div ref={hostRef} className="relative h-full w-full touch-none select-none" />;
 }

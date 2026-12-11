@@ -393,6 +393,15 @@ html[data-layer-grain="off"] .paper-grain-overlay {
   clip-path: inset(-0.22em 0);
 }
 
+/* Hide scrollbar cleanly on horizontal mobile navigation strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

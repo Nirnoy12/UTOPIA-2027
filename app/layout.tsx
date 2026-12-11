@@ -88,7 +88,6 @@ export default function RootLayout({
         {/* Subtle paper/canvas grain overlay driven by active skin opacity */}
         <div
           aria-hidden="true"
-          data-shatter-ignore="true"
           className="paper-grain-overlay pointer-events-none fixed inset-0 z-[95] mix-blend-multiply"
           style={{ opacity: "var(--grain-opacity, 0.045)" }}
         />
