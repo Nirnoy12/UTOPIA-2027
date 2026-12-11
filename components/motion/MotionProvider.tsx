@@ -15,13 +15,14 @@ import { MotionConfig } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { DreamMistTransition, MistPhase } from "@/components/motion/DreamMistTransition";
 import { useSkin } from "@/components/skins/SkinProvider";
 import {
   audioEngine,
   beatClock,
   useDeviceCapabilities,
 } from "@/lib/motion";
+
+export type MistPhase = "idle" | "entering" | "leaving";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -105,25 +106,33 @@ export function PageTransitionStage({ children }: { children: ReactNode }) {
     setStageStep("idle");
   }, [mistPhase, prefersReducedMotion, tier]);
 
-  // Keep zero transform when idle so fixed & sticky canvases behave natively;
-  // keep opacity: 1 at all times so light <body> cream never flashes behind dark pages.
+  // Smooth dreamy right-to-left blur + glide without any bright flash or white bleed-through.
+  // Keeps opacity high over dark charcoal backing (#07090f) and returns transform/filter to undefined when idle.
   const style: React.CSSProperties | undefined = (() => {
     if (stageStep === "idle") return undefined;
     if (stageStep === "out") {
       return {
-        transform: "translate3d(-24px, 0, 0)",
-        transition: "transform 400ms cubic-bezier(0.32, 0, 0.67, 0.9)",
+        transform: "translate3d(-34px, 0, 0) scale(0.992)",
+        filter: "blur(9px)",
+        opacity: 0.78,
+        transition:
+          "transform 360ms cubic-bezier(0.32, 0, 0.67, 0.9), filter 340ms ease, opacity 340ms ease",
       };
     }
     if (stageStep === "in-start") {
       return {
-        transform: "translate3d(28px, 0, 0)",
+        transform: "translate3d(40px, 0, 0) scale(1.008)",
+        filter: "blur(10px)",
+        opacity: 0.8,
         transition: "none",
       };
     }
     return {
-      transform: "translate3d(0, 0, 0)",
-      transition: "transform 580ms cubic-bezier(0.22, 1, 0.36, 1)",
+      transform: "translate3d(0, 0, 0) scale(1)",
+      filter: "blur(0px)",
+      opacity: 1,
+      transition:
+        "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), filter 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms ease-out",
     };
   })();
 
@@ -153,7 +162,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const [preloaderDone, setPreloaderDoneState] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [mistPhase, setMistPhase] = useState<MistPhase>("idle");
-  const [targetRoute, setTargetRoute] = useState<string>("/");
   const [layers, setLayers] = useState<MotionLayersState>(DEFAULT_LAYERS);
 
   const lenisRef = useRef<Lenis | null>(null);
@@ -351,10 +359,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
       if (safetyTimerRef.current) window.clearTimeout(safetyTimerRef.current);
 
-      setTargetRoute(href);
       setMistPhase("entering");
 
-      const coverDelay = tier === "desktop" ? 430 : 270;
+      const coverDelay = tier === "desktop" ? 310 : 210;
       pushTimerRef.current = window.setTimeout(() => {
         router.push(href);
         // Safety fallback in case route swap doesn't change pathname string cleanly
@@ -439,9 +446,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     <MotionConfig reducedMotion="user">
       <MotionContext.Provider value={contextValue}>
         {children}
-
-        {/* Ethereal WebGL Domain-Warped Cloud Mist Dissolve Between Pages */}
-        <DreamMistTransition phase={mistPhase} targetRoute={targetRoute} />
       </MotionContext.Provider>
     </MotionConfig>
   );
