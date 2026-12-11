@@ -6,7 +6,9 @@ import { GalleryCluster } from "@/data/gallery";
 
 interface CurvedSpatialGalleryProps {
   clusters: GalleryCluster[];
+  scrollProgressRef: React.MutableRefObject<number>;
   onHoverCluster: (cluster: GalleryCluster | null) => void;
+  onDiveStart?: () => void;
   onSelectCluster: (cluster: GalleryCluster) => void;
   coordXRef: React.RefObject<HTMLSpanElement | null>;
   coordZRef: React.RefObject<HTMLSpanElement | null>;
@@ -32,7 +34,9 @@ function domeSlopeZ(dz: number): number {
 
 export function CurvedSpatialGallery({
   clusters,
+  scrollProgressRef,
   onHoverCluster,
+  onDiveStart,
   onSelectCluster,
   coordXRef,
   coordZRef,
@@ -43,6 +47,8 @@ export function CurvedSpatialGallery({
 
   const hoverCbRef = useRef(onHoverCluster);
   hoverCbRef.current = onHoverCluster;
+  const diveStartCbRef = useRef(onDiveStart);
+  diveStartCbRef.current = onDiveStart;
   const selectCbRef = useRef(onSelectCluster);
   selectCbRef.current = onSelectCluster;
 
@@ -201,8 +207,10 @@ export function CurvedSpatialGallery({
       }
     }
 
-    // Panning + Zoom Dive Interaction State
-    const pan = { x: 0, z: 0, vx: 0, vz: 0 };
+    // Panning (drag + scroll-driven travel) + Smooth Zoom Dive State
+    const dragPan = { x: 0, z: 0, vx: 0, vz: 0 };
+    const pan = { x: 0, z: 0 };
+    let smoothScrollZ = scrollProgressRef.current * 42;
     const pointerNdc = new THREE.Vector2(99, 99);
     const raycaster = new THREE.Raycaster();
     let isDragging = false;
@@ -230,11 +238,10 @@ export function CurvedSpatialGallery({
         const dy = e.clientY - lastClient.y;
         lastClient = { x: e.clientX, y: e.clientY };
         dragDistance += Math.hypot(dx, dy);
-        // Natural tactile spatial drag + momentum velocity
-        pan.x -= dx * 0.022;
-        pan.z -= dy * 0.022;
-        pan.vx = -dx * 0.015;
-        pan.vz = -dy * 0.015;
+        dragPan.x -= dx * 0.02;
+        dragPan.z -= dy * 0.02;
+        dragPan.vx = -dx * 0.012;
+        dragPan.vz = -dy * 0.012;
       }
     };
 
@@ -253,17 +260,11 @@ export function CurvedSpatialGallery({
             const c = clustersRef.current[slot.clusterIndex];
             if (c) {
               diveTarget = { slotIdx: sIdx, cluster: c, progress: 0 };
+              diveStartCbRef.current?.();
             }
           }
         }
       }
-    };
-
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      if (diveTarget) return;
-      pan.vx += e.deltaX * 0.0022;
-      pan.vz += e.deltaY * 0.0026;
     };
 
     const onResize = () => {
@@ -279,7 +280,6 @@ export function CurvedSpatialGallery({
     host.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp);
-    host.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("resize", onResize);
 
     const lookTarget = new THREE.Vector3(0, -1.2, -3.5);
@@ -288,13 +288,18 @@ export function CurvedSpatialGallery({
     const animate = () => {
       if (disposed) return;
 
-      // Apply inertial friction + very subtle ambient forward cruise when idle
+      // Blend pointer drag inertia smoothly with long 520vh scroll progress
       if (!isDragging && !diveTarget) {
-        pan.x += pan.vx;
-        pan.z += pan.vz;
-        pan.vx *= 0.92;
-        pan.vz *= 0.92;
+        dragPan.x += dragPan.vx;
+        dragPan.z += dragPan.vz;
+        dragPan.vx *= 0.92;
+        dragPan.vz *= 0.92;
       }
+      const targetScrollZ = scrollProgressRef.current * 42;
+      smoothScrollZ += (targetScrollZ - smoothScrollZ) * 0.08;
+
+      pan.x = dragPan.x;
+      pan.z = dragPan.z - smoothScrollZ;
 
       // Keep curved grid lines subtly anchored to fractional cell pan offset
       const fracX = ((pan.x % CELL_W) + CELL_W) % CELL_W;
@@ -400,33 +405,39 @@ export function CurvedSpatialGallery({
         }
       }
 
-      // Smooth Camera Dive Swoop on click (00:09 - 00:10 effect)
+      // Smooth Velvety Camera Dive Swoop (~750ms) flattening overhead onto clicked 3x2 cluster
       if (diveTarget) {
-        diveTarget.progress = Math.min(1, diveTarget.progress + 0.048);
-        const ease = 1 - Math.pow(1 - diveTarget.progress, 3);
+        diveTarget.progress = Math.min(1, diveTarget.progress + 0.022);
+        const t = diveTarget.progress;
+        const ease = 1 - Math.pow(1 - t, 3.6);
         const slot = slots[diveTarget.slotIdx];
         const tx = slot ? slot.group.position.x : 0;
         const ty = slot ? slot.group.position.y : 0;
         const tz = slot ? slot.group.position.z : 0;
 
         camera.position.set(
-          tx * ease,
-          baseCamPos.y + (ty + 3.1 - baseCamPos.y) * ease,
-          baseCamPos.z + (tz + 0.9 - baseCamPos.z) * ease
+          baseCamPos.x + (tx - baseCamPos.x) * ease,
+          baseCamPos.y + (ty + 2.55 - baseCamPos.y) * ease,
+          baseCamPos.z + (tz + 0.25 - baseCamPos.z) * ease
         );
         lookTarget.set(
           tx * ease,
           -1.2 + (ty - -1.2) * ease,
-          -3.5 + (tz - -3.5) * ease
+          -3.5 + (tz - 0.02 - -3.5) * ease
         );
         camera.lookAt(lookTarget);
+
+        // Gently fade outer highlight while diving
+        hlMat.opacity = Math.max(0, 0.9 * (1 - t * 1.8));
 
         if (diveTarget.progress >= 1) {
           const picked = diveTarget.cluster;
           diveTarget = null;
-          camera.position.copy(baseCamPos);
-          camera.lookAt(0, -1.2, -3.5);
           selectCbRef.current(picked);
+          window.setTimeout(() => {
+            camera.position.copy(baseCamPos);
+            camera.lookAt(0, -1.2, -3.5);
+          }, 180);
         }
       } else {
         camera.position.copy(baseCamPos);
@@ -445,7 +456,6 @@ export function CurvedSpatialGallery({
       host.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
-      host.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
       gridGeom.dispose();
       gridMat.dispose();
@@ -463,7 +473,7 @@ export function CurvedSpatialGallery({
         host.removeChild(renderer.domElement);
       }
     };
-  }, [clusters, coordXRef, coordZRef]);
+  }, [clusters, scrollProgressRef, coordXRef, coordZRef]);
 
   return <div ref={hostRef} className="relative h-full w-full touch-none select-none" />;
 }
