@@ -15,6 +15,10 @@ import { MotionConfig } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import {
+  ShatterPageTransition,
+  ShatterTransitionRequest,
+} from "@/components/motion/ShatterPageTransition";
 import { useSkin } from "@/components/skins/SkinProvider";
 import {
   audioEngine,
@@ -78,73 +82,7 @@ const SESSION_PRELOADER_KEY = "utopia27_press_seen";
 const SESSION_SOUND_KEY = "utopia27_audio_optin";
 
 export function PageTransitionStage({ children }: { children: ReactNode }) {
-  const { mistPhase } = useMotionSystem();
-  const { prefersReducedMotion, tier } = useDeviceCapabilities();
-  const [stageStep, setStageStep] = useState<"idle" | "out" | "in-start" | "in-settle">("idle");
-
-  useEffect(() => {
-    if (prefersReducedMotion || tier === "reduced") {
-      setStageStep("idle");
-      return;
-    }
-
-    if (mistPhase === "entering") {
-      setStageStep("out");
-      return;
-    }
-
-    if (mistPhase === "leaving") {
-      setStageStep("in-start");
-      const raf = requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setStageStep("in-settle");
-        });
-      });
-      return () => cancelAnimationFrame(raf);
-    }
-
-    setStageStep("idle");
-  }, [mistPhase, prefersReducedMotion, tier]);
-
-  // Smooth dreamy right-to-left blur + glide without any bright flash or white bleed-through.
-  // Keeps opacity high over dark charcoal backing (#07090f) and returns transform/filter to undefined when idle.
-  const style: React.CSSProperties | undefined = (() => {
-    if (stageStep === "idle") return undefined;
-    if (stageStep === "out") {
-      return {
-        transform: "translate3d(-34px, 0, 0) scale(0.992)",
-        filter: "blur(9px)",
-        opacity: 0.78,
-        transition:
-          "transform 360ms cubic-bezier(0.32, 0, 0.67, 0.9), filter 340ms ease, opacity 340ms ease",
-      };
-    }
-    if (stageStep === "in-start") {
-      return {
-        transform: "translate3d(40px, 0, 0) scale(1.008)",
-        filter: "blur(10px)",
-        opacity: 0.8,
-        transition: "none",
-      };
-    }
-    return {
-      transform: "translate3d(0, 0, 0) scale(1)",
-      filter: "blur(0px)",
-      opacity: 1,
-      transition:
-        "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), filter 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms ease-out",
-    };
-  })();
-
-  if (stageStep === "idle") {
-    return <div>{children}</div>;
-  }
-
-  return (
-    <div style={{ overflowX: "clip", backgroundColor: "#07090f" }}>
-      <div style={style}>{children}</div>
-    </div>
-  );
+  return <>{children}</>;
 }
 
 export function MotionProvider({ children }: { children: ReactNode }) {
@@ -162,11 +100,18 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   const [preloaderDone, setPreloaderDoneState] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [mistPhase, setMistPhase] = useState<MistPhase>("idle");
+  const [shatterRequest, setShatterRequest] = useState<ShatterTransitionRequest>({
+    id: 0,
+    fromRoute: "/",
+    toRoute: "/",
+    active: false,
+  });
   const [layers, setLayers] = useState<MotionLayersState>(DEFAULT_LAYERS);
 
   const lenisRef = useRef<Lenis | null>(null);
   const pushTimerRef = useRef<number | null>(null);
   const safetyTimerRef = useRef<number | null>(null);
+  const clearTimerRef = useRef<number | null>(null);
   const routeArrivedRef = useRef<string>(pathname);
   const lastSoundBeatRef = useRef<number>(0);
 
@@ -271,7 +216,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     const onPopState = () => {
       if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
       if (safetyTimerRef.current) window.clearTimeout(safetyTimerRef.current);
+      if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
       setMistPhase("idle");
+      setShatterRequest((prev) => ({ ...prev, active: false }));
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -308,7 +255,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     };
   }, [enableLenis]);
 
-  // When Next.js finishes switching pathname, trigger the mist disperse + rack-focus settle
+  // Reset scroll when Next.js finishes switching pathname
   useEffect(() => {
     if (pathname === routeArrivedRef.current) return;
     routeArrivedRef.current = pathname;
@@ -324,21 +271,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
     ScrollTrigger.refresh();
-
-    if (mistPhase === "entering") {
-      setMistPhase("leaving");
-    }
-  }, [pathname, mistPhase]);
-
-  // Clear leaving overlay once mist dispersal completes
-  useEffect(() => {
-    if (mistPhase !== "leaving") return;
-    const clearMs = tier === "desktop" ? 680 : 420;
-    const t = window.setTimeout(() => {
-      setMistPhase("idle");
-    }, clearMs);
-    return () => window.clearTimeout(t);
-  }, [mistPhase, tier]);
+  }, [pathname]);
 
   const navigateWithTransition = useCallback(
     (href: string) => {
@@ -358,17 +291,26 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
       if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
       if (safetyTimerRef.current) window.clearTimeout(safetyTimerRef.current);
+      if (clearTimerRef.current) window.clearTimeout(clearTimerRef.current);
 
       setMistPhase("entering");
+      setShatterRequest((prev) => ({
+        id: prev.id + 1,
+        fromRoute: pathname,
+        toRoute: href,
+        active: true,
+      }));
 
-      const coverDelay = tier === "desktop" ? 310 : 210;
+      // Swap actual DOM route mid-flight while triangles scatter along 3D Bezier arcs
       pushTimerRef.current = window.setTimeout(() => {
+        setMistPhase("leaving");
         router.push(href);
-        // Safety fallback in case route swap doesn't change pathname string cleanly
-        safetyTimerRef.current = window.setTimeout(() => {
-          setMistPhase((prev) => (prev === "entering" ? "leaving" : prev));
-        }, 700);
-      }, coverDelay);
+      }, 460);
+
+      clearTimerRef.current = window.setTimeout(() => {
+        setMistPhase("idle");
+        setShatterRequest((prev) => ({ ...prev, active: false }));
+      }, 1150);
     },
     [pathname, prefersReducedMotion, router, tier]
   );
@@ -446,6 +388,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     <MotionConfig reducedMotion="user">
       <MotionContext.Provider value={contextValue}>
         {children}
+        <ShatterPageTransition request={shatterRequest} />
       </MotionContext.Provider>
     </MotionConfig>
   );
