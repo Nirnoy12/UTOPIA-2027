@@ -105,36 +105,45 @@ export function PageTransitionStage({ children }: { children: ReactNode }) {
     setStageStep("idle");
   }, [mistPhase, prefersReducedMotion, tier]);
 
-  // Keep zero transform/filter when idle so fixed & sticky canvases behave natively
+  // Keep zero transform/filter when idle so fixed & sticky canvases behave natively;
+  // swipe gently right-to-left on navigation without abrupt blur shocks.
   const style: React.CSSProperties | undefined = (() => {
     if (stageStep === "idle") return undefined;
     if (stageStep === "out") {
       return {
-        transform: "scale(1.028)",
-        filter: "blur(5px)",
-        opacity: 0.42,
+        transform: "translate3d(-32px, 0, 0) scale(0.99)",
+        filter: "blur(3px)",
+        opacity: 0.45,
         transition:
-          "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease, opacity 300ms ease",
+          "transform 420ms cubic-bezier(0.32, 0, 0.67, 0.9), filter 420ms ease, opacity 380ms ease",
       };
     }
     if (stageStep === "in-start") {
       return {
-        transform: "scale(1.036)",
-        filter: "blur(7px)",
+        transform: "translate3d(38px, 0, 0) scale(1.01)",
+        filter: "blur(4px)",
         opacity: 0.48,
         transition: "none",
       };
     }
     return {
-      transform: "scale(1)",
+      transform: "translate3d(0, 0, 0) scale(1)",
       filter: "blur(0px)",
       opacity: 1,
       transition:
-        "transform 580ms cubic-bezier(0.16, 1, 0.3, 1), filter 560ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease-out",
+        "transform 640ms cubic-bezier(0.22, 1, 0.36, 1), filter 580ms cubic-bezier(0.22, 1, 0.36, 1), opacity 520ms ease-out",
     };
   })();
 
-  return <div style={style}>{children}</div>;
+  if (stageStep === "idle") {
+    return <div>{children}</div>;
+  }
+
+  return (
+    <div style={{ overflowX: "clip" }}>
+      <div style={style}>{children}</div>
+    </div>
+  );
 }
 
 export function MotionProvider({ children }: { children: ReactNode }) {
@@ -324,7 +333,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   // Clear leaving overlay once mist dispersal completes
   useEffect(() => {
     if (mistPhase !== "leaving") return;
-    const clearMs = tier === "desktop" ? 620 : 400;
+    const clearMs = tier === "desktop" ? 680 : 420;
     const t = window.setTimeout(() => {
       setMistPhase("idle");
     }, clearMs);
@@ -353,7 +362,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       setTargetRoute(href);
       setMistPhase("entering");
 
-      const coverDelay = tier === "desktop" ? 330 : 210;
+      const coverDelay = tier === "desktop" ? 430 : 270;
       pushTimerRef.current = window.setTimeout(() => {
         router.push(href);
         // Safety fallback in case route swap doesn't change pathname string cleanly

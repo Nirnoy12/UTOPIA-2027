@@ -20,7 +20,7 @@ void main() {
 }
 `;
 
-// Volumetric domain-warped fBm curl cloud shader with sky-lit rim shading
+// Soft, unhurried right-to-left billowing fBm mist swipe shader
 const FRAG_SRC = `
 precision highp float;
 varying vec2 vUv;
@@ -52,11 +52,11 @@ float valueNoise(vec2 p) {
 
 float fbm(vec2 p) {
   float v = 0.0;
-  float amp = 0.52;
+  float amp = 0.5;
   mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
   for (int i = 0; i < 4; i++) {
     v += amp * valueNoise(p);
-    p = rot * p * 2.05 + vec2(2.3, 7.1);
+    p = rot * p * 2.02 + vec2(2.1, 6.7);
     amp *= 0.5;
   }
   return v;
@@ -64,14 +64,14 @@ float fbm(vec2 p) {
 
 float cloudField(vec2 uv, float t, float bias) {
   vec2 q = vec2(
-    fbm(uv * 2.1 + vec2(t * 0.45, -t * 0.25)),
-    fbm(uv * 2.3 + vec2(-t * 0.3, t * 0.48 + 4.2))
+    fbm(uv * 1.65 + vec2(t * 0.38, -t * 0.16)),
+    fbm(uv * 1.85 + vec2(-t * 0.22, t * 0.3 + 4.1))
   );
   vec2 r = vec2(
-    fbm(uv * 2.6 + 1.55 * q + vec2(bias, t * 0.25)),
-    fbm(uv * 2.7 + 1.45 * q + vec2(-bias * 0.6, -t * 0.2))
+    fbm(uv * 2.1 + 1.2 * q + vec2(bias, t * 0.18)),
+    fbm(uv * 2.2 + 1.15 * q + vec2(-bias * 0.5, -t * 0.14))
   );
-  return fbm(uv * 2.35 + 1.4 * r);
+  return fbm(uv * 1.85 + 1.1 * r);
 }
 
 void main() {
@@ -80,43 +80,45 @@ void main() {
   float t = uTime;
 
   float c0 = cloudField(uv, t, uBias);
-  // Directional light-from-sky finite difference to sculpt 3D cloud billow rims
-  float cTop = cloudField(uv + vec2(0.025, 0.045), t, uBias);
-  float ridge = clamp((c0 - cTop) * 4.5 + 0.5, 0.0, 1.0);
+  float cTop = cloudField(uv + vec2(0.03, 0.045), t, uBias);
+  float ridge = clamp((c0 - cTop) * 3.2 + 0.5, 0.0, 1.0);
 
-  // Sweeping diagonal-radial path echoing soft dream-cloud waves across frame
-  float diag = (vUv.x * 0.48 + (1.0 - vUv.y) * 0.36 + (1.0 - length(uv) * 0.55) * 0.32);
-  float wave = mix(c0, diag * 0.62 + c0 * 0.58, 0.56);
+  // Strict Right -> Left swipe wave (rtl = 0 on right edge, 1 on left edge) with gentle wispy organic curl
+  float rtl = 1.0 - vUv.x;
+  float wave = rtl + (c0 - 0.5) * 0.56 + (vUv.y - 0.5) * 0.12;
 
   float enterF = clamp(uProgress * 2.0, 0.0, 1.0);
   float leaveF = clamp((uProgress - 0.5) * 2.0, 0.0, 1.0);
 
-  float threshEnter = mix(1.38, -0.28, smoothstep(0.0, 1.0, enterF));
-  float threshLeave = mix(-0.28, 1.42, smoothstep(0.0, 1.0, leaveF));
+  // Wide feathering (0.68..0.72 span) ensures mist glides smoothly without harsh cutoff
+  float threshEnter = mix(-0.38, 1.38, enterF * enterF * (3.0 - 2.0 * enterF));
+  float threshLeave = mix(-0.42, 1.42, leaveF * leaveF * (3.0 - 2.0 * leaveF));
 
   float alpha = 0.0;
   float crest = 0.0;
 
   if (uProgress <= 0.5) {
-    alpha = smoothstep(threshEnter - 0.24, threshEnter + 0.14, wave);
-    crest = smoothstep(threshEnter - 0.28, threshEnter - 0.04, wave)
-          * (1.0 - smoothstep(threshEnter - 0.01, threshEnter + 0.18, wave));
+    // Entering from Right (wave=0) moving Left (wave=1): pixels with wave < threshEnter are covered
+    alpha = 1.0 - smoothstep(threshEnter - 0.42, threshEnter + 0.26, wave);
+    crest = smoothstep(threshEnter - 0.45, threshEnter - 0.08, wave)
+          * (1.0 - smoothstep(threshEnter - 0.04, threshEnter + 0.28, wave));
   } else {
-    alpha = 1.0 - smoothstep(threshLeave - 0.22, threshLeave + 0.18, wave);
-    crest = smoothstep(threshLeave - 0.25, threshLeave - 0.03, wave)
-          * (1.0 - smoothstep(threshLeave, threshLeave + 0.22, wave));
+    // Dispersing continuously from Right -> Left: pixels with wave > threshLeave stay veiled while trailing mist parts
+    alpha = smoothstep(threshLeave - 0.28, threshLeave + 0.42, wave);
+    crest = smoothstep(threshLeave - 0.30, threshLeave + 0.04, wave)
+          * (1.0 - smoothstep(threshLeave + 0.08, threshLeave + 0.44, wave));
   }
 
-  float envelope = smoothstep(0.0, 0.06, uProgress) * (1.0 - smoothstep(0.92, 1.0, uProgress));
+  float envelope = smoothstep(0.0, 0.12, uProgress) * (1.0 - smoothstep(0.86, 1.0, uProgress));
   alpha *= envelope;
 
-  // Palette harmony: crisp midnight-indigo valleys, vibrant festival vermilion crest, pure pearl-ivory ridges
-  vec3 pearlGlow = mix(vec3(0.99, 0.96, 0.92), uHighlightColor, 0.32);
-  vec3 coolMist = mix(uShadowColor, mix(uShadowColor, uAccentColor, 0.45), smoothstep(0.32, 0.88, c0) * 0.65);
-  vec3 litCloud = mix(coolMist, pearlGlow, smoothstep(0.35, 0.88, ridge) * 0.72 + crest * 0.42);
-  litCloud += uAccentColor * crest * 0.38;
+  // Soft twilight dream mist palette (smoothly feathered pearl highlights + warm accent crest)
+  vec3 pearlGlow = mix(vec3(0.98, 0.95, 0.90), uHighlightColor, 0.25);
+  vec3 coolMist = mix(uShadowColor, mix(uShadowColor, uAccentColor, 0.38), smoothstep(0.3, 0.85, c0) * 0.55);
+  vec3 litCloud = mix(coolMist, pearlGlow, smoothstep(0.30, 0.92, ridge) * 0.58 + crest * 0.34);
+  litCloud += uAccentColor * crest * 0.24;
 
-  gl_FragColor = vec4(litCloud, clamp(alpha * 0.96, 0.0, 0.96));
+  gl_FragColor = vec4(litCloud, clamp(alpha * 0.88, 0.0, 0.88));
 }
 `;
 
@@ -167,10 +169,10 @@ export function DreamMistTransition({ phase, targetRoute }: DreamMistTransitionP
     phaseRef.current = phase;
     phaseStartRef.current = performance.now();
     if (phase === "entering") {
-      startProgressRef.current = 0.04;
-      progressRef.current = 0.04;
+      startProgressRef.current = 0.02;
+      progressRef.current = 0.02;
     } else if (phase === "leaving") {
-      const clampedStart = Math.max(0.46, Math.min(0.55, progressRef.current || 0.5));
+      const clampedStart = Math.max(0.46, Math.min(0.54, progressRef.current || 0.5));
       startProgressRef.current = clampedStart;
       progressRef.current = clampedStart;
     } else {
@@ -248,8 +250,8 @@ export function DreamMistTransition({ phase, targetRoute }: DreamMistTransitionP
     resize();
     window.addEventListener("resize", resize, { passive: true });
 
-    const enterDuration = tierRef.current === "desktop" ? 340 : 220;
-    const leaveDuration = tierRef.current === "desktop" ? 640 : 400;
+    const enterDuration = tierRef.current === "desktop" ? 450 : 280;
+    const leaveDuration = tierRef.current === "desktop" ? 680 : 420;
 
     let rafId = 0;
     const render = (now: number) => {
@@ -262,11 +264,12 @@ export function DreamMistTransition({ phase, targetRoute }: DreamMistTransitionP
       const elapsed = Math.max(0, now - phaseStartRef.current);
       if (curPhase === "entering") {
         const t = Math.min(1, elapsed / enterDuration);
-        const eased = 1 - Math.pow(1 - t, 2.2);
+        // Smooth sine ease so motion accelerates gently rather than snapping
+        const eased = 0.5 - 0.5 * Math.cos(Math.PI * t);
         progressRef.current = startProgressRef.current + (0.5 - startProgressRef.current) * eased;
       } else {
         const t = Math.min(1, elapsed / leaveDuration);
-        const eased = 1 - Math.pow(1 - t, 2.4);
+        const eased = 1 - Math.pow(1 - t, 2.0);
         progressRef.current = startProgressRef.current + (1.0 - startProgressRef.current) * eased;
       }
 
@@ -279,9 +282,8 @@ export function DreamMistTransition({ phase, targetRoute }: DreamMistTransitionP
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(program);
       gl.uniform1f(uProgress, progressRef.current);
-      gl.uniform1f(uTime, elapsed * 0.0014);
+      gl.uniform1f(uTime, elapsed * 0.0012);
       gl.uniform2f(uResolution, canvas.width, canvas.height);
-      // Cool velvet twilight indigo-slate base so sunlit ridges & accent crest stay luminous
       gl.uniform3f(uShadowColor, 0.065, 0.075, 0.145);
       gl.uniform3f(uAccentColor, accent[0], accent[1], accent[2]);
       gl.uniform3f(uHighlightColor, highlight[0], highlight[1], highlight[2]);
