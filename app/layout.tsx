@@ -5,7 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { CanvasRuler } from "@/components/motion/CanvasRuler";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { MotionDebugHUD } from "@/components/motion/MotionDebugHUD";
-import { MotionProvider } from "@/components/motion/MotionProvider";
+import { MotionProvider, PageTransitionStage } from "@/components/motion/MotionProvider";
 import { Preloader } from "@/components/motion/Preloader";
 import { ThemeRuntime } from "@/components/motion/ThemeRuntime";
 import { SkinProvider } from "@/components/skins/SkinProvider";
@@ -124,10 +124,12 @@ export default function RootLayout({
               Skip to main content
             </a>
             <Navbar />
-            <main id="main-content" className="min-h-screen">
-              {children}
-            </main>
-            <Footer />
+            <PageTransitionStage>
+              <main id="main-content" className="min-h-screen">
+                {children}
+              </main>
+              <Footer />
+            </PageTransitionStage>
           </MotionProvider>
         </SkinProvider>
       </body>

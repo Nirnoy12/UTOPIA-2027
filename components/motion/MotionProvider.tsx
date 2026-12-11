@@ -11,18 +11,15 @@ import {
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { Logo } from "@/components/brand/Logo";
+import { DreamMistTransition, MistPhase } from "@/components/motion/DreamMistTransition";
 import { useSkin } from "@/components/skins/SkinProvider";
-import { SITE_CONFIG } from "@/data/site";
 import {
   audioEngine,
   beatClock,
-  MOTION_TOKENS,
-  sceneTransition,
   useDeviceCapabilities,
 } from "@/lib/motion";
 
@@ -53,6 +50,7 @@ interface MotionContextValue {
   toggleSound: () => Promise<void>;
   navigateWithTransition: (href: string) => void;
   isTransitioning: boolean;
+  mistPhase: MistPhase;
   layers: MotionLayersState;
   toggleLayer: (key: keyof MotionLayersState) => void;
 }
@@ -66,6 +64,7 @@ const MotionContext = createContext<MotionContextValue>({
   toggleSound: async () => {},
   navigateWithTransition: () => {},
   isTransitioning: false,
+  mistPhase: "idle",
   layers: DEFAULT_LAYERS,
   toggleLayer: () => {},
 });
@@ -76,6 +75,67 @@ export function useMotionSystem() {
 
 const SESSION_PRELOADER_KEY = "utopia27_press_seen";
 const SESSION_SOUND_KEY = "utopia27_audio_optin";
+
+export function PageTransitionStage({ children }: { children: ReactNode }) {
+  const { mistPhase } = useMotionSystem();
+  const { prefersReducedMotion, tier } = useDeviceCapabilities();
+  const [stageStep, setStageStep] = useState<"idle" | "out" | "in-start" | "in-settle">("idle");
+
+  useEffect(() => {
+    if (prefersReducedMotion || tier === "reduced") {
+      setStageStep("idle");
+      return;
+    }
+
+    if (mistPhase === "entering") {
+      setStageStep("out");
+      return;
+    }
+
+    if (mistPhase === "leaving") {
+      setStageStep("in-start");
+      const raf = requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setStageStep("in-settle");
+        });
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+
+    setStageStep("idle");
+  }, [mistPhase, prefersReducedMotion, tier]);
+
+  // Keep zero transform/filter when idle so fixed & sticky canvases behave natively
+  const style: React.CSSProperties | undefined = (() => {
+    if (stageStep === "idle") return undefined;
+    if (stageStep === "out") {
+      return {
+        transform: "scale(1.028)",
+        filter: "blur(5px)",
+        opacity: 0.42,
+        transition:
+          "transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease, opacity 300ms ease",
+      };
+    }
+    if (stageStep === "in-start") {
+      return {
+        transform: "scale(1.036)",
+        filter: "blur(7px)",
+        opacity: 0.48,
+        transition: "none",
+      };
+    }
+    return {
+      transform: "scale(1)",
+      filter: "blur(0px)",
+      opacity: 1,
+      transition:
+        "transform 580ms cubic-bezier(0.16, 1, 0.3, 1), filter 560ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease-out",
+    };
+  })();
+
+  return <div style={style}>{children}</div>;
+}
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -91,13 +151,14 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   const [preloaderDone, setPreloaderDoneState] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [curtainPhase, setCurtainPhase] = useState<"idle" | "entering" | "leaving">("idle");
-  const [navDirection, setNavDirection] = useState<"forward" | "back">("forward");
+  const [mistPhase, setMistPhase] = useState<MistPhase>("idle");
   const [targetRoute, setTargetRoute] = useState<string>("/");
   const [layers, setLayers] = useState<MotionLayersState>(DEFAULT_LAYERS);
 
   const lenisRef = useRef<Lenis | null>(null);
-  const transitionTimerRef = useRef<number | null>(null);
+  const pushTimerRef = useRef<number | null>(null);
+  const safetyTimerRef = useRef<number | null>(null);
+  const routeArrivedRef = useRef<string>(pathname);
   const lastSoundBeatRef = useRef<number>(0);
 
   const setPreloaderDone = useCallback((done: boolean) => {
@@ -112,7 +173,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Configure & run BeatClock synced to active ThemeSkin tempo + capability tier
-  // NOTE: Audio ticks subscribe without calling React setState on rAF frames (zero root re-renders)
   useEffect(() => {
     beatClock.configure({
       bpm: skin.motion.beatClock.bpm,
@@ -147,7 +207,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         setPreloaderDoneState(true);
       }
       if (window.sessionStorage.getItem(SESSION_SOUND_KEY) === "on") {
-        // Only mark visual UI hint; Web Audio remains suspended until user interaction on button
         setSoundEnabled(false);
       }
     } catch {
@@ -198,14 +257,12 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
   }, []);
 
-  // Track browser Back/Forward for direction-aware transitions & clean scroll restoration
+  // Track browser Back/Forward cleanly
   useEffect(() => {
     const onPopState = () => {
-      setNavDirection("back");
-      if (transitionTimerRef.current) {
-        window.clearTimeout(transitionTimerRef.current);
-      }
-      setCurtainPhase("idle");
+      if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
+      if (safetyTimerRef.current) window.clearTimeout(safetyTimerRef.current);
+      setMistPhase("idle");
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -242,32 +299,43 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     };
   }, [enableLenis]);
 
+  // When Next.js finishes switching pathname, trigger the mist disperse + rack-focus settle
   useEffect(() => {
-    if (curtainPhase === "entering") {
-      const t = window.setTimeout(() => {
-        setCurtainPhase("leaving");
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(0, { immediate: true });
-        } else {
-          window.scrollTo({ top: 0, behavior: "auto" });
-        }
-        ScrollTrigger.refresh();
-      }, 85);
-      return () => window.clearTimeout(t);
+    if (pathname === routeArrivedRef.current) return;
+    routeArrivedRef.current = pathname;
+
+    if (safetyTimerRef.current) {
+      window.clearTimeout(safetyTimerRef.current);
+      safetyTimerRef.current = null;
     }
 
-    if (curtainPhase === "leaving") {
-      const duration = tier === "desktop" ? 360 : 200;
-      const t = window.setTimeout(() => {
-        setCurtainPhase("idle");
-      }, duration);
-      return () => window.clearTimeout(t);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
-  }, [pathname, curtainPhase, tier]);
+    ScrollTrigger.refresh();
+
+    if (mistPhase === "entering") {
+      setMistPhase("leaving");
+    }
+  }, [pathname, mistPhase]);
+
+  // Clear leaving overlay once mist dispersal completes
+  useEffect(() => {
+    if (mistPhase !== "leaving") return;
+    const clearMs = tier === "desktop" ? 620 : 400;
+    const t = window.setTimeout(() => {
+      setMistPhase("idle");
+    }, clearMs);
+    return () => window.clearTimeout(t);
+  }, [mistPhase, tier]);
 
   const navigateWithTransition = useCallback(
     (href: string) => {
-      if (!href || href === pathname) return;
+      if (!href) return;
+      const cleanPath = href.split("#")[0].split("?")[0] || "/";
+      if (cleanPath === pathname && !href.includes("?")) return;
 
       if (href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:")) {
         window.open(href, "_blank", "noopener,noreferrer");
@@ -279,46 +347,64 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      if (transitionTimerRef.current) {
-        window.clearTimeout(transitionTimerRef.current);
-      }
+      if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
+      if (safetyTimerRef.current) window.clearTimeout(safetyTimerRef.current);
 
-      setNavDirection("forward");
       setTargetRoute(href);
-      setCurtainPhase("entering");
-      const coverDelay = tier === "desktop" ? 230 : 120;
-      transitionTimerRef.current = window.setTimeout(() => {
+      setMistPhase("entering");
+
+      const coverDelay = tier === "desktop" ? 330 : 210;
+      pushTimerRef.current = window.setTimeout(() => {
         router.push(href);
+        // Safety fallback in case route swap doesn't change pathname string cleanly
+        safetyTimerRef.current = window.setTimeout(() => {
+          setMistPhase((prev) => (prev === "entering" ? "leaving" : prev));
+        }, 700);
       }, coverDelay);
     },
     [pathname, prefersReducedMotion, router, tier]
   );
 
-  const Divider = skin.motifs.Divider;
-  const clipPreset = (() => {
-    if (targetRoute.startsWith("/gallery")) {
-      return {
-        initial: { clipPath: "circle(0% at 50% 50%)", opacity: 0.9 },
-        enter: { clipPath: "circle(110% at 50% 50%)", opacity: 1 },
-        leave: { clipPath: "circle(0% at 50% 50%)", opacity: 0 },
-      };
-    }
-    if (targetRoute.startsWith("/events")) {
-      return {
-        initial: { clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" },
-        enter: { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" },
-        leave: { clipPath: "polygon(100% 0, 100% 0, 100% 100%, 100% 100%)" },
-      };
-    }
-    if (targetRoute.startsWith("/sponsors")) {
-      return {
-        initial: { clipPath: "inset(48% 0 48% 0)" },
-        enter: { clipPath: "inset(0% 0 0% 0)" },
-        leave: { clipPath: "inset(48% 0 48% 0)" },
-      };
-    }
-    return sceneTransition(skin, navDirection);
-  })();
+  // Intercept any internal <Link> / <a> clicks that don't already call TransitionLink
+  useEffect(() => {
+    const onDocumentClick = (e: globalThis.MouseEvent) => {
+      if (
+        e.defaultPrevented ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey ||
+        e.button !== 0
+      ) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest("a");
+      if (!anchor) return;
+      if (anchor.target && anchor.target !== "_self") return;
+      if (anchor.hasAttribute("download")) return;
+
+      const rawHref = anchor.getAttribute("href");
+      if (
+        !rawHref ||
+        rawHref.startsWith("#") ||
+        rawHref.startsWith("http") ||
+        rawHref.startsWith("mailto:") ||
+        rawHref.startsWith("tel:")
+      ) {
+        return;
+      }
+
+      const cleanTarget = rawHref.split("#")[0].split("?")[0] || "/";
+      if (cleanTarget === pathname) return;
+
+      e.preventDefault();
+      navigateWithTransition(rawHref);
+    };
+
+    document.addEventListener("click", onDocumentClick);
+    return () => document.removeEventListener("click", onDocumentClick);
+  }, [pathname, navigateWithTransition]);
 
   const contextValue = useMemo(
     () => ({
@@ -329,7 +415,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       enterWithoutSound,
       toggleSound,
       navigateWithTransition,
-      isTransitioning: curtainPhase !== "idle",
+      isTransitioning: mistPhase !== "idle",
+      mistPhase,
       layers,
       toggleLayer,
     }),
@@ -341,7 +428,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       enterWithoutSound,
       toggleSound,
       navigateWithTransition,
-      curtainPhase,
+      mistPhase,
       layers,
       toggleLayer,
     ]
@@ -352,39 +439,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       <MotionContext.Provider value={contextValue}>
         {children}
 
-        {/* Skin-Aware Interruptible Broadsheet Transition Curtain (<= 640ms total) */}
-        <AnimatePresence>
-          {curtainPhase !== "idle" && (
-            <motion.div
-              aria-hidden="true"
-              className="pointer-events-none fixed inset-0 z-[70] flex flex-col justify-between bg-[#07090f] text-[#fcf6ea]"
-              initial={tier === "desktop" ? clipPreset.initial : { opacity: 0 }}
-              animate={
-                curtainPhase === "entering"
-                  ? tier === "desktop"
-                    ? clipPreset.enter
-                    : { opacity: 1 }
-                  : tier === "desktop"
-                    ? clipPreset.leave
-                    : { opacity: 0 }
-              }
-              exit={{ opacity: 0 }}
-              transition={{
-                duration: tier === "desktop" ? 0.28 : 0.18,
-                ease: skin.motion.easings.whip || MOTION_TOKENS.easings.emphasized,
-              }}
-            >
-              <Divider className="text-highlight/60" />
-              <div className="flex flex-col items-center gap-3">
-                <Logo variant="monogram" surface="ink" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-[#fcf6ea]/70">
-                  {targetRoute === "/" ? "COURTYARD" : targetRoute.replace("/", "").toUpperCase()} · {SITE_CONFIG.name}
-                </span>
-              </div>
-              <Divider className="text-highlight/60" />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Ethereal WebGL Domain-Warped Cloud Mist Dissolve Between Pages */}
+        <DreamMistTransition phase={mistPhase} targetRoute={targetRoute} />
       </MotionContext.Provider>
     </MotionConfig>
   );
