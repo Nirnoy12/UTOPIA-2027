@@ -123,7 +123,11 @@ export function DistortionSandbox() {
     let rafId = 0;
     let disposed = false;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+    const renderer = new THREE.WebGLRenderer({
+      antialias: false,
+      preserveDrawingBuffer: true,
+      powerPreference: "high-performance",
+    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.domElement.style.width = "100%";

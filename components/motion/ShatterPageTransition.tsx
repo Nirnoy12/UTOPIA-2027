@@ -6,27 +6,9 @@ import { useDeviceCapabilities } from "@/lib/motion";
 
 export interface ShatterTransitionRequest {
   id: number;
-  fromRoute: string;
-  toRoute: string;
+  fromCanvas: HTMLCanvasElement | null;
+  toCanvas: HTMLCanvasElement | null;
   active: boolean;
-}
-
-const ROUTE_ARTWORK: Record<string, string> = {
-  "/": "/images/art/hero-courtyard.jpg",
-  "/about": "/images/art/gallery-theatre.jpg",
-  "/sponsors": "/images/art/sponsor-stage.jpg",
-  "/events": "/images/art/dance-nritya.jpg",
-  "/schedule": "/images/art/music-alaap.jpg",
-  "/gallery": "/images/art/gallery-crowd.jpg",
-  "/team": "/images/art/fashion-vastra.jpg",
-  "/contact": "/images/art/baithak-dusk.jpg",
-};
-
-function getArtworkForRoute(route: string): string {
-  const clean = route.split("?")[0].split("#")[0] || "/";
-  if (ROUTE_ARTWORK[clean]) return ROUTE_ARTWORK[clean];
-  if (clean.startsWith("/events")) return "/images/art/dance-nritya.jpg";
-  return "/images/art/gallery-craft.jpg";
 }
 
 const SHATTER_VERT = `
@@ -115,7 +97,6 @@ function buildSlideMesh(
   phase: "in" | "out",
   fallbackHex: number
 ) {
-  // Build non-indexed plane triangles matching BAS separateFaces + centroid local space
   const geometry = new THREE.PlaneGeometry(width, height, segX, segY).toNonIndexed();
   const posAttr = geometry.getAttribute("position") as THREE.BufferAttribute;
   const vertCount = posAttr.count;
@@ -129,8 +110,8 @@ function buildSlideMesh(
 
   const minDuration = 0.42;
   const maxDuration = 0.72;
-  const maxDelayX = 0.46;
-  const maxDelayY = 0.09;
+  const maxDelayX = 0.44;
+  const maxDelayY = 0.08;
   const stretch = 0.08;
   const totalDuration = maxDuration + maxDelayX + maxDelayY + stretch;
 
@@ -159,7 +140,6 @@ function buildSlideMesh(
 
     centroid.set((x0 + x1 + x2) / 3, (y0 + y1 + y2) / 3, (z0 + z1 + z2) / 3);
 
-    // Offset triangle vertices relative to centroid so vertices scale around face center
     posAttr.setXYZ(i0, x0 - centroid.x, y0 - centroid.y, z0 - centroid.z);
     posAttr.setXYZ(i1, x1 - centroid.x, y1 - centroid.y, z1 - centroid.z);
     posAttr.setXYZ(i2, x2 - centroid.x, y2 - centroid.y, z2 - centroid.z);
@@ -174,13 +154,13 @@ function buildSlideMesh(
     const animDelay = delayX + delayY + Math.random() * stretch * duration;
 
     const signY = Math.sign(centroid.y) || 1;
-    const cp0x = randFloat(0.1, 0.3) * 50;
-    const cp0y = signY * randFloat(0.1, 0.3) * 70;
-    const cp0z = randFloatSpread(20);
+    const cp0x = randFloat(0.1, 0.3) * (width * 0.45);
+    const cp0y = signY * randFloat(0.1, 0.3) * (height * 0.9);
+    const cp0z = randFloatSpread(24);
 
-    const cp1x = randFloat(0.3, 0.6) * 50;
-    const cp1y = -signY * randFloat(0.3, 0.6) * 70;
-    const cp1z = randFloatSpread(20);
+    const cp1x = randFloat(0.3, 0.6) * (width * 0.45);
+    const cp1y = -signY * randFloat(0.3, 0.6) * (height * 0.9);
+    const cp1z = randFloatSpread(24);
 
     startPos.copy(centroid);
     endPos.copy(centroid);
@@ -245,35 +225,50 @@ function buildSlideMesh(
 }
 
 /**
- * Three.js Cubic-Bezier Triangle Shatter route transition replicating the user's
- * THREERoot / BAS Slide('out') + Slide('in') animation between routes.
+ * Full-Viewport Live Page Three.js Cubic-Bezier Shatter Transition:
+ * Shatters the real current page DOM bitmap ('out') into 3D triangles along Bezier arcs
+ * and assembles the real incoming next page DOM bitmap ('in') directly on top.
  */
 export function ShatterPageTransition({
   request,
+  onComplete,
 }: {
   request: ShatterTransitionRequest;
+  onComplete: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const textureCacheRef = useRef<Map<string, THREE.Texture>>(new Map());
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const slideInMatRef = useRef<THREE.ShaderMaterial | null>(null);
+  const inTexRef = useRef<THREE.CanvasTexture | null>(null);
+  const inStartRef = useRef<number | null>(null);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
+
   const { tier, prefersReducedMotion } = useDeviceCapabilities();
-
   const shouldRender = request.active && !prefersReducedMotion && tier !== "reduced";
+  const fromCanvasRef = useRef(request.fromCanvas);
+  fromCanvasRef.current = request.fromCanvas;
+  const toCanvasRef = useRef(request.toCanvas);
+  toCanvasRef.current = request.toCanvas;
 
-  // Pre-warm route festival textures lazily once on capable devices for 0ms start delay
+  // Attach incoming live Page B CanvasTexture as soon as Next route paints it
   useEffect(() => {
-    if (prefersReducedMotion || tier === "reduced") return;
-    const loader = new THREE.TextureLoader();
-    const cache = textureCacheRef.current;
+    if (!shouldRender || !request.toCanvas) return;
+    const mat = slideInMatRef.current;
+    if (!mat) return;
 
-    const uniqueUrls = Array.from(new Set(Object.values(ROUTE_ARTWORK)));
-    for (const url of uniqueUrls) {
-      if (cache.has(url)) continue;
-      const tex = loader.load(url);
-      tex.minFilter = THREE.LinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      cache.set(url, tex);
-    }
-  }, [prefersReducedMotion, tier]);
+    const tex = new THREE.CanvasTexture(request.toCanvas);
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.needsUpdate = true;
+
+    inTexRef.current?.dispose();
+    inTexRef.current = tex;
+
+    mat.uniforms.uMap.value = tex;
+    mat.uniforms.uHasMap.value = 1;
+    inStartRef.current = performance.now();
+  }, [shouldRender, request.toCanvas]);
 
   useEffect(() => {
     if (!shouldRender) return;
@@ -290,46 +285,46 @@ export function ShatterPageTransition({
     renderer.setSize(window.innerWidth, window.innerHeight);
     container.appendChild(renderer.domElement);
 
-    const camera = new THREE.PerspectiveCamera(
-      72,
-      window.innerWidth / Math.max(1, window.innerHeight),
-      1,
-      1000
-    );
-    camera.position.set(0, 0, 56);
+    const fov = 70;
+    const camZ = 58;
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    const camera = new THREE.PerspectiveCamera(fov, aspect, 1, 1000);
+    camera.position.set(0, 0, camZ);
+
+    // Match exact 1:1 viewport plane dimensions at z=0 so pages fill 100vw x 100vh seamlessly
+    const planeHeight = 2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * camZ;
+    const planeWidth = planeHeight * aspect;
 
     const scene = new THREE.Scene();
 
-    const segX = tier === "desktop" ? 84 : 42;
-    const segY = tier === "desktop" ? 50 : 25;
-    const slideOut = buildSlideMesh(104, 62, segX, segY, "out", 0x161822);
-    const slideIn = buildSlideMesh(104, 62, segX, segY, "in", 0xc84b26);
+    const segX = tier === "desktop" ? 80 : 40;
+    const segY = tier === "desktop" ? 48 : 24;
+    const slideOut = buildSlideMesh(planeWidth, planeHeight, segX, segY, "out", 0x161822);
+    const slideIn = buildSlideMesh(planeWidth, planeHeight, segX, segY, "in", 0x0d0f17);
 
-    const outSrc = getArtworkForRoute(request.fromRoute);
-    const inSrc = getArtworkForRoute(request.toRoute);
+    slideInMatRef.current = slideIn.material;
+    inStartRef.current = null;
 
-    const loader = new THREE.TextureLoader();
-    const bindTexture = (
-      url: string,
-      mat: THREE.ShaderMaterial
-    ) => {
-      const cached = textureCacheRef.current.get(url);
-      if (cached && cached.image) {
-        mat.uniforms.uMap.value = cached;
-        mat.uniforms.uHasMap.value = 1;
-        return;
-      }
-      loader.load(url, (tex) => {
-        tex.minFilter = THREE.LinearFilter;
-        tex.magFilter = THREE.LinearFilter;
-        textureCacheRef.current.set(url, tex);
-        mat.uniforms.uMap.value = tex;
-        mat.uniforms.uHasMap.value = 1;
-      });
-    };
+    let outTex: THREE.CanvasTexture | null = null;
+    if (fromCanvasRef.current) {
+      outTex = new THREE.CanvasTexture(fromCanvasRef.current);
+      outTex.minFilter = THREE.LinearFilter;
+      outTex.magFilter = THREE.LinearFilter;
+      outTex.needsUpdate = true;
+      slideOut.material.uniforms.uMap.value = outTex;
+      slideOut.material.uniforms.uHasMap.value = 1;
+    }
 
-    bindTexture(outSrc, slideOut.material);
-    bindTexture(inSrc, slideIn.material);
+    if (toCanvasRef.current) {
+      const tex = new THREE.CanvasTexture(toCanvasRef.current);
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.needsUpdate = true;
+      inTexRef.current = tex;
+      slideIn.material.uniforms.uMap.value = tex;
+      slideIn.material.uniforms.uHasMap.value = 1;
+      inStartRef.current = performance.now();
+    }
 
     scene.add(slideOut.mesh);
     scene.add(slideIn.mesh);
@@ -341,28 +336,67 @@ export function ShatterPageTransition({
     };
     window.addEventListener("resize", onResize, { passive: true });
 
-    const totalDur = Math.max(slideOut.totalDuration, slideIn.totalDuration);
-    const playDurationMs = 1120;
+    const outDurationMs = 820;
+    const inDurationMs = 880;
+    const inLeadLagMs = 60;
+    const maxHoldForInMs = 950;
     const startTime = performance.now();
+    let outPAtInReady: number | null = null;
+    let completed = false;
+    let backdropCleared = false;
 
     let rafId = 0;
     const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
-      const elapsed = now - startTime;
-      const p = Math.min(1, elapsed / playDurationMs);
-      const uTime = p * totalDur;
 
-      // Soft envelope fade-in & fade-out at start/end so backdrop clears without snapping
-      const inEnv = Math.min(1, elapsed / 110);
-      const outEnv = p > 0.82 ? Math.max(0, 1 - (p - 0.82) / 0.18) : 1;
-      const alpha = inEnv * outEnv;
+      const elapsed = Math.max(0, now - startTime);
+      let outP = 0;
+      let inP = 0;
 
-      slideOut.material.uniforms.uTime.value = uTime;
-      slideOut.material.uniforms.uOpacity.value = alpha;
-      slideIn.material.uniforms.uTime.value = uTime;
-      slideIn.material.uniforms.uOpacity.value = alpha;
+      if (inStartRef.current !== null) {
+        // Restore dark backdrop when both live pages are present & animating simultaneously
+        if (backdropCleared && backdropRef.current) {
+          backdropRef.current.style.backgroundImage =
+            "radial-gradient(circle at center, #2b2d38, #0c0d12)";
+          backdropCleared = false;
+        }
+        if (outPAtInReady === null) {
+          outPAtInReady = Math.min(0.12, (elapsed / maxHoldForInMs) * 0.1);
+        }
+        const sinceIn = Math.max(0, now - inStartRef.current);
+        const remainingOut = Math.min(1, sinceIn / outDurationMs);
+        outP = Math.min(1, outPAtInReady + (1 - outPAtInReady) * remainingOut);
+
+        const inElapsed = Math.max(0, sinceIn - inLeadLagMs);
+        inP = Math.min(1, inElapsed / inDurationMs);
+        slideIn.material.uniforms.uTime.value = inP * slideIn.totalDuration;
+        slideIn.material.uniforms.uOpacity.value = 1;
+      } else if (elapsed <= maxHoldForInMs) {
+        // Hold crisp Page A with subtle left-edge anticipation fracture until Page B bitmap arrives — zero blank black frames
+        outP = (elapsed / maxHoldForInMs) * 0.08;
+        slideIn.material.uniforms.uTime.value = 0;
+        slideIn.material.uniforms.uOpacity.value = 0;
+      } else {
+        // Fallback: reveal real live Page B DOM underneath while Page A shatters away
+        if (!backdropCleared && backdropRef.current) {
+          backdropRef.current.style.backgroundImage = "none";
+          backdropCleared = true;
+        }
+        const postHold = Math.min(1, (elapsed - maxHoldForInMs) / outDurationMs);
+        outP = 0.08 + 0.92 * postHold;
+        slideIn.material.uniforms.uTime.value = 0;
+        slideIn.material.uniforms.uOpacity.value = 0;
+      }
+
+      slideOut.material.uniforms.uTime.value = outP * slideOut.totalDuration;
 
       renderer.render(scene, camera);
+
+      const fallbackExpired = inStartRef.current === null && outP >= 1 && elapsed > maxHoldForInMs + outDurationMs;
+      if (!completed && ((outP >= 1 && inP >= 1) || fallbackExpired)) {
+        completed = true;
+        onCompleteRef.current();
+      }
     };
 
     rafId = requestAnimationFrame(tick);
@@ -370,26 +404,33 @@ export function ShatterPageTransition({
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
+      slideInMatRef.current = null;
+      inStartRef.current = null;
       scene.remove(slideOut.mesh, slideIn.mesh);
       slideOut.geometry.dispose();
       slideOut.material.dispose();
       slideIn.geometry.dispose();
       slideIn.material.dispose();
+      outTex?.dispose();
+      inTexRef.current?.dispose();
+      inTexRef.current = null;
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [shouldRender, request.id, request.fromRoute, request.toRoute, tier]);
+  }, [shouldRender, request.id, tier]);
 
   if (!shouldRender) return null;
 
   return (
     <div
+      ref={backdropRef}
+      data-shatter-ignore="true"
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[70] overflow-hidden"
       style={{
-        backgroundImage: "radial-gradient(circle at center, rgba(44, 46, 56, 0.85), rgba(14, 15, 20, 0.94))",
+        backgroundImage: "radial-gradient(circle at center, #2b2d38, #0c0d12)",
       }}
     >
       <div ref={containerRef} className="h-full w-full" />

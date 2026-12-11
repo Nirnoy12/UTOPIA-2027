@@ -30,6 +30,7 @@ export function ThemeRuntime() {
 
   return (
     <div
+      data-shatter-ignore="true"
       aria-label="Festival theme skin switcher"
       className="fixed bottom-4 right-4 z-[80] hidden items-center gap-1 rounded-pill border border-ink bg-surface-elevated px-2.5 py-1.5 shadow-[2px_2px_0_var(--color-text)] lg:flex"
     >
