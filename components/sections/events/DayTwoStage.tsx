@@ -93,16 +93,14 @@ export function DayTwoStage({
             SIGNATURE
           </div>
 
-          {/* Field Yard-Line Time Markers along bottom backdrop (10 · 20 · 30 · 40 · 50 style) */}
+          {/* Field Yard-Line Stage Markers along bottom backdrop */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-5 mx-auto flex max-w-[1380px] justify-between px-8 font-mono text-2xl font-bold tracking-widest text-[#fcf6ea]/[0.07] sm:text-4xl"
           >
-            <span>12:30</span>
-            <span>15:30</span>
-            <span>18:00</span>
-            <span>20:30</span>
-            <span>22:00</span>
+            <span>ARTIST</span>
+            <span>BAND</span>
+            <span>DJ</span>
           </div>
 
           {/* Floating Header Bar */}
@@ -113,7 +111,7 @@ export function DayTwoStage({
               className="inline-flex items-center gap-2 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#fcf6ea]/85 transition-colors hover:bg-[#fcf6ea] hover:text-[#07090f]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Choose Day
+              All Categories
             </button>
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
@@ -122,17 +120,17 @@ export function DayTwoStage({
                 onClick={() => onSwitchView("day-1")}
                 className="rounded-full border border-[#fcf6ea]/20 px-3.5 py-1 text-[#fcf6ea]/70 transition-colors hover:border-[#fcf6ea] hover:text-[#fcf6ea]"
               >
-                Day 01 · Orbit
+                On-Stage Events
               </button>
               <span className="rounded-full bg-[#fcf6ea] px-3.5 py-1 font-bold text-[#07090f]">
-                Day 02 · Finale
+                Live Performances
               </span>
               <button
                 type="button"
                 onClick={() => onSwitchView("offstage")}
                 className="rounded-full border border-[#fcf6ea]/20 px-3.5 py-1 text-[#fcf6ea]/70 transition-colors hover:border-[#fcf6ea] hover:text-[#fcf6ea]"
               >
-                Off-Stage · Arena
+                Off-Stage Events
               </button>
             </div>
           </div>
@@ -142,10 +140,10 @@ export function DayTwoStage({
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight">
-                  Day 02 · 30 Jan 2027 · Grand Finale
+                  UTOPIA 2K27 · Identities Announcing Soon
                 </span>
                 <h1 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight sm:text-5xl">
-                  The Closing Stages
+                  Three Major Live Performances
                 </h1>
               </div>
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#fcf6ea]/55">
@@ -155,7 +153,7 @@ export function DayTwoStage({
 
             <div
               ref={railRef}
-              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
             >
               {events.map((event, idx) => (
                 <CollectorFoilCard

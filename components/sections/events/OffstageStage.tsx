@@ -46,7 +46,7 @@ export function OffstageStage({
           className="inline-flex items-center gap-2 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#fcf6ea]/85 transition-colors hover:bg-[#fcf6ea] hover:text-[#07090f]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Choose Day
+          All Categories
         </button>
 
         <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
@@ -55,17 +55,17 @@ export function OffstageStage({
             onClick={() => onSwitchView("day-1")}
             className="rounded-full border border-[#fcf6ea]/20 px-3.5 py-1 text-[#fcf6ea]/70 transition-colors hover:border-[#fcf6ea] hover:text-[#fcf6ea]"
           >
-            Day 01 · Orbit
+            On-Stage Events
           </button>
           <button
             type="button"
             onClick={() => onSwitchView("day-2")}
             className="rounded-full border border-[#fcf6ea]/20 px-3.5 py-1 text-[#fcf6ea]/70 transition-colors hover:border-[#fcf6ea] hover:text-[#fcf6ea]"
           >
-            Day 02 · Finale
+            Live Performances
           </button>
           <span className="rounded-full bg-[#fcf6ea] px-3.5 py-1 font-bold text-[#07090f]">
-            Off-Stage · Arena
+            Off-Stage Events
           </span>
         </div>
       </div>
@@ -184,7 +184,7 @@ export function OffstageStage({
           {/* Row 1 Right Typographic Quadrant: Giant "OFF-STAGE" (mirrors "LIVE" in 00:16–00:21) */}
           <div className="flex min-h-[160px] flex-col justify-between border-b border-[#fcf6ea]/15 bg-[#08090d] p-6 md:col-span-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight">
-              Day 1 &amp; Day 2 · Combined
+              UTOPIA 2K27 · Off-Stage
             </span>
             <p className="font-display text-4xl font-light uppercase leading-none tracking-[-0.03em] text-[#fcf6ea] sm:text-5xl">
               OFF-STAGE
@@ -194,10 +194,10 @@ export function OffstageStage({
           {/* Row 2 Left Typographic Quadrant: Giant "BATTLES" (mirrors "SESSIONS" in 00:16–00:21) */}
           <div className="flex min-h-[160px] flex-col justify-between border-b border-[#fcf6ea]/15 bg-[#08090d] p-6 md:col-span-3 md:border-b-0 md:border-r">
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#fcf6ea]/55">
-              {events.length} Concurrent Arenas
+              {events.length} Competitions
             </span>
             <p className="font-display text-4xl font-light uppercase leading-none tracking-[-0.03em] text-[#fcf6ea] sm:text-5xl">
-              BATTLES
+              ARENAS
             </p>
           </div>
 
@@ -211,7 +211,8 @@ export function OffstageStage({
                 onMouseLeave={() => setHoveredIdx(null)}
                 data-cursor="view"
                 className={cn(
-                  "group relative flex min-h-[290px] flex-col justify-between overflow-hidden border-b border-[#fcf6ea]/15 p-5 transition-opacity duration-300 md:col-span-3 md:border-b-0 md:border-r md:last:border-r-0",
+                  "group relative flex min-h-[290px] flex-col justify-between overflow-hidden border-b border-[#fcf6ea]/15 p-5 transition-opacity duration-300 md:border-b-0 md:border-r md:last:border-r-0",
+                  events.length === 3 ? "md:col-span-9" : "md:col-span-3",
                   hoveredIdx !== null && hoveredIdx !== actualIdx ? "opacity-55" : "opacity-100"
                 )}
               >

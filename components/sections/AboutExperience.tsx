@@ -100,10 +100,10 @@ const DISCIPLINES = [
   },
   {
     id: "fashion",
-    title: "Fashion & Street Theatre",
+    title: "Fashion & Stage Showcase",
     image: "/images/art/fashion-vastra.jpg",
     detail:
-      "Sculptural handloom runways and zero-mic nukkad natak circles bring bold student craft directly to the packed courtyard steps.",
+      "L'Allure brings fashion, style, confidence, creativity, and individuality to the UTOPIA 2K27 main stage.",
   },
   {
     id: "partners",
@@ -142,16 +142,16 @@ const EDITORIAL_STORIES = [
   {
     id: "story-1",
     category: "STAGE",
-    title: "Hand-Painted Banners & Courtyard Architecture",
-    meta: "2 min read · Tradition Meets Tomorrow",
+    title: "Music, Dance & Live Band Energy",
+    meta: "UTOPIA 2K27 · On-Stage Competitions",
     image: "/images/art/gallery-craft.jpg",
-    href: "/gallery",
+    href: "/events",
   },
   {
     id: "story-2",
     category: "FASHION",
-    title: "Vastra Runway: Student Craft Meets Spotlight",
-    meta: "3 min read · 2027 Preview",
+    title: "L'Allure: Style, Creativity & Confidence",
+    meta: "UTOPIA 2K27 · Fashion Show",
     image: "/images/art/fashion-vastra.jpg",
     href: "/events",
   },
@@ -768,9 +768,9 @@ export function AboutExperience() {
             ))}
           </div>
 
-          {/* Main Event Two Celebrity Headliners + Venue Directions Card */}
+          {/* Main Event Three Live Performances + Venue Directions Card */}
           <div className="mt-16 grid gap-6 lg:grid-cols-12">
-            <div className="grid gap-4 rounded-sm border border-[#141414]/15 bg-[#F5F4F0] p-6 sm:grid-cols-2 lg:col-span-8">
+            <div className="grid gap-4 rounded-sm border border-[#141414]/15 bg-[#F5F4F0] p-6 sm:grid-cols-3 lg:col-span-8">
               {SITE_CONFIG.headliners.map((artist) => (
                 <div key={artist.night} className="space-y-2 border-l-2 border-accent pl-4">
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">

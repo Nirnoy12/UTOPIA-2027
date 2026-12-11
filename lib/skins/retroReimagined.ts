@@ -122,18 +122,18 @@ export const retroReimaginedSkin: ThemeSkin = {
   },
   copy: {
     themeName: "Retro Reimagined",
-    themeBadge: "29–30 Jan 2027 • Retro Reimagined",
-    heroEyebrow: "Annual College Cultural, Music & Dance Festival",
+    themeBadge: "29–30 Jan 2027 • MCKVIE Campus",
+    heroEyebrow: "Annual Cultural Festival · MCKV Institute of Engineering",
     subheadline:
-      "A celebration of culture, art and expression — vintage cinema warmth, hand-stamped tickets, and cassette soul cut for today.",
+      "UTOPIA 2K27 is the annual cultural festival of MCKV Institute of Engineering, celebrating music, dance, art, fashion, creativity, and student talent.",
     marqueeLine:
-      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • SIDE A: MUSIC • SIDE B: DANCE & ZINES",
-    posterCaption: "UTOPIA 2027 Ticket Stub • MCKVIE Campus, Liluah",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH, HOWRAH • MUSIC • DANCE • ART • FASHION • CREATIVITY • STUDENT TALENT",
+    posterCaption: "UTOPIA 2K27 • MCKVIE Campus, Liluah",
     sectionIntros: {
-      about: "Classic campus mixtape nostalgia pressed fresh for visiting college contingents.",
+      about: "Classic campus energy celebrating student talent at MCKV Institute of Engineering.",
       playable: "Cue the tape deck & drop vintage breaks directly inside your browser.",
-      events: "Perforated event stubs ready for campus teams and soloists.",
-      sponsors: "Memorable analog print craft meeting crisp youth brand reach.",
+      events: "On-stage and off-stage competitions alongside three major live performances.",
+      sponsors: "High-visibility campus partnerships at MCKV Institute of Engineering.",
     },
   },
   logoSlot: {

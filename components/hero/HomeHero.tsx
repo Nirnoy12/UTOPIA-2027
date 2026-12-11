@@ -103,8 +103,7 @@ export function HomeHero() {
         {/* Top Metadata Horizon */}
         <div className="hero-stagger flex flex-wrap items-center justify-between gap-3 border-b border-[#fcf6ea]/15 pb-4 text-[11px] uppercase tracking-[0.2em] text-[#fcf6ea]/75">
           <div className="flex flex-wrap items-center gap-4">
-            <span className="font-mono text-highlight">01 / 05 · COURTYARD THRESHOLD</span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/50 bg-highlight/15 px-3 py-1 font-mono font-semibold text-highlight">
               <Calendar className="h-3.5 w-3.5 text-highlight" aria-hidden="true" />
               {SITE_CONFIG.dateLabel}
             </span>
@@ -116,7 +115,7 @@ export function HomeHero() {
             className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-highlight"
           >
             <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-            {SITE_CONFIG.venueShort} · {skin.label}
+            {SITE_CONFIG.venueShort}
           </a>
         </div>
 
@@ -196,7 +195,18 @@ export function HomeHero() {
             </div>
 
             <div className="lg:col-span-5">
-              <CountdownTimer targetISO={SITE_CONFIG.tentativeDateISO} surface="nocturne" />
+              {SITE_CONFIG.tentativeDateISO ? (
+                <CountdownTimer targetISO={SITE_CONFIG.tentativeDateISO} surface="nocturne" />
+              ) : (
+                <div className="flex flex-col justify-center rounded-xl border border-[#fcf6ea]/15 bg-[#0d111d]/75 px-5 py-3.5 backdrop-blur-md">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-highlight">
+                    Festival Schedule &amp; Dates
+                  </span>
+                  <span className="mt-1 font-display text-xl font-bold tracking-tight text-[#fcf6ea] sm:text-2xl">
+                    Announcing Soon
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 

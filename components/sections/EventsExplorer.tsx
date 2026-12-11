@@ -39,7 +39,7 @@ export function EventsExplorer() {
   if (activeView === "day-1") {
     return (
       <div className="bg-[#121316]">
-        <RouteIntro variant="deck-fan" chapterCode="03" label="Day 1 Stage" />
+        <RouteIntro variant="deck-fan" chapterCode="03" label="On-Stage Events" />
         <DayOneStage events={day1Events} onSwitchView={switchView} />
       </div>
     );
@@ -48,7 +48,7 @@ export function EventsExplorer() {
   if (activeView === "day-2") {
     return (
       <div className="bg-[#09090d]">
-        <RouteIntro variant="deck-fan" chapterCode="03" label="Day 2 Finale" />
+        <RouteIntro variant="deck-fan" chapterCode="03" label="Live Performances" />
         <DayTwoStage events={day2Events} onSwitchView={switchView} />
         <SponsorBanner />
       </div>
@@ -58,7 +58,7 @@ export function EventsExplorer() {
   if (activeView === "offstage") {
     return (
       <div className="bg-[#08090d]">
-        <RouteIntro variant="deck-fan" chapterCode="03" label="Off-Stage Arena" />
+        <RouteIntro variant="deck-fan" chapterCode="03" label="Off-Stage Events" />
         <OffstageStage events={offstageEvents} onSwitchView={switchView} />
         <SponsorBanner />
       </div>
@@ -67,7 +67,7 @@ export function EventsExplorer() {
 
   return (
     <div className="overflow-x-clip bg-bg text-ink">
-      <RouteIntro variant="deck-fan" chapterCode="03" label="Choose Your Day" />
+      <RouteIntro variant="deck-fan" chapterCode="03" label="Events & Lineup" />
 
       {/* Fits cleanly inside a single viewport (zero scrolling needed) */}
       <section className="mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col gap-3 px-4 pb-5 pt-[6.5rem] sm:gap-4 sm:px-8 lg:h-[100dvh] lg:overflow-hidden lg:pb-6 lg:pt-[calc(var(--nav-height)+1.15rem)]">
@@ -75,10 +75,10 @@ export function EventsExplorer() {
           className="shrink-0 font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-ink"
           style={{ fontSize: "clamp(2.2rem, 4.4vw, 3.8rem)" }}
         >
-          Choose Your Day.
+          Explore Events.
         </h1>
 
-        {/* Day 1 & Day 2 dominate the viewport cleanly */}
+        {/* On-Stage & Live Performances dominate the viewport cleanly */}
         <div className="grid flex-1 gap-3.5 md:grid-cols-2 md:gap-5">
           <button
             type="button"
@@ -89,7 +89,7 @@ export function EventsExplorer() {
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <Image
                 src="/images/art/dance-nritya.jpg"
-                alt="Day 1"
+                alt="On-Stage Events"
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -100,9 +100,9 @@ export function EventsExplorer() {
 
             <h2
               className="relative z-10 font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em]"
-              style={{ fontSize: "clamp(3rem, 6vw, 5.5rem)" }}
+              style={{ fontSize: "clamp(2.6rem, 5vw, 4.5rem)" }}
             >
-              Day 1
+              On-Stage Events
             </h2>
           </button>
 
@@ -115,7 +115,7 @@ export function EventsExplorer() {
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <Image
                 src="/images/art/fashion-vastra.jpg"
-                alt="Day 2"
+                alt="Live Performances"
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -126,9 +126,9 @@ export function EventsExplorer() {
 
             <h2
               className="relative z-10 font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em]"
-              style={{ fontSize: "clamp(3rem, 6vw, 5.5rem)" }}
+              style={{ fontSize: "clamp(2.6rem, 5vw, 4.5rem)" }}
             >
-              Day 2
+              Live Performances
             </h2>
           </button>
         </div>

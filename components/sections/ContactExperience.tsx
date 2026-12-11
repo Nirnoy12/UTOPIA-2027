@@ -58,16 +58,16 @@ export function ContactExperience() {
       <section className="mx-auto max-w-[1360px] px-4 pb-24 pt-28 sm:px-6 sm:pt-36 lg:px-10">
         <div className="border-b border-ink/15 pb-8">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-            Quiet Dispatch Salon · {CONTACT_META.responseTime}
+            {CONTACT_META.responseTime}
           </span>
           <h1
             className="mt-3 font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-ink"
             style={{ fontSize: "clamp(2.8rem, 6vw, 5.2rem)" }}
           >
-            Write To The Courtyard.
+            Contact Us.
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-            Direct correspondence for brand partnerships, stage logistics, visiting contingent registrations, or press passes.
+            Direct correspondence for event participation, brand partnerships, stage logistics, or press passes.
           </p>
         </div>
 
@@ -247,10 +247,12 @@ export function ContactExperience() {
                     <Mail className="h-3.5 w-3.5 text-accent" />
                     {lead.email}
                   </a>
-                  <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                    <Phone className="h-3.5 w-3.5 text-accent" />
-                    {lead.phone}
-                  </span>
+                  {lead.phone && (
+                    <span className="inline-flex items-center gap-1.5 text-ink-muted">
+                      <Phone className="h-3.5 w-3.5 text-accent" />
+                      {lead.phone}
+                    </span>
+                  )}
                 </div>
               </div>
             ))}

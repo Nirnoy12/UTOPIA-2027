@@ -46,16 +46,16 @@ export default function EventsOGImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div style={{ fontSize: 74, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.04 }}>
-            Dance • Music • Fashion • Theatre
+            Music • Dance • Art • Fashion
           </div>
           <div style={{ fontSize: 28, opacity: 0.78 }}>
-            Day &amp; Night inter-college cultural stages &amp; two celebrity headline pro-shows.
+            On-stage &amp; off-stage competitions plus three major live performances.
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, fontWeight: 600, color: accent }}>
           <span>29 – 30 January 2027 • MCKVIE Liluah</span>
-          <span style={{ color: ink, opacity: 0.7 }}>{skin.copy.themeName}</span>
+          <span style={{ color: ink, opacity: 0.7 }}>UTOPIA 2K27</span>
         </div>
       </div>
     ),

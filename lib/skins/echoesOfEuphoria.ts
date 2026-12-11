@@ -122,18 +122,18 @@ export const echoesOfEuphoriaSkin: ThemeSkin = {
   },
   copy: {
     themeName: "Echoes of Euphoria",
-    themeBadge: "29–30 Jan 2027 • Echoes of Euphoria",
-    heroEyebrow: "Annual College Cultural, Music & Dance Festival",
+    themeBadge: "29–30 Jan 2027 • MCKVIE Campus",
+    heroEyebrow: "Annual Cultural Festival · MCKV Institute of Engineering",
     subheadline:
-      "A celebration of culture, art and expression — sunlit courtyard choruses, packed amphitheater steps, and shared joy that carries till dusk.",
+      "UTOPIA 2K27 is the annual cultural festival of MCKV Institute of Engineering, celebrating music, dance, art, fashion, creativity, and student talent.",
     marqueeLine:
-      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • LIVE MUSIC • DANCE BATTLES • FASHION",
-    posterCaption: "UTOPIA 2027 Courtyard • MCKVIE Campus, Liluah",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH, HOWRAH • MUSIC • DANCE • ART • FASHION • CREATIVITY • STUDENT TALENT",
+    posterCaption: "UTOPIA 2K27 • MCKVIE Campus, Liluah",
     sectionIntros: {
       about: "Every voice in the courtyard multiplying the energy on stage.",
       playable: "Trigger sunlit harmonic chords and watch acoustic echoes radiate.",
-      events: "High-energy crew battles, vocals, and main-stage spectacles.",
-      sponsors: "Joyful consumer moments anchored across two packed winter campus days.",
+      events: "On-stage and off-stage competitions alongside three major live performances.",
+      sponsors: "High-visibility campus partnerships at MCKV Institute of Engineering.",
     },
   },
   logoSlot: {

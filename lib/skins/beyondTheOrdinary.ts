@@ -122,18 +122,18 @@ export const beyondTheOrdinarySkin: ThemeSkin = {
   },
   copy: {
     themeName: "Beyond The Ordinary",
-    themeBadge: "29–30 Jan 2027 • Beyond Edition",
-    heroEyebrow: "Annual College Cultural, Music & Dance Festival",
+    themeBadge: "29–30 Jan 2027 • MCKVIE Campus",
+    heroEyebrow: "Annual Cultural Festival · MCKV Institute of Engineering",
     subheadline:
-      "A celebration of culture, art and expression — unexpected stage forms, bold collaborations, and original performances past the script.",
+      "UTOPIA 2K27 is the annual cultural festival of MCKV Institute of Engineering, celebrating music, dance, art, fashion, creativity, and student talent.",
     marqueeLine:
-      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • DANCE • MUSIC • FASHION • FILM • ART",
-    posterCaption: "UTOPIA 2027 Monograph • MCKVIE Campus, Liluah",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH, HOWRAH • MUSIC • DANCE • ART • FASHION • CREATIVITY • STUDENT TALENT",
+    posterCaption: "UTOPIA 2K27 • MCKVIE Campus, Liluah",
     sectionIntros: {
       about: "Built for artists who stretch every stage dimension past convention.",
       playable: "Test the gallery chamber strings — precision acoustic harmonics on cue.",
-      events: "Unfamiliar formats alongside flagship inter-college battles.",
-      sponsors: "Sharply positioned brand canvases across high-footfall stages.",
+      events: "On-stage and off-stage competitions alongside three major live performances.",
+      sponsors: "High-visibility campus partnerships at MCKV Institute of Engineering.",
     },
   },
   logoSlot: {

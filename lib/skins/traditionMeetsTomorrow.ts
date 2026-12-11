@@ -121,19 +121,19 @@ export const traditionMeetsTomorrowSkin: ThemeSkin = {
     routeWipeStyle: "selvedge-peel",
   },
   copy: {
-    themeName: "Tradition Meets Tomorrow",
+    themeName: "UTOPIA 2K27",
     themeBadge: "29–30 Jan 2027 • MCKVIE Campus",
-    heroEyebrow: "Annual College Cultural, Music & Dance Festival",
+    heroEyebrow: "Annual Cultural Festival · MCKV Institute of Engineering",
     subheadline:
-      "A celebration of culture, art and expression — hand-printed warmth meets live stage craft across MCKV Institute of Engineering.",
+      "UTOPIA 2K27 is the annual cultural festival of MCKV Institute of Engineering, celebrating music, dance, art, fashion, creativity, and student talent.",
     marqueeLine:
-      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • DANCE • MUSIC • FASHION • THEATRE • ART",
-    posterCaption: "UTOPIA 2027 Broadsheet • MCKVIE Campus, Liluah",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH, HOWRAH • MUSIC • DANCE • ART • FASHION • CREATIVITY • STUDENT TALENT",
+    posterCaption: "UTOPIA 2K27 • MCKVIE Campus, Liluah",
     sectionIntros: {
-      about: "Rooted craft meeting next-wave campus stage performance.",
+      about: "Celebrating music, dance, art, fashion, creativity, and student talent.",
       playable: "Strike a rhythm on the Courtyard Loom — tuned to a 16-beat pulse.",
-      events: "Culture-forward competitions, street cyphers, and stage showcases.",
-      sponsors: "High-visibility campus partnerships with measurable festival reach.",
+      events: "On-stage and off-stage competitions plus three major live performances.",
+      sponsors: "High-visibility campus partnerships with MCKV Institute of Engineering.",
     },
   },
   logoSlot: {

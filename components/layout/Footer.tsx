@@ -73,7 +73,7 @@ export function Footer() {
               Edition &amp; Campus
             </h2>
             <p className="pt-1 font-medium text-[#F5F4F0]">{SITE_CONFIG.hostInstitute}</p>
-            <p>{SITE_CONFIG.dateLabel} · Two Headline Artist Nights</p>
+            <p>{SITE_CONFIG.dateLabel}</p>
             <p>{SITE_CONFIG.venueAddress}</p>
             <a
               href={SITE_CONFIG.mapsUrl}

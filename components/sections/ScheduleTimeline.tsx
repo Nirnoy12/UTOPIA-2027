@@ -98,7 +98,7 @@ export function ScheduleTimeline() {
               className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#fcf6ea]"
               style={{ fontSize: "clamp(2.8rem, 6.2vw, 5.4rem)" }}
             >
-              Two Days In Sequence.
+              Schedule Announcing Soon.
             </h1>
             <p className="max-w-xl text-sm leading-relaxed text-[#fcf6ea]/75 sm:text-base">
               {dayMeta.subtitle}
@@ -171,10 +171,10 @@ export function ScheduleTimeline() {
                 </div>
                 <div className="z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-highlight/50 bg-[#070910] text-center shadow-2xl">
                   <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-highlight">
-                    Slot Time
+                    Status
                   </span>
                   <span className="mt-0.5 font-display text-sm font-bold text-[#fcf6ea] tabular-nums-strict">
-                    {activeSlot?.time ?? "09:30 AM"}
+                    {activeSlot?.time ?? "TBA"}
                   </span>
                 </div>
               </div>
@@ -198,7 +198,9 @@ export function ScheduleTimeline() {
           {/* Scannable Schedule Slots (Desktop + Plain Mobile List) */}
           <div className="space-y-4 lg:col-span-7">
             <h2 className="font-display text-2xl font-bold tracking-tight text-highlight">
-              {dayMeta.label} Lineup ({slots.length} Slots)
+              {SCHEDULE_SLOTS.length > 0
+                ? `${dayMeta.label} Lineup (${slots.length} Slots)`
+                : "Official Schedule"}
             </h2>
 
             {slots.length > 0 ? (
@@ -264,6 +266,12 @@ export function ScheduleTimeline() {
                   </div>
                 );
               })
+            ) : SCHEDULE_SLOTS.length === 0 ? (
+              <TBA
+                badgeText="29–30 Jan 2027"
+                title="Detailed Event Timings Announcing Soon"
+                description="UTOPIA 2K27 takes place on 29 & 30 January 2027 at MCKV Institute of Engineering, Liluah, Howrah. The event-wise schedule will be published here once finalised."
+              />
             ) : (
               <TBA
                 badgeText="Filtered Out"

@@ -122,18 +122,18 @@ export const symphonyOfDreamsSkin: ThemeSkin = {
   },
   copy: {
     themeName: "A Symphony of Dreams",
-    themeBadge: "29–30 Jan 2027 • A Symphony of Dreams",
-    heroEyebrow: "Annual College Cultural, Music & Dance Festival",
+    themeBadge: "29–30 Jan 2027 • MCKVIE Campus",
+    heroEyebrow: "Annual Cultural Festival · MCKV Institute of Engineering",
     subheadline:
-      "A celebration of culture, art and expression — twilight ragas, choreographed ensembles, and unhurried stages after sundown.",
+      "UTOPIA 2K27 is the annual cultural festival of MCKV Institute of Engineering, celebrating music, dance, art, fashion, creativity, and student talent.",
     marqueeLine:
-      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH • TWO HEADLINE ARTISTS • ACOUSTICS • ENSEMBLES • THEATRE",
-    posterCaption: "UTOPIA 2027 Vellum Folio • MCKVIE Campus, Liluah",
+      "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH, HOWRAH • MUSIC • DANCE • ART • FASHION • CREATIVITY • STUDENT TALENT",
+    posterCaption: "UTOPIA 2K27 • MCKVIE Campus, Liluah",
     sectionIntros: {
-      about: "When dusk gathers across the quad, individual performances weave into one score.",
+      about: "Celebrating music, dance, art, fashion, creativity, and student talent.",
       playable: "Draw your cursor across the evening staves to hear soft pentatonic chords.",
-      events: "Orchestral suites, acoustic solos, fashion choreography, and stage drama.",
-      sponsors: "Poetic brand stature aligned with discerning campus audiences.",
+      events: "On-stage and off-stage competitions alongside three major live performances.",
+      sponsors: "High-visibility campus partnerships at MCKV Institute of Engineering.",
     },
   },
   logoSlot: {
