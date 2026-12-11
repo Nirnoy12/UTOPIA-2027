@@ -92,7 +92,6 @@ function EventActionCard({ event }: { event: EventItem }) {
           </div>
         </div>
 
-        {/* Dedicated Student Register Button + Rulebook Link inside every card */}
         <div className="mt-5 flex items-center gap-2.5 pt-1">
           <a
             href={event.registrationUrl}
@@ -116,18 +115,27 @@ function EventActionCard({ event }: { event: EventItem }) {
 }
 
 /**
- * Lorenzi-inspired Day 1 Orbital Dial Carousel (Desktop orbital rotation wheel + mobile rail).
- * Matches reference motion: rotating thumbnail ring on the left, layered dual square preview center,
- * numbered readout tracks & explicit Register button on the right.
+ * Full-bleed Open Day 1 Orbital Dial Stage matching reference video (00:01–00:07):
+ * - Open 100vw x 100vh dark charcoal cosmic canvas (NOT trapped inside a card box)
+ * - Semicircular rotating thumbnail wheel on left responding smoothly to wheel / click / arrows
+ * - Layered staggered dual square covers in the center with floating 4-point star
+ * - Right editorial tracklist + Register CTA + Rulebook link
+ * - Zero extra "5 Active Productions" list underneath
  */
-function DayOneOrbitalStage({ events }: { events: EventItem[] }) {
+function DayOneFullScreenOrbital({
+  events,
+  onSwitchView,
+}: {
+  events: EventItem[];
+  onSwitchView: (mode: EventsViewMode) => void;
+}) {
   const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
   const [activeIdx, setActiveIdx] = useState(0);
+  const [activeSlot, setActiveSlot] = useState(0);
 
-  // Repeat Day 1 events around 10 orbital nodes so the semicircular ring feels continuous like a vinyl wheel
   const orbitalNodes = useMemo(() => {
     if (events.length === 0) return [];
-    const totalSlots = Math.max(10, events.length * 2);
+    const totalSlots = Math.max(12, events.length * 3);
     return Array.from({ length: totalSlots }, (_, slotIdx) => ({
       slotIdx,
       eventIdx: slotIdx % events.length,
@@ -135,41 +143,81 @@ function DayOneOrbitalStage({ events }: { events: EventItem[] }) {
     }));
   }, [events]);
 
-  const [activeSlot, setActiveSlot] = useState(0);
   const wheelNodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const targetRotationRef = useRef(0);
   const currentRotationRef = useRef(0);
-  const wheelThrottleRef = useRef(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const scrollToEventIndex = useCallback(
+    (targetIdx: number) => {
+      const clamped = Math.max(0, Math.min(events.length - 1, targetIdx));
+      if (isDesktopPointer && !prefersReducedMotion && trackRef.current) {
+        const el = trackRef.current;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+        const targetY =
+          events.length > 1
+            ? top + (clamped / (events.length - 1)) * scrollable
+            : top;
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      } else {
+        targetRotationRef.current = clamped;
+        setActiveSlot(clamped);
+        setActiveIdx(clamped);
+      }
+    },
+    [events.length, isDesktopPointer, prefersReducedMotion]
+  );
 
   const stepSlot = useCallback(
     (delta: -1 | 1) => {
-      if (orbitalNodes.length === 0 || events.length === 0) return;
-      setActiveSlot((prev) => {
-        const next = prev + delta;
-        targetRotationRef.current = next;
-        const wrappedIdx = ((next % events.length) + events.length) % events.length;
-        setActiveIdx(wrappedIdx);
-        return next;
-      });
+      if (events.length === 0) return;
+      const next = (activeIdx + delta + events.length) % events.length;
+      scrollToEventIndex(next);
     },
-    [orbitalNodes.length, events.length]
+    [activeIdx, events.length, scrollToEventIndex]
   );
 
   const jumpToSlot = useCallback(
     (slotIdx: number, eventIdx: number) => {
-      targetRotationRef.current = slotIdx;
       setActiveSlot(slotIdx);
-      setActiveIdx(eventIdx);
+      scrollToEventIndex(eventIdx);
     },
-    []
+    [scrollToEventIndex]
   );
 
-  // Smooth spring-damped circular orbital wheel animation
+  // Scroll-linked orbital rotation across tall 360vh sticky runway on desktop
+  useEffect(() => {
+    if (!isDesktopPointer || prefersReducedMotion) return;
+
+    const updateFromScroll = () => {
+      const el = trackRef.current;
+      if (!el || events.length <= 1) return;
+      const rect = el.getBoundingClientRect();
+      const scrollable = Math.max(1, rect.height - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+      const continuousIdx = progress * (events.length - 1);
+      targetRotationRef.current = continuousIdx;
+      const nearest = Math.round(continuousIdx);
+      setActiveIdx((prev) => (prev === nearest ? prev : nearest));
+      setActiveSlot((prev) => (prev === nearest ? prev : nearest));
+    };
+
+    updateFromScroll();
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+    window.addEventListener("resize", updateFromScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateFromScroll);
+      window.removeEventListener("resize", updateFromScroll);
+    };
+  }, [isDesktopPointer, prefersReducedMotion, events.length]);
+
+  // Smooth spring-damped circular orbital ring positioning
   useEffect(() => {
     if (prefersReducedMotion || !isDesktopPointer || orbitalNodes.length === 0) return;
 
     const total = orbitalNodes.length;
-    const radius = 215;
+    const radius = 250;
 
     let rafId = 0;
     const animateWheel = () => {
@@ -182,15 +230,14 @@ function DayOneOrbitalStage({ events }: { events: EventItem[] }) {
         const el = wheelNodeRefs.current[i];
         if (!el) continue;
 
-        // Place active index at 0 rad (3 o'clock pointing right toward the main cover preview)
         const rel = i - curRot;
         const angle = (rel / total) * Math.PI * 2;
         const x = Math.cos(angle) * radius;
         const y = Math.sin(angle) * radius;
 
         const focusWeight = Math.max(0, Math.cos(angle));
-        const scale = 0.62 + focusWeight * 0.52;
-        const opacity = 0.28 + focusWeight * 0.72;
+        const scale = 0.64 + focusWeight * 0.46;
+        const opacity = 0.24 + focusWeight * 0.76;
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
@@ -209,70 +256,93 @@ function DayOneOrbitalStage({ events }: { events: EventItem[] }) {
 
   return (
     <div
-      onWheel={(e) => {
-        if (!isDesktopPointer) return;
-        const now = performance.now();
-        if (Math.abs(e.deltaY) < 16 || now - wheelThrottleRef.current < 150) return;
-        wheelThrottleRef.current = now;
-        stepSlot(e.deltaY > 0 ? 1 : -1);
-      }}
-      className="relative overflow-hidden rounded-[2rem] border border-[#fcf6ea]/15 bg-[#0a0b0f] text-[#fcf6ea] shadow-elev-4"
+      ref={trackRef}
+      className={cn(
+        "relative w-full bg-[#121316]",
+        isDesktopPointer && !prefersReducedMotion ? "h-[360vh]" : "min-h-screen"
+      )}
     >
-      {/* Calm atmospheric studio mist orbs softly floating behind Stage 1 (zero flicker/strobe) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <section
+        aria-label="Day 1 Interactive Orbital Events Stage"
+        className={cn(
+          "sticky top-0 flex w-full flex-col justify-between overflow-hidden bg-[#121316] text-[#fcf6ea]",
+          isDesktopPointer && !prefersReducedMotion ? "h-screen" : "min-h-screen"
+        )}
+      >
+      {/* Atmospheric soft mist/bokeh orbs echoing the dark studio backdrop of the video */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
         <div
-          className="absolute -left-24 top-10 h-96 w-96 rounded-full opacity-25 blur-[95px]"
-          style={{ background: "radial-gradient(circle, rgba(245,192,78,0.42), transparent 70%)" }}
+          className="absolute left-[18%] top-[18%] h-[420px] w-[420px] rounded-full opacity-20 blur-[120px]"
+          style={{ background: "radial-gradient(circle, rgba(255,255,255,0.45), transparent 70%)" }}
         />
         <div
-          className="absolute bottom-0 right-10 h-96 w-96 rounded-full opacity-30 blur-[110px]"
-          style={{ background: "radial-gradient(circle, rgba(200,75,38,0.38), transparent 70%)" }}
+          className="absolute right-[10%] top-[28%] h-[460px] w-[460px] rounded-full opacity-20 blur-[130px]"
+          style={{ background: "radial-gradient(circle, rgba(215,195,175,0.35), transparent 72%)" }}
         />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_55%_40%,rgba(255,255,255,0.06),transparent_65%)]" />
+        <div
+          className="absolute bottom-[-8%] left-[42%] h-[360px] w-[520px] rounded-full opacity-20 blur-[120px]"
+          style={{ background: "radial-gradient(circle, rgba(200,75,38,0.22), transparent 70%)" }}
+        />
       </div>
 
-      {/* Top Subtle Studio Strip */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#fcf6ea]/10 px-6 py-4 sm:px-8">
-        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#fcf6ea]/70">
-          <span className="h-2 w-2 rounded-full bg-accent" />
-          <span>DAY 01 · OPENING STAGE ORBITAL DECK</span>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-[11px] text-[#fcf6ea]/65">
-          <span>SCROLL WHEEL OR CLICK ORBIT THUMBNAILS</span>
-          <div className="flex items-center gap-1 pl-2">
-            <button
-              type="button"
-              onClick={() => stepSlot(-1)}
-              aria-label="Previous Day 1 event on orbital wheel"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/20 text-[#fcf6ea] transition-colors hover:bg-[#fcf6ea] hover:text-[#07090f]"
-            >
-              <ChevronUp className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => stepSlot(1)}
-              aria-label="Next Day 1 event on orbital wheel"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/20 text-[#fcf6ea] transition-colors hover:bg-[#fcf6ea] hover:text-[#07090f]"
-            >
-              <ChevronDown className="h-4 w-4" />
-            </button>
-          </div>
+      {/* Subtle Floating Top Bar inside Open Canvas */}
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-24 sm:px-8 sm:pt-28">
+        <button
+          type="button"
+          onClick={() => onSwitchView("choose")}
+          className="inline-flex items-center gap-2 rounded-full border border-[#fcf6ea]/20 bg-[#fcf6ea]/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#fcf6ea]/85 transition-colors hover:bg-[#fcf6ea] hover:text-[#07090f]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          Choose Day
+        </button>
+
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
+          <span className="rounded-full bg-[#fcf6ea] px-3 py-1 font-bold text-[#07090f]">
+            Day 01 · Stage Orbit
+          </span>
+          <button
+            type="button"
+            onClick={() => onSwitchView("day-2")}
+            className="rounded-full border border-[#fcf6ea]/20 px-3 py-1 text-[#fcf6ea]/70 transition-colors hover:border-[#fcf6ea] hover:text-[#fcf6ea]"
+          >
+            Day 02
+          </button>
+          <button
+            type="button"
+            onClick={() => onSwitchView("offstage")}
+            className="rounded-full border border-[#fcf6ea]/20 px-3 py-1 text-[#fcf6ea]/70 transition-colors hover:border-[#fcf6ea] hover:text-[#fcf6ea]"
+          >
+            Off-Stage
+          </button>
         </div>
       </div>
 
-      {/* Main 3-Zone Lorenzi Orbital Composition */}
-      <div className="relative z-10 grid items-center gap-8 px-5 py-8 sm:px-8 lg:min-h-[600px] lg:grid-cols-12 lg:gap-6 lg:py-10">
-        {/* ZONE 1 (Left Desktop): Rotating Circular Thumbnail Wheel */}
+      {/* Main Open-Stage 3-Zone Composition (Edge-to-edge, no inner card chrome) */}
+      <div className="relative z-10 mx-auto my-auto grid w-full max-w-[1440px] items-center gap-8 px-4 py-8 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:py-4">
+        {/* ZONE 1 (Left): Wide Open Circular Orbital Ring */}
         {isDesktopPointer && !prefersReducedMotion ? (
-          <div className="relative hidden h-[490px] items-center justify-center lg:col-span-4 lg:flex">
-            {/* Orbit guide hairline */}
-            <div
+          <div className="relative hidden h-[560px] items-center justify-center lg:col-span-4 lg:flex">
+            {/* Ambient subtle 4-point star near the mouth of the wheel */}
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
               aria-hidden="true"
-              className="pointer-events-none absolute h-[430px] w-[430px] -translate-x-10 rounded-full border border-[#fcf6ea]/10"
-            />
-            <div className="relative flex h-full w-full -translate-x-10 items-center justify-center">
+              className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[#fcf6ea]/80 drop-shadow-[0_0_8px_rgba(255,255,255,0.65)]"
+            >
+              <path
+                d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"
+                fill="currentColor"
+              />
+            </svg>
+
+            <div className="relative flex h-full w-full -translate-x-24 items-center justify-center">
               {orbitalNodes.map((node, i) => {
-                const isSelected = ((activeSlot % orbitalNodes.length) + orbitalNodes.length) % orbitalNodes.length === i;
+                const isSelected =
+                  ((activeSlot % orbitalNodes.length) + orbitalNodes.length) %
+                    orbitalNodes.length ===
+                  i;
                 return (
                   <button
                     key={node.slotIdx}
@@ -283,17 +353,17 @@ function DayOneOrbitalStage({ events }: { events: EventItem[] }) {
                     onClick={() => jumpToSlot(i, node.eventIdx)}
                     aria-label={`Select Day 1 event ${node.event.title}`}
                     className={cn(
-                      "absolute h-[68px] w-[68px] overflow-hidden rounded-lg border bg-[#12141c] shadow-[0_12px_28px_rgba(0,0,0,0.65)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight",
+                      "absolute h-[66px] w-[66px] overflow-hidden border bg-[#191b22] shadow-[0_14px_30px_rgba(0,0,0,0.6)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight",
                       isSelected
-                        ? "border-highlight ring-2 ring-highlight/50"
-                        : "border-[#fcf6ea]/20 hover:border-[#fcf6ea]/65"
+                        ? "border-[#fcf6ea] ring-2 ring-[#fcf6ea]/45"
+                        : "border-[#fcf6ea]/20 hover:border-[#fcf6ea]/70"
                     )}
                   >
                     <Image
                       src={node.event.image}
                       alt={node.event.title}
                       fill
-                      sizes="70px"
+                      sizes="68px"
                       className="object-cover"
                     />
                   </button>
@@ -302,7 +372,7 @@ function DayOneOrbitalStage({ events }: { events: EventItem[] }) {
             </div>
           </div>
         ) : (
-          /* Mobile / Reduced Motion Touch Strip */
+          /* Mobile horizontal thumbnail selector strip */
           <div className="flex gap-2.5 overflow-x-auto pb-2 lg:hidden">
             {events.map((ev, idx) => (
               <button
@@ -313,120 +383,107 @@ function DayOneOrbitalStage({ events }: { events: EventItem[] }) {
                   setActiveSlot(idx);
                 }}
                 className={cn(
-                  "relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border transition-transform active:scale-95",
+                  "relative h-16 w-16 shrink-0 overflow-hidden border transition-transform active:scale-95",
                   idx === activeIdx
-                    ? "border-highlight ring-2 ring-highlight/40"
-                    : "border-[#fcf6ea]/20 opacity-65"
+                    ? "border-[#fcf6ea] ring-2 ring-[#fcf6ea]/45"
+                    : "border-[#fcf6ea]/20 opacity-60"
                 )}
               >
-                <Image
-                  src={ev.image}
-                  alt={ev.title}
-                  fill
-                  sizes="64px"
-                  className="object-cover"
-                />
+                <Image src={ev.image} alt={ev.title} fill sizes="64px" className="object-cover" />
               </button>
             ))}
           </div>
         )}
 
-        {/* ZONE 2 (Center): Layered Dual Square Artwork Sleeves */}
+        {/* ZONE 2 (Center): Layered Overlapping Dual Square Cards */}
         <div className="relative flex items-center justify-center lg:col-span-4">
-          {/* Offset Secondary Backing Sleeve (matches overlapping LP sleeve in reference 00:01–00:06) */}
-          <div
-            aria-hidden="true"
-            className="relative hidden aspect-square w-64 translate-x-6 translate-y-6 overflow-hidden rounded-xl border border-[#fcf6ea]/15 bg-[#141720] opacity-55 shadow-2xl sm:block lg:w-72"
-          >
-            <Image
-              src={backingEvent.image}
-              alt=""
-              fill
-              sizes="288px"
-              className="object-cover blur-[1px] saturate-75"
-            />
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeEvent.id}
-              initial={{ opacity: 0, scale: 0.92, y: 14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: -10 }}
-              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="relative aspect-square w-full max-w-[330px] overflow-hidden rounded-xl border border-[#fcf6ea]/25 bg-[#12141b] shadow-[0_28px_70px_rgba(0,0,0,0.75)] sm:-ml-52"
+          <div className="relative flex items-center justify-center">
+            {/* Staggered Back Cover peeking bottom-right exactly like reference LP stack */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-10 -right-8 hidden aspect-square w-64 overflow-hidden border border-[#fcf6ea]/15 bg-[#1b1c22] opacity-80 shadow-[0_24px_60px_rgba(0,0,0,0.65)] sm:block lg:w-72"
             >
               <Image
-                src={activeEvent.image}
-                alt={`${activeEvent.title} — ${activeEvent.subtitle}`}
+                src={backingEvent.image}
+                alt=""
                 fill
-                sizes="(max-width: 768px) 90vw, 330px"
-                className="object-cover"
-                priority
+                sizes="288px"
+                className="object-cover saturate-75"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07090f]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#fcf6ea]/90">
-                <span>{activeEvent.serial} · {activeEvent.category}</span>
-                <span className="text-highlight">{activeEvent.timeLabel}</span>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+
+            <AnimatePresence mode="popLayout">
+              <motion.div
+                key={activeEvent.id}
+                initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 aspect-square w-72 overflow-hidden border border-[#fcf6ea]/25 bg-[#16171d] shadow-[0_32px_90px_rgba(0,0,0,0.78)] sm:w-80 lg:w-[340px]"
+              >
+                <Image
+                  src={activeEvent.image}
+                  alt={`${activeEvent.title} — ${activeEvent.subtitle}`}
+                  fill
+                  sizes="(max-width: 768px) 85vw, 340px"
+                  className="object-cover"
+                  priority
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
-        {/* ZONE 3 (Right): Editorial Readout, Numbered Details & Explicit Register CTA */}
-        <div className="flex flex-col justify-center lg:col-span-4 lg:pl-4">
-          <AnimatePresence mode="wait">
+        {/* ZONE 3 (Right): Clean Minimal Spec Readout & Register Button */}
+        <div className="flex flex-col justify-center lg:col-span-4 lg:pl-8">
+          <AnimatePresence mode="popLayout">
             <motion.div
               key={activeEvent.id}
-              initial={{ opacity: 0, x: 14 }}
+              initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -10 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-4"
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-5"
             >
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-highlight">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#fcf6ea]/60">
                 {activeEvent.subtitle} · {activeEvent.dateLabel}
               </div>
 
-              <h2 className="font-display text-3xl font-extrabold uppercase tracking-[-0.03em] text-[#fcf6ea] sm:text-4xl">
+              <h1 className="font-display text-3xl font-light uppercase tracking-[0.04em] text-[#fcf6ea] sm:text-5xl">
                 {activeEvent.title}
-              </h2>
+              </h1>
 
-              <p className="text-xs leading-relaxed text-[#fcf6ea]/75 sm:text-sm">
-                {activeEvent.tagline}
-              </p>
-
-              {/* Numbered Specs Tracklist matching video aesthetic */}
-              <div className="divide-y divide-[#fcf6ea]/12 border-y border-[#fcf6ea]/12 font-mono text-[11px]">
-                <div className="flex items-center justify-between py-2.5">
-                  <span className="text-[#fcf6ea]/50">01 PRIZE POOL</span>
-                  <span className="font-semibold text-[#fcf6ea]">{activeEvent.prizePool}</span>
+              {/* Minimal Ruled Tracklist-style Specs matching video 00:01–00:07 */}
+              <div className="space-y-2.5 border-t border-[#fcf6ea]/15 pt-4 font-mono text-xs">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[#fcf6ea]/50">01 &nbsp; PRIZE POOL</span>
+                  <span className="text-[#fcf6ea]/90">{activeEvent.prizePool}</span>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
-                  <span className="text-[#fcf6ea]/50">02 TEAM SIZE</span>
-                  <span className="font-semibold text-[#fcf6ea]">{activeEvent.teamSize}</span>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[#fcf6ea]/50">02 &nbsp; TEAM SIZE</span>
+                  <span className="text-[#fcf6ea]/90">{activeEvent.teamSize}</span>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
-                  <span className="text-[#fcf6ea]/50">03 STAGE & SLOT</span>
-                  <span className="font-semibold text-[#fcf6ea]">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[#fcf6ea]/50">03 &nbsp; STAGE &amp; TIME</span>
+                  <span className="text-[#fcf6ea]/90">
                     {activeEvent.timeLabel} · {activeEvent.venue}
                   </span>
                 </div>
               </div>
 
-              {/* Action Buttons Inside Showcase Card */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* Register Action Link inside Showcase + Full Rulebook */}
+              <div className="flex flex-wrap items-center gap-4 pt-3 font-mono text-xs uppercase tracking-[0.18em]">
                 <a
                   href={activeEvent.registrationUrl}
                   {...EXTERNAL_LINK_PROPS}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#fcf6ea] shadow-[0_12px_30px_rgba(200,75,38,0.35)] transition-transform hover:-translate-y-0.5 hover:bg-highlight hover:text-[#07090f]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-accent px-6 py-2.5 font-bold text-[#fcf6ea] transition-transform hover:-translate-y-0.5 hover:bg-highlight hover:text-[#07090f]"
                 >
                   Register Now
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <TransitionLink
                   href={`/events/${activeEvent.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/25 bg-[#fcf6ea]/5 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#fcf6ea] transition-colors hover:border-highlight hover:text-highlight"
+                  className="inline-flex items-center gap-1.5 text-[#fcf6ea]/75 transition-colors hover:text-[#fcf6ea]"
                 >
                   Rulebook
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -436,6 +493,32 @@ function DayOneOrbitalStage({ events }: { events: EventItem[] }) {
           </AnimatePresence>
         </div>
       </div>
+
+      {/* Bottom Open Studio Controls & Index */}
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#fcf6ea]/55 sm:px-8">
+        <span>
+          0{activeIdx + 1} / 0{events.length} · Scroll Wheel To Rotate Orbit
+        </span>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => stepSlot(-1)}
+            aria-label="Previous Day 1 event on orbital wheel"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 text-[#fcf6ea] hover:bg-[#fcf6ea] hover:text-[#07090f]"
+          >
+            <ChevronUp className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => stepSlot(1)}
+            aria-label="Next Day 1 event on orbital wheel"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 text-[#fcf6ea] hover:bg-[#fcf6ea] hover:text-[#07090f]"
+          >
+            <ChevronDown className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+      </section>
     </div>
   );
 }
@@ -459,11 +542,10 @@ export function EventsExplorer() {
   );
 
   const visiblePool = useMemo(() => {
-    if (activeView === "day-1") return day1Events;
     if (activeView === "day-2") return day2Events;
     if (activeView === "offstage") return offstageEvents;
     return EVENTS_DATA;
-  }, [activeView, day1Events, day2Events, offstageEvents]);
+  }, [activeView, day2Events, offstageEvents]);
 
   const filteredEvents = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -487,16 +569,22 @@ export function EventsExplorer() {
     }
   };
 
+  // DAY 1: Render ONLY the full-screen open Orbital Dial showcase (no header box, no extra "5 Active Productions" below)
+  if (activeView === "day-1") {
+    return (
+      <div className="bg-[#121316]">
+        <RouteIntro variant="deck-fan" chapterCode="03" label="Day 1 Orbit" />
+        <DayOneFullScreenOrbital events={day1Events} onSwitchView={switchView} />
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-x-clip bg-bg text-ink">
-      <RouteIntro
-        variant="deck-fan"
-        chapterCode="03"
-        label="Choose Your Day"
-      />
+      <RouteIntro variant="deck-fan" chapterCode="03" label="Choose Your Day" />
 
-      <section className="mx-auto max-w-[1360px] px-4 pb-14 pt-28 sm:px-6 sm:pt-34 lg:px-10">
-        {/* Top Choose Your Day Header & View Switcher */}
+      <section className="mx-auto max-w-[1360px] px-4 pb-16 pt-28 sm:px-6 sm:pt-34 lg:px-10">
+        {/* Top Choose Your Day Header */}
         <div className="border-b border-ink/15 pb-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
@@ -522,10 +610,9 @@ export function EventsExplorer() {
             Choose Your Day.
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-            Step into Day 1&apos;s interactive orbital showcase, preview Day 2&apos;s finale stage, or browse all combined Off-Stage battles running across both festival days.
+            Pick Day 1 for the open interactive orbital showcase, explore Day 2 finale events, or scroll all combined Off-Stage competitions below.
           </p>
 
-          {/* Top View Tabs */}
           <div
             role="tablist"
             aria-label="Choose festival day or off-stage arena"
@@ -562,12 +649,9 @@ export function EventsExplorer() {
           </div>
         </div>
 
-        {/* ================================================================= */}
-        {/* VIEW 1: CHOOSE YOUR DAY (2 SIDES FOR DAY 1 / DAY 2 + COMBINED BAR) */}
-        {/* ================================================================= */}
+        {/* VIEW 1: CHOOSE YOUR DAY (2 SIDES FOR DAY 1 & DAY 2 + COMBINED OFF-STAGE BAR) */}
         {activeView === "choose" && (
           <div className="mt-8 space-y-6">
-            {/* Two Split Stage Sides: Day 1 (Left) & Day 2 (Right) */}
             <div className="grid gap-5 md:grid-cols-2">
               {/* LEFT SIDE: DAY 1 */}
               <button
@@ -596,7 +680,6 @@ export function EventsExplorer() {
                   </span>
                 </div>
 
-                {/* Mini Orbital Ring Motif inside Day 1 card */}
                 <div className="relative z-10 my-6 flex items-center gap-3">
                   <div className="flex -space-x-3">
                     {day1Events.slice(0, 4).map((ev) => (
@@ -604,13 +687,7 @@ export function EventsExplorer() {
                         key={ev.id}
                         className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-[#08090d] transition-transform duration-500 group-hover:translate-x-1"
                       >
-                        <Image
-                          src={ev.image}
-                          alt={ev.title}
-                          fill
-                          sizes="48px"
-                          className="object-cover"
-                        />
+                        <Image src={ev.image} alt={ev.title} fill sizes="48px" className="object-cover" />
                       </div>
                     ))}
                   </div>
@@ -667,13 +744,7 @@ export function EventsExplorer() {
                         key={ev.id}
                         className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-[#120d10] transition-transform duration-500 group-hover:translate-x-1"
                       >
-                        <Image
-                          src={ev.image}
-                          alt={ev.title}
-                          fill
-                          sizes="48px"
-                          className="object-cover"
-                        />
+                        <Image src={ev.image} alt={ev.title} fill sizes="48px" className="object-cover" />
                       </div>
                     ))}
                   </div>
@@ -697,7 +768,7 @@ export function EventsExplorer() {
               </button>
             </div>
 
-            {/* COMBINED FULL-WIDTH BAR BELOW BOTH: OFF-STAGE EVENTS (DAY 1 + DAY 2) */}
+            {/* COMBINED FULL-WIDTH BAR BELOW BOTH: OFF-STAGE EVENTS (DAY 1 & DAY 2) */}
             <div className="rounded-[2rem] border border-ink/20 bg-[#0b0d14] p-6 text-[#fcf6ea] shadow-elev-3 sm:p-8">
               <div className="flex flex-col justify-between gap-4 border-b border-[#fcf6ea]/12 pb-5 md:flex-row md:items-center">
                 <div>
@@ -713,7 +784,7 @@ export function EventsExplorer() {
                     Off-Stage Arena, Literary &amp; Creative Labs
                   </h2>
                   <p className="mt-1 text-xs text-[#fcf6ea]/70 sm:text-sm">
-                    Open across both festival days in the Seminar Halls, Esports Arena, and Craft Promenade. Register directly below.
+                    Open across both festival days in the Seminar Halls, Esports Arena, and Craft Promenade. Register directly inside any card.
                   </p>
                 </div>
 
@@ -727,7 +798,6 @@ export function EventsExplorer() {
                 </button>
               </div>
 
-              {/* Compact Interactive Strip of Off-Stage Events with direct Register buttons */}
               <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {offstageEvents.map((ev) => (
                   <div
@@ -767,106 +837,95 @@ export function EventsExplorer() {
           </div>
         )}
 
-        {/* ================================================================= */}
-        {/* VIEW 2: DAY 1 ORBITAL DIAL HERO STAGE                             */}
-        {/* ================================================================= */}
-        {activeView === "day-1" && (
-          <div className="mt-8">
-            <DayOneOrbitalStage events={day1Events} />
+        {/* VIEW 2 & 3: DAY 2 & OFF-STAGE EVENT CARD GRIDS (EACH WITH REGISTER BUTTON) */}
+        {(activeView === "day-2" || activeView === "offstage") && (
+          <div className="mt-10">
+            <div className="flex flex-col justify-between gap-4 border-b border-ink/15 pb-6 lg:flex-row lg:items-center">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                  {activeView === "day-2"
+                    ? "Day 2 Finale Lineup"
+                    : "Combined Off-Stage Competitions"}
+                </span>
+                <h2 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                  {activeView === "day-2"
+                    ? "Vastra-Katha, Acoustic & Pro-Show"
+                    : "Two Days of Off-Stage Battles"}
+                </h2>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div role="tablist" aria-label="Event categories" className="flex flex-wrap gap-1.5">
+                  {EVENT_CATEGORIES.map((category) => {
+                    const active = selectedCategory === category;
+                    return (
+                      <button
+                        key={category}
+                        role="tab"
+                        aria-selected={active}
+                        type="button"
+                        onClick={() => setSelectedCategory(category)}
+                        className={cn(
+                          "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all",
+                          active
+                            ? "bg-ink text-ink-inverted shadow-elev-1"
+                            : "border border-ink/18 bg-surface-elevated text-ink-muted hover:border-ink hover:text-ink"
+                        )}
+                      >
+                        {category}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="relative w-full sm:w-64" data-cursor="hide">
+                  <Search
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search events…"
+                    aria-label="Search festival events"
+                    className="w-full rounded-full border border-ink/20 bg-surface-elevated py-2 pl-10 pr-4 text-sm text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {filteredEvents.length > 0 ? (
+              <motion.div
+                layout
+                className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                <AnimatePresence mode="popLayout">
+                  {filteredEvents.map((event) => (
+                    <motion.div
+                      key={event.id}
+                      layout
+                      initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.94, y: -8 }}
+                      transition={{ duration: 0.34, ease: MOTION_TOKENS.easings.enter }}
+                    >
+                      <EventActionCard event={event} />
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            ) : (
+              <div className="mt-8">
+                <TBA
+                  badgeText="No Matches"
+                  title="No event matched your search"
+                  description="Try clearing the filter or switch to Choose Your Day overview."
+                />
+              </div>
+            )}
           </div>
         )}
-
-        {/* ================================================================= */}
-        {/* CATEGORY FILTERS + CARDS GRID (EVERY CARD HAS REGISTER BUTTON)    */}
-        {/* ================================================================= */}
-        <div className="mt-12">
-          <div className="flex flex-col justify-between gap-4 border-b border-ink/15 pb-6 lg:flex-row lg:items-center">
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                {activeView === "day-1"
-                  ? "Day 1 Stage Lineup"
-                  : activeView === "day-2"
-                    ? "Day 2 Finale Lineup"
-                    : activeView === "offstage"
-                      ? "Combined Off-Stage Competitions"
-                      : "All Festival Events"}
-              </span>
-              <h2 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                {filteredEvents.length} Active Productions
-              </h2>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div role="tablist" aria-label="Event categories" className="flex flex-wrap gap-1.5">
-                {EVENT_CATEGORIES.map((category) => {
-                  const active = selectedCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      role="tab"
-                      aria-selected={active}
-                      type="button"
-                      onClick={() => setSelectedCategory(category)}
-                      className={cn(
-                        "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all",
-                        active
-                          ? "bg-ink text-ink-inverted shadow-elev-1"
-                          : "border border-ink/18 bg-surface-elevated text-ink-muted hover:border-ink hover:text-ink"
-                      )}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="relative w-full sm:w-64" data-cursor="hide">
-                <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search events…"
-                  aria-label="Search festival events"
-                  className="w-full rounded-full border border-ink/20 bg-surface-elevated py-2 pl-10 pr-4 text-sm text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none"
-                />
-              </div>
-            </div>
-          </div>
-
-          {filteredEvents.length > 0 ? (
-            <motion.div
-              layout
-              className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-            >
-              <AnimatePresence mode="popLayout">
-                {filteredEvents.map((event) => (
-                  <motion.div
-                    key={event.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.94, y: -8 }}
-                    transition={{ duration: 0.34, ease: MOTION_TOKENS.easings.enter }}
-                  >
-                    <EventActionCard event={event} />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          ) : (
-            <div className="mt-8">
-              <TBA
-                badgeText="No Matches"
-                title="No event matched your search"
-                description="Try clearing the filter or switch to Choose Your Day overview."
-              />
-            </div>
-          )}
-        </div>
       </section>
 
       <SponsorBanner />
