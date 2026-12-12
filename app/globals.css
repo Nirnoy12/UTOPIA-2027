@@ -388,6 +388,43 @@ html[data-layer-grain="off"] .paper-grain-overlay {
   animation: utopia-cataract-drift 11s ease-in-out infinite;
 }
 
+/* Smooth continuous stage-date marquee ticker */
+@keyframes utopia-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.utopia-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: utopia-marquee-scroll 26s linear infinite;
+}
+
+.utopia-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle volumetric concert beam sway */
+@keyframes utopia-beam-sway {
+  0%,
+  100% {
+    transform: rotate(var(--beam-tilt, 0deg)) scaleX(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: rotate(calc(var(--beam-tilt, 0deg) + 4deg)) scaleX(1.08);
+    opacity: 0.72;
+  }
+}
+
+.stage-beam-sway {
+  animation: utopia-beam-sway 6.5s ease-in-out infinite;
+}
+
 /* Clipped vertical marquee track for kinetic word swaps */
 .marquee-word-mask {
   clip-path: inset(-0.22em 0);

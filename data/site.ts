@@ -66,15 +66,7 @@ export const SITE_CONFIG = {
   },
   headliners: [
     {
-      night: "Live Attraction 01",
-      artist: "ARTIST PERFORMANCE",
-      genre: "One Guest Artist · Identity Undisclosed (Announcing Soon)",
-      stage: "Main Stage · MCKVIE Campus",
-      time: "Announcing Soon",
-      image: "/images/art/music-alaap.jpg",
-    },
-    {
-      night: "Live Attraction 02",
+      night: "Day 01 · 29 Jan 2027",
       artist: "BAND PERFORMANCE",
       genre: "One Musical Band · Identity Undisclosed (Announcing Soon)",
       stage: "Main Stage · MCKVIE Campus",
@@ -82,7 +74,15 @@ export const SITE_CONFIG = {
       image: "/images/art/hero-courtyard.jpg",
     },
     {
-      night: "Live Attraction 03",
+      night: "Day 02 · 30 Jan 2027 · Singer",
+      artist: "ARTIST PERFORMANCE",
+      genre: "One Guest Artist · Identity Undisclosed (Announcing Soon)",
+      stage: "Main Stage · MCKVIE Campus",
+      time: "Announcing Soon",
+      image: "/images/art/music-alaap.jpg",
+    },
+    {
+      night: "Day 02 · 30 Jan 2027 · DJ",
       artist: "DJ PERFORMANCE",
       genre: "One DJ · Identity Undisclosed (Announcing Soon)",
       stage: "Main Stage · MCKVIE Campus",
