@@ -408,6 +408,26 @@ html[data-layer-grain="off"] .paper-grain-overlay {
   animation-play-state: paused;
 }
 
+/* Smooth continuous left-to-right marquee for Home sponsor logos */
+@keyframes utopia-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.utopia-marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  animation: utopia-marquee-ltr 30s linear infinite;
+}
+
+.utopia-marquee-track-ltr:hover {
+  animation-play-state: paused;
+}
+
 /* Gentle volumetric concert beam sway */
 @keyframes utopia-beam-sway {
   0%,

@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUpRight, Calendar, CalendarClock, Sparkles } from "lucide-react";
+import { HomeSponsorMarquee } from "@/components/sections/HomeSponsorMarquee";
 import { LineupReveal } from "@/components/sections/LineupReveal";
 import { useSkin } from "@/components/skins/SkinProvider";
 import { Badge } from "@/components/ui/Badge";
@@ -457,6 +458,9 @@ export function HomeShowcase() {
           <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-[#fcf6ea]/80 sm:text-base">
             {skin.copy.sectionIntros.sponsors} Celebrating music, dance, art, fashion, creativity, and student talent at MCKV Institute of Engineering, Liluah, Howrah.
           </p>
+
+          {/* Highlighted Left-to-Right Sponsor Logo Marquee */}
+          <HomeSponsorMarquee />
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SITE_CONFIG.stats.map((stat) => (
