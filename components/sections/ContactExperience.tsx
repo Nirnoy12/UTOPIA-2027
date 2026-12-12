@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Clock, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Clock, Copy, Globe, Mail, MapPin, Phone, Send } from "lucide-react";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { Button } from "@/components/ui/Button";
 import { CONTACT_META, COORDINATOR_CONTACTS, INQUIRY_TOPICS } from "@/data/contact";
@@ -274,15 +274,26 @@ export function ContactExperience() {
                 <p className="pt-1 text-sm leading-relaxed text-[#fcf6ea]/90">
                   {CONTACT_META.campusAddress}
                 </p>
-                <a
-                  href={CONTACT_META.mapsUrl}
-                  {...EXTERNAL_LINK_PROPS}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#fcf6ea] px-4 py-2 text-xs font-semibold text-[#07090f] transition-colors hover:bg-highlight"
-                >
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  Open Campus on Google Maps
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={CONTACT_META.mapsUrl}
+                    {...EXTERNAL_LINK_PROPS}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#fcf6ea] px-4 py-2 text-xs font-semibold text-[#07090f] transition-colors hover:bg-highlight"
+                  >
+                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    Open Campus on Google Maps
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={CONTACT_META.collegeWebsiteUrl}
+                    {...EXTERNAL_LINK_PROPS}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#fcf6ea]/30 bg-[#fcf6ea]/10 px-4 py-2 text-xs font-semibold text-[#fcf6ea] transition-colors hover:border-highlight hover:text-highlight"
+                  >
+                    <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                    College Website
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {SITE_CONFIG.socials.map((s) => (
                     <a

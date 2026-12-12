@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Globe, Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { EXTERNAL_LINK_PROPS } from "@/lib/utils";
@@ -84,6 +84,17 @@ export function Footer() {
               Open Campus on Google Maps
               <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
             </a>
+            <div>
+              <a
+                href={SITE_CONFIG.collegeWebsiteUrl}
+                {...EXTERNAL_LINK_PROPS}
+                className="inline-flex items-center gap-1.5 pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-highlight transition-colors hover:text-[#F5F4F0]"
+              >
+                <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                College Website (mckvie.edu.in)
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           {/* Explore + Discover (side-by-side on mobile and tablet/desktop) */}

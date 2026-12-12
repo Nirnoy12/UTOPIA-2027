@@ -39,6 +39,7 @@ export const SITE_CONFIG = {
   venueAddress: "243, G. T. Road (North), Liluah, Howrah, West Bengal – 711204",
   venueShort: "MCKVIE, Liluah, Howrah",
   mapsUrl: MCKVIE_MAPS_URL,
+  collegeWebsiteUrl: "https://www.mckvie.edu.in/",
   isVenueTBA: false,
   themeStatus: "MCKV Institute of Engineering · UTOPIA 2K27",
   brochureUrl: "/docs/utopia-2027-sponsor-brochure.pdf",
