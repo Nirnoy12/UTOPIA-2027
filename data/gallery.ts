@@ -154,11 +154,11 @@ export const GALLERY_CLUSTERS: GalleryCluster[] = [
     summary: "Crimson floodlights, live band sets, and high-voltage stage energy across the main UTOPIA amphitheatre.",
     frames: [
       { src: "/gallery/1.svg", label: "Red Stage Live Band" },
-      { src: "/gallery/3.svg", label: "Spotlight Beam Solo" },
       { src: "/gallery/4.svg", label: "Crowd Lights & Red Beams" },
-      { src: "/gallery/5.svg", label: "On-Stage Crew Celebration" },
       { src: "/gallery/12.svg", label: "Vocalist Reaching Crowd" },
+      { src: "/gallery/10.svg", label: "Neon Backdrop Guitarist" },
       { src: "/gallery/13.svg", label: "Drummer Live Closeup" },
+      { src: "/gallery/3.svg", label: "Spotlight Beam Solo" },
     ],
   },
   {
@@ -189,8 +189,8 @@ export const GALLERY_CLUSTERS: GalleryCluster[] = [
       { src: "/gallery/7.svg", label: "Confetti Encore Drop" },
       { src: "/gallery/8.svg", label: "Smoke Jets & Crowd" },
       { src: "/gallery/9.svg", label: "Blue Stage Vocalist" },
-      { src: "/gallery/10.svg", label: "Neon Backdrop Guitarist" },
       { src: "/gallery/11.svg", label: "Pink Stage Headliner" },
+      { src: "/gallery/3.svg", label: "Spotlight Beam Solo" },
     ],
   },
   {
@@ -235,8 +235,8 @@ export const GALLERY_CLUSTERS: GalleryCluster[] = [
     frames: [
       { src: "/gallery/4.svg", label: "Phones & Red Light Beams" },
       { src: "/gallery/8.svg", label: "CO2 Jets Above Audience" },
-      { src: "/gallery/12.svg", label: "Front-Row Crowd Reach" },
       { src: "/gallery/7.svg", label: "Confetti Storm Finale" },
+      { src: "/gallery/12.svg", label: "Front-Row Crowd Reach" },
       { src: "/gallery/29.svg", label: "Daytime Campus Crowd" },
       { src: "/gallery/30.svg", label: "Volunteer Candid Smile" },
     ],
@@ -249,12 +249,12 @@ export const GALLERY_CLUSTERS: GalleryCluster[] = [
     tags: ["GUITAR", "PERCUSSION", "ROCK"],
     summary: "Electric riffs, tight drum grooves, and dramatic stage silhouettes under concert beams.",
     frames: [
-      { src: "/gallery/1.svg", label: "Full Band Crimson Wash" },
       { src: "/gallery/10.svg", label: "Electric Riff Neon Glow" },
       { src: "/gallery/13.svg", label: "Percussion Spotlight" },
-      { src: "/gallery/3.svg", label: "Beam Silhouette Vocal" },
-      { src: "/gallery/6.svg", label: "Starry Night Ballad" },
-      { src: "/gallery/9.svg", label: "Electric Blue Acoustic" },
+      { src: "/gallery/1.svg", label: "Full Band Crimson Wash" },
+      { src: "/gallery/4.svg", label: "Crowd Lights & Red Beams" },
+      { src: "/gallery/7.svg", label: "Confetti Encore Drop" },
+      { src: "/gallery/12.svg", label: "Vocalist Reaching Crowd" },
     ],
   },
   {
@@ -266,10 +266,10 @@ export const GALLERY_CLUSTERS: GalleryCluster[] = [
     summary: "Organizers, performers, and daytime campus crowds making every moment of UTOPIA happen.",
     frames: [
       { src: "/gallery/5.svg", label: "Stage Crew Victory" },
-      { src: "/gallery/25.svg", label: "Trio Stage Showcase" },
       { src: "/gallery/28.svg", label: "Cast & Crew Finale" },
-      { src: "/gallery/29.svg", label: "Campus Amphitheatre Gathering" },
       { src: "/gallery/30.svg", label: "Festival Team Moment" },
+      { src: "/gallery/29.svg", label: "Campus Amphitheatre Gathering" },
+      { src: "/gallery/25.svg", label: "Trio Stage Showcase" },
       { src: "/gallery/20.svg", label: "Backstage Silhouette Warmup" },
     ],
   },

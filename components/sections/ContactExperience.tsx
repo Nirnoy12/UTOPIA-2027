@@ -3,13 +3,48 @@
 import Image from "next/image";
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Clock, Copy, Globe, Mail, MapPin, Phone, Send } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Clock, Copy, Globe, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { RouteIntro } from "@/components/motion/RouteIntro";
 import { Button } from "@/components/ui/Button";
-import { CONTACT_META, COORDINATOR_CONTACTS, INQUIRY_TOPICS } from "@/data/contact";
+import { CONTACT_META, COORDINATOR_CONTACTS, INQUIRY_TOPICS, type CoordinatorContact } from "@/data/contact";
 import { SITE_CONFIG, SPONSOR_FORM_URL } from "@/data/site";
 import { MOTION_TOKENS } from "@/lib/motion";
 import { EXTERNAL_LINK_PROPS } from "@/lib/utils";
+
+const getWhatsAppHref = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
+
+const [officialDesk, ...festCoordinators] = COORDINATOR_CONTACTS;
+
+function ContactChannels({ contact }: { contact: CoordinatorContact }) {
+  return (
+    <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-ink">
+      <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-1.5 hover:text-accent">
+        <Mail className="h-4 w-4 text-accent" />
+        {contact.email}
+      </a>
+      {contact.phone && (
+        <span className="inline-flex items-center gap-1.5">
+          <a
+            href={getWhatsAppHref(contact.phone)}
+            {...EXTERNAL_LINK_PROPS}
+            aria-label={`Chat with ${contact.name} on WhatsApp`}
+            title="WhatsApp"
+            className="inline-flex items-center text-accent hover:text-ink"
+          >
+            <MessageCircle className="h-4 w-4" />
+          </a>
+          <a
+            href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+            className="inline-flex items-center gap-1.5 text-ink-muted hover:text-accent"
+          >
+            <Phone className="h-4 w-4 text-accent" />
+            {contact.phone}
+          </a>
+        </span>
+      )}
+    </div>
+  );
+}
 
 export function ContactExperience() {
   const [name, setName] = useState("");
@@ -72,9 +107,10 @@ export function ContactExperience() {
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
-          {/* Calm Correspondence Form */}
-          <div className="rounded-[2rem] border border-ink/16 bg-surface-elevated p-6 shadow-elev-2 sm:p-10 lg:col-span-7">
-            {submitted ? (
+          {/* Calm Correspondence Form & Campus Beacon */}
+          <div className="flex flex-col gap-6 lg:col-span-7">
+            <div className="rounded-[2rem] border border-ink/16 bg-surface-elevated p-6 shadow-elev-2 sm:p-10">
+              {submitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -209,61 +245,15 @@ export function ContactExperience() {
                 </div>
               </form>
             )}
-          </div>
-
-          {/* Direct Coordinator Desk & Campus Beacon */}
-          <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-3xl border border-ink/15 bg-surface p-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-                Direct Partnership Email
-              </p>
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-                <span className="font-display text-lg font-bold text-ink break-all">
-                  {SITE_CONFIG.contactEmail}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => void copyMainEmail()}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-highlight"
-                >
-                  <Copy className="h-3 w-3" aria-hidden="true" />
-                  {copied ? "Copied" : "Copy"}
-                </button>
-              </div>
             </div>
 
-            {COORDINATOR_CONTACTS.map((lead) => (
-              <div
-                key={lead.id}
-                className="rounded-3xl border border-ink/15 bg-surface-elevated p-6 shadow-elev-1"
-              >
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-                  {lead.role}
-                </p>
-                <h2 className="mt-1 font-display text-xl font-bold text-ink">{lead.name}</h2>
-                <p className="mt-1 text-xs text-ink-muted">{lead.focus}</p>
-                <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-ink">
-                  <a href={`mailto:${lead.email}`} className="inline-flex items-center gap-1.5 hover:text-accent">
-                    <Mail className="h-3.5 w-3.5 text-accent" />
-                    {lead.email}
-                  </a>
-                  {lead.phone && (
-                    <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                      <Phone className="h-3.5 w-3.5 text-accent" />
-                      {lead.phone}
-                    </span>
-                  )}
-                </div>
-              </div>
-            ))}
-
             {/* Campus Address & Google Maps Card */}
-            <div className="relative overflow-hidden rounded-3xl border border-ink/20 bg-[#070910] p-6 text-[#fcf6ea]">
+            <div className="relative flex-1 overflow-hidden rounded-3xl border border-ink/20 bg-[#070910] p-6 text-[#fcf6ea]">
               <Image
                 src="/images/art/hero-courtyard.jpg"
                 alt="MCKV Institute of Engineering campus courtyard"
                 fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover opacity-35"
               />
               <div className="relative z-10 space-y-3">
@@ -308,6 +298,60 @@ export function ContactExperience() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Direct Coordinator Desk */}
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <div className="rounded-3xl border border-ink/15 bg-surface p-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                Direct Partnership Email
+              </p>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+                <span className="font-display text-lg font-bold text-ink break-all">
+                  {SITE_CONFIG.contactEmail}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void copyMainEmail()}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-surface-elevated px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-highlight"
+                >
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                  {copied ? "Copied" : "Copy"}
+                </button>
+              </div>
+            </div>
+
+            {officialDesk && (
+              <div className="rounded-3xl border border-ink/15 bg-surface-elevated p-6 shadow-elev-1">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+                  {officialDesk.role}
+                </p>
+                <h2 className="mt-1 font-display text-xl font-bold text-ink">{officialDesk.name}</h2>
+                {officialDesk.focus && (
+                  <p className="mt-1 text-xs text-ink-muted">{officialDesk.focus}</p>
+                )}
+                <div className="mt-4">
+                  <ContactChannels contact={officialDesk} />
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-1 flex-col rounded-3xl border border-ink/15 bg-surface-elevated p-6 shadow-elev-1">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+                Direct Contacts
+              </p>
+              <div className="mt-4 flex flex-1 flex-col divide-y divide-ink/10">
+                {festCoordinators.map((lead) => (
+                  <div key={lead.id} className="flex flex-1 flex-col justify-center py-5">
+                    <h3 className="font-display text-xl font-bold text-ink">{lead.name}</h3>
+                    <div className="mt-2.5">
+                      <ContactChannels contact={lead} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
