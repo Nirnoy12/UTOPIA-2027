@@ -5,7 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { CanvasRuler } from "@/components/motion/CanvasRuler";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { MotionDebugHUD } from "@/components/motion/MotionDebugHUD";
-import { MotionProvider, PageTransitionStage } from "@/components/motion/MotionProvider";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Preloader } from "@/components/motion/Preloader";
 import { ThemeRuntime } from "@/components/motion/ThemeRuntime";
 import { SkinProvider } from "@/components/skins/SkinProvider";
@@ -86,7 +86,6 @@ export default function RootLayout({
         {/* Subtle paper/canvas grain overlay driven by active skin opacity */}
         <div
           aria-hidden="true"
-          data-shatter-ignore="true"
           className="paper-grain-overlay pointer-events-none fixed inset-0 z-[95] mix-blend-multiply"
           style={{ opacity: "var(--grain-opacity, 0.045)" }}
         />
@@ -123,12 +122,10 @@ export default function RootLayout({
               Skip to main content
             </a>
             <Navbar />
-            <PageTransitionStage>
-              <main id="main-content" className="min-h-screen">
-                {children}
-              </main>
-              <Footer />
-            </PageTransitionStage>
+            <main id="main-content" className="min-h-screen">
+              {children}
+            </main>
+            <Footer />
           </MotionProvider>
         </SkinProvider>
       </body>

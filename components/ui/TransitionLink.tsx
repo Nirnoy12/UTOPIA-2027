@@ -1,8 +1,7 @@
 "use client";
 
 import Link, { LinkProps } from "next/link";
-import { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
-import { useMotionSystem } from "@/components/motion/MotionProvider";
+import { AnchorHTMLAttributes, ReactNode } from "react";
 import { EXTERNAL_LINK_PROPS, isExternalHref } from "@/lib/utils";
 
 type TransitionLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps> &
@@ -15,40 +14,21 @@ export function TransitionLink({
   href,
   children,
   external: _external,
-  onClick,
   ...rest
 }: TransitionLinkProps) {
   void _external;
-  const { navigateWithTransition } = useMotionSystem();
   const hrefStr = typeof href === "string" ? href : href.pathname || "/";
-  const isExternal = isExternalHref(hrefStr);
 
-  if (isExternal) {
+  if (isExternalHref(hrefStr)) {
     return (
-      <a href={hrefStr} {...EXTERNAL_LINK_PROPS} onClick={onClick} {...rest}>
+      <a href={hrefStr} {...EXTERNAL_LINK_PROPS} {...rest}>
         {children}
       </a>
     );
   }
 
-  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    onClick?.(e);
-    if (
-      e.defaultPrevented ||
-      e.metaKey ||
-      e.ctrlKey ||
-      e.shiftKey ||
-      e.altKey ||
-      e.button !== 0
-    ) {
-      return;
-    }
-    e.preventDefault();
-    navigateWithTransition(hrefStr);
-  };
-
   return (
-    <Link href={href} onClick={handleClick} {...rest}>
+    <Link href={href} {...rest}>
       {children}
     </Link>
   );
