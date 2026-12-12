@@ -92,7 +92,7 @@ export function ScheduleTimeline() {
           <div className="space-y-3">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/40 bg-highlight/12 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
               {isEvening ? <Moon className="h-3 w-3" /> : <Sun className="h-3 w-3" />}
-              Festival Timeline · {dayMeta.dateLabel}
+              Program Timeline · {dayMeta.dateLabel}
             </span>
             <h1
               className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#fcf6ea]"
@@ -106,7 +106,7 @@ export function ScheduleTimeline() {
           </div>
 
           {/* Day 01 / Day 02 Pill Switcher */}
-          <div role="tablist" aria-label="Festival days" className="flex gap-2 rounded-full border border-[#fcf6ea]/15 bg-[#0e1320] p-1.5">
+          <div role="tablist" aria-label="Program days" className="flex gap-2 rounded-full border border-[#fcf6ea]/15 bg-[#0e1320] p-1.5">
             {SCHEDULE_DAYS.map((day) => {
               const active = day.id === activeDay;
               return (
@@ -155,7 +155,7 @@ export function ScheduleTimeline() {
           <aside className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-28 rounded-[2rem] border border-[#fcf6ea]/15 bg-[#0a0e19]/90 p-8 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
-                <span>Festival Astrolabe</span>
+                <span>Program Astrolabe</span>
                 <span>{dayMeta.label} · Beat {String(beatSnapshot.beat).padStart(2, "0")}</span>
               </div>
 

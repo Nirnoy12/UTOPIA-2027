@@ -120,7 +120,7 @@ export function TeamDirectory() {
                   style={{ fontSize: "clamp(3rem, 6.2vw, 5.6rem)" }}
                 >
                   Sixty Minds.
-                  <span className="block text-accent">One Festival.</span>
+                  <span className="block text-accent">One Program.</span>
                 </h1>
                 <p
                   className="text-right font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#111217]"

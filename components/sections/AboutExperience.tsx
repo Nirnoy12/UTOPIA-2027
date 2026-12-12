@@ -133,7 +133,7 @@ const VOICES = [
     id: "voice-3",
     quote:
       "Rigour in production, warmth in hospitality, and unmistakable student craft. UTOPIA sets the bar for winter campus culture across the city.",
-    author: "Festival Core Committee",
+    author: "Program Core Committee",
     org: "MCKV Institute of Engineering",
   },
 ] as const;
@@ -290,7 +290,7 @@ export function AboutExperience() {
                 <span>UTOPIA</span>
                 <span className="text-right sm:text-center">2027</span>
                 <span className="hidden text-center sm:block">Culture &amp; Sound</span>
-                <span className="hidden text-right sm:block">Campus Festival</span>
+                <span className="hidden text-right sm:block">Annual Cultural Program</span>
               </div>
             </motion.div>
 
@@ -366,7 +366,7 @@ export function AboutExperience() {
             className="max-w-6xl font-display font-bold leading-[0.98] tracking-[-0.04em] text-[#141414]"
             style={{ fontSize: "clamp(2.25rem, 5.1vw, 4.75rem)" }}
           >
-            {SITE_CONFIG.name}, the annual cultural festival of MCKV Institute of Engineering uniting campuses across two electric winter days.
+            {SITE_CONFIG.name}, the annual cultural program of MCKV Institute of Engineering uniting campuses across two electric winter days.
           </h1>
 
           <div className="mt-16 grid gap-10 border-t border-[#141414]/15 pt-10 md:grid-cols-12">
@@ -394,7 +394,7 @@ export function AboutExperience() {
             <div className="space-y-5 text-sm leading-relaxed text-[#141414]/80 sm:text-base md:col-span-6">
               <p>{SITE_CONFIG.about.body}</p>
               <p>
-                Our conviction: a winter campus festival holds a rhythm of its own—built from morning dhol processions, hand-painted banners, dusk baithaks on concrete steps, and floodlit midnight dance battles.
+                Our conviction: an annual cultural program holds a rhythm of its own—built from morning processions, hand-painted banners, dusk performances, and floodlit stage showcases.
               </p>
               <div className="pt-2">
                 <a
@@ -725,7 +725,7 @@ export function AboutExperience() {
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-4xl font-bold tracking-[-0.03em] sm:text-6xl">
-              Festival Notes
+              Program Notes
             </h2>
             <TransitionLink
               href="/gallery"

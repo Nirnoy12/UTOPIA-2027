@@ -136,7 +136,7 @@ export function HomeShowcase() {
                 <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#fcf6ea] sm:text-5xl">
                   <span className="text-highlight">UTOPIA 2K27</span> is the{" "}
                   <span className="relative inline-block text-highlight">
-                    annual cultural festival
+                    annual cultural program
                     <span
                       aria-hidden="true"
                       className="about-keyword-underline absolute inset-x-0 -bottom-1 h-[3px] rounded-full bg-gradient-to-r from-accent via-highlight to-highlight"
@@ -177,7 +177,7 @@ export function HomeShowcase() {
               </div>
               <div className="rounded-2xl border border-[#fcf6ea]/12 bg-[#070910]/70 px-4 py-3">
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-highlight">
-                  Festival Dates
+                  Program Dates
                 </p>
                 <p className="mt-1 font-display text-base font-bold text-[#fcf6ea]">
                   29 – 30 January 2027
@@ -186,7 +186,7 @@ export function HomeShowcase() {
               </div>
               <div className="rounded-2xl border border-[#fcf6ea]/12 bg-[#070910]/70 px-4 py-3">
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-highlight">
-                  Festival Lineup
+                  Program Lineup
                 </p>
                 <p className="mt-1 font-display text-base font-bold text-[#fcf6ea]">
                   7 Competitions · 3 Live Acts
@@ -328,7 +328,7 @@ export function HomeShowcase() {
                     {SITE_CONFIG.dateLabel}
                   </span>
                   <h3 className="mt-2 font-display text-2xl font-bold text-ink">
-                    Festival Schedule &amp; Lineup
+                    Program Schedule &amp; Lineup
                   </h3>
                 </div>
                 <Button href="/schedule" variant="outline" size="sm">

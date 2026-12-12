@@ -6,7 +6,7 @@ import { ENV } from "@/lib/env";
 export const metadata: Metadata = {
   title: "Schedule",
   description:
-    "Festival schedule for UTOPIA 2K27 on 29 & 30 January 2027 at MCKV Institute of Engineering, Liluah, Howrah. Detailed event timings will be announced soon.",
+    "Schedule for UTOPIA 2K27 — the annual cultural program on 29 & 30 January 2027 at MCKV Institute of Engineering, Liluah, Howrah. Detailed event timings will be announced soon.",
   alternates: { canonical: "/schedule" },
   openGraph: {
     title: `Schedule | ${SITE_CONFIG.name}`,

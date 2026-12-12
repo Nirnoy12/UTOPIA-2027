@@ -123,9 +123,9 @@ export const beyondTheOrdinarySkin: ThemeSkin = {
   copy: {
     themeName: "Beyond The Ordinary",
     themeBadge: "29–30 Jan 2027 • MCKVIE Campus",
-    heroEyebrow: "Annual Cultural Festival · MCKV Institute of Engineering",
+    heroEyebrow: "Annual Cultural Program · MCKV Institute of Engineering",
     subheadline:
-      "UTOPIA 2K27 is the annual cultural festival of MCKV Institute of Engineering, celebrating music, dance, art, fashion, creativity, and student talent.",
+      "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering, celebrating music, dance, art, fashion, creativity, and student talent.",
     marqueeLine:
       "29 & 30 JANUARY 2027 • MCKVIE CAMPUS, LILUAH, HOWRAH • MUSIC • DANCE • ART • FASHION • CREATIVITY • STUDENT TALENT",
     posterCaption: "UTOPIA 2K27 • MCKVIE Campus, Liluah",

@@ -412,7 +412,7 @@ export function LineupReveal() {
                   ONE NIGHT. TWO EXPERIENCES. INFINITE ENERGY.
                 </h3>
                 <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#fcf6ea]/80 sm:text-base">
-                  From unforgettable live vocals to electrifying DJ beats, Day 02 brings the ultimate festival finale at MCKV Institute of Engineering.
+                  From unforgettable live vocals to electrifying DJ beats, Day 02 brings the ultimate finale of our annual cultural program at MCKV Institute of Engineering.
                 </p>
 
                 <div className="mt-10 grid gap-6 lg:grid-cols-12">

@@ -206,7 +206,7 @@ export function RevealingSoonView() {
           </h1>
           <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#fcf6ea]/70 sm:text-sm">
             We are preparing this {SITE_CONFIG.name} desk for {SITE_CONFIG.dateLabel} at{" "}
-            {SITE_CONFIG.hostInstitute}. Meanwhile, explore our live festival pages below.
+            {SITE_CONFIG.hostInstitute}. Meanwhile, explore our live program pages below.
           </p>
         </div>
 

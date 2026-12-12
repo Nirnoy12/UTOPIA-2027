@@ -27,9 +27,9 @@ export const SITE_CONFIG = {
   name: "UTOPIA 2K27",
   shortMark: "U'27",
   edition: "2K27 Edition",
-  tagline: "Annual Cultural Festival of MCKV Institute of Engineering",
+  tagline: "Annual Cultural Program of MCKV Institute of Engineering",
   description:
-    "Official website for UTOPIA 2K27 — the annual cultural festival of MCKV Institute of Engineering, Liluah, Howrah, West Bengal on 29 & 30 January 2027, celebrating music, dance, art, fashion, creativity, and student talent.",
+    "Official website for UTOPIA 2K27 — the annual cultural program of MCKV Institute of Engineering, Liluah, Howrah, West Bengal on 29 & 30 January 2027, celebrating music, dance, art, fashion, creativity, and student talent.",
   url: ENV.siteUrl,
   tentativeDateISO: "2027-01-29T13:00:00+05:30",
   dateLabel: "29 – 30 January 2027",
@@ -46,12 +46,12 @@ export const SITE_CONFIG = {
   contactEmail: "utopiaculturalfestmckvie@gmail.com",
   hostInstitute: "MCKV Institute of Engineering",
   footerDescription:
-    "UTOPIA 2K27 is the annual cultural festival of MCKV Institute of Engineering, Liluah, Howrah, West Bengal, celebrating music, dance, art, fashion, creativity, and student talent.",
+    "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering, Liluah, Howrah, West Bengal, celebrating music, dance, art, fashion, creativity, and student talent.",
   hero: {
-    eyebrow: "Annual Cultural Festival · MCKV Institute of Engineering",
+    eyebrow: "Annual Cultural Program · MCKV Institute of Engineering",
     headlineLines: ["UTOPIA", "2K27"],
     subheadline:
-      "UTOPIA 2K27 is the annual cultural festival of MCKV Institute of Engineering, celebrating music, dance, art, fashion, creativity, and student talent.",
+      "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering, celebrating music, dance, art, fashion, creativity, and student talent.",
     marqueeLine:
       "29 & 30 JANUARY 2027 • MCKV INSTITUTE OF ENGINEERING, LILUAH, HOWRAH • MUSIC • DANCE • ART • FASHION • CREATIVITY • STUDENT TALENT",
     primaryCta: "Become a Sponsor",
@@ -62,7 +62,7 @@ export const SITE_CONFIG = {
   about: {
     eyebrow: "About UTOPIA 2K27",
     heading: "Celebrating music, dance, art, fashion, creativity, and student talent.",
-    body: "UTOPIA 2K27 is the annual cultural festival of MCKV Institute of Engineering, Liluah, Howrah, West Bengal — bringing together seven on-stage and off-stage competitions alongside three major live performances.",
+    body: "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering, Liluah, Howrah, West Bengal — bringing together seven on-stage and off-stage competitions alongside three major live performances.",
   },
   headliners: [
     {

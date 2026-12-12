@@ -6,7 +6,7 @@ import { ENV } from "@/lib/env";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Explore UTOPIA festival photography and visual highlights across stage, dance, music, crowd, and backstage categories.",
+    "Explore UTOPIA 2K27 cultural program photography and visual highlights across stage, dance, music, crowd, and backstage categories.",
   alternates: { canonical: "/gallery" },
   openGraph: {
     title: `Gallery | ${SITE_CONFIG.name}`,

@@ -11,28 +11,28 @@ export const COORDINATOR_CONTACTS: CoordinatorContact[] = [
   {
     id: "cc-1",
     name: "UTOPIA 2K27 Official Desk",
-    role: "Cultural Fest Committee",
+    role: "Cultural Program Committee",
     email: "utopiaculturalfestmckvie@gmail.com",
     focus: "General queries, event participation, sponsorships & campus coordination",
   },
   {
     id: "cc-2",
     name: "Mr. Argha Kamal Saha",
-    role: "Fest Coordinator",
+    role: "Program Coordinator",
     email: "arghakamal.527@gmail.com",
     phone: "+91 78907 35867",
   },
   {
     id: "cc-3",
     name: "Mr. Avinandan Chakraborty",
-    role: "Fest Coordinator",
+    role: "Program Coordinator",
     email: "avinandan011@gmail.com",
     phone: "+91 91239 80172",
   },
   {
     id: "cc-4",
     name: "Mr. Ratul Khan",
-    role: "Fest Coordinator",
+    role: "Program Coordinator",
     email: "khanratul8777@gmail.com",
     phone: "+91 87775 23220",
   },
@@ -46,7 +46,7 @@ export const INQUIRY_TOPICS = [
 ] as const;
 
 export const CONTACT_META = {
-  responseTime: "Official Fest Correspondence",
+  responseTime: "Official Cultural Program Correspondence",
   officeHours: "MCKV Institute of Engineering, Liluah, Howrah",
   campusLabel: "MCKV Institute of Engineering",
   campusAddress: "243, G. T. Road (North), Liluah, Howrah, West Bengal – 711204",
