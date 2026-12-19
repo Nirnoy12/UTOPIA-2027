@@ -588,7 +588,7 @@ export function HomeShowcase() {
             <div className="mb-3.5 flex items-center justify-between gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#18110f]/75">
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="h-3 w-3 text-[#d9381e]" aria-hidden="true" />
-                {COMPETITIONS.length} Competitions · Auto Spotlight Every 3s
+                {COMPETITIONS.length} Competitions
               </span>
               <span>On-Stage &amp; Off-Stage</span>
             </div>
