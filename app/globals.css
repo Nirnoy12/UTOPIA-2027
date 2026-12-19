@@ -338,7 +338,9 @@ html[data-layer-grain="off"] .paper-grain-overlay {
   }
 
   html.has-custom-cursor [data-cursor="hide"],
-  html.has-custom-cursor [data-cursor="hide"] * {
+  html.has-custom-cursor [data-cursor="hide"] *,
+  html.has-custom-cursor video[controls],
+  html.has-custom-cursor iframe {
     cursor: auto !important;
   }
 }

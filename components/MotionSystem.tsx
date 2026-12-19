@@ -315,7 +315,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
 type CursorKind = "default" | "link" | "view" | "drag" | "magnetic" | "hidden";
 const NATIVE_CURSOR_SELECTOR =
-  "input, textarea, select, [contenteditable='true'], [data-cursor='hide']";
+  "input, textarea, select, video[controls], iframe, [contenteditable='true'], [data-cursor='hide']";
 
 function resolveCursorKind(target: Element | null): CursorKind {
   if (!target) return "default";
@@ -376,10 +376,19 @@ export function CustomCursor() {
 
     const updateKindAtTarget = (rawTarget: EventTarget | Element | null) => {
       const target = rawTarget instanceof Element ? rawTarget : null;
-      setNextKind(resolveCursorKind(target));
+      const nextKind = resolveCursorKind(target);
+      setNextKind(nextKind);
+      if (nextKind === "hidden") {
+        document.documentElement.classList.remove("has-custom-cursor");
+      } else if (visibleRef.current) {
+        document.documentElement.classList.add("has-custom-cursor");
+      }
     };
 
-    const hideCursor = () => setNextVisible(false);
+    const hideCursor = () => {
+      document.documentElement.classList.remove("has-custom-cursor");
+      setNextVisible(false);
+    };
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") {
@@ -389,7 +398,6 @@ export function CustomCursor() {
       }
 
       const wasHidden = !visibleRef.current;
-      document.documentElement.classList.add("has-custom-cursor");
       lastPosRef.current = { x: e.clientX, y: e.clientY };
 
       if (wasHidden) {
@@ -458,7 +466,7 @@ export function CustomCursor() {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[92] will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-[200] will-change-transform"
     >
       <div
         className={cn(
@@ -468,18 +476,27 @@ export function CustomCursor() {
         )}
       >
         {isPill ? (
-          <div className="flex items-center justify-center rounded-pill border border-ink bg-highlight px-3 py-1 font-mono text-[10px] font-bold tracking-[0.16em] text-highlight-ink shadow-[2px_2px_0_var(--color-text)]">
+          <div className="flex items-center justify-center rounded-pill border-2 border-[#18110f] bg-[#f5b841] px-3 py-1 font-mono text-[10px] font-bold tracking-[0.16em] text-[#18110f] shadow-[0_6px_18px_rgba(0,0,0,0.35)]">
             {label}
           </div>
         ) : (
           <div
             className={cn(
-              "transition-all duration-fast ease-enter",
+              "relative flex items-center justify-center rounded-full transition-all duration-fast ease-enter",
               kind === "link" || kind === "magnetic"
-                ? "h-8 w-8 rounded-full border-2 border-accent bg-accent/15"
-                : "h-5 w-5 rounded-full border-2 border-accent bg-transparent"
+                ? "h-8 w-8 border-2 border-[#f5b841] bg-[#f5b841]/20 shadow-[0_0_0_1.5px_rgba(24,17,15,0.88),0_4px_12px_rgba(0,0,0,0.3)]"
+                : "h-5 w-5 border-2 border-[#fcf6ea] bg-[#18110f]/25 shadow-[0_0_0_1.5px_rgba(24,17,15,0.9),0_3px_10px_rgba(0,0,0,0.28)]"
             )}
-          />
+          >
+            <span
+              className={cn(
+                "rounded-full shadow-[0_0_0_1px_rgba(24,17,15,0.85)]",
+                kind === "link" || kind === "magnetic"
+                  ? "h-1.5 w-1.5 bg-[#f5b841]"
+                  : "h-1.5 w-1.5 bg-[#d9381e]"
+              )}
+            />
+          </div>
         )}
       </div>
     </div>

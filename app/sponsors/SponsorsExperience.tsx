@@ -268,7 +268,7 @@ export function SponsorsExperience() {
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="sponsors-title">
         <div className={styles.heroArt}>
-          <Image src="/images/drive/fashion-crimson.webp" alt="" fill priority sizes="(min-width: 880px) 65vw, 100vw" />
+          <Image src="/gallery/7.svg" alt="" fill priority sizes="(min-width: 880px) 65vw, 100vw" />
         </div>
         <div className={`${styles.shell} ${styles.heroCopy}`}>
           <p className={styles.eyebrow}>
