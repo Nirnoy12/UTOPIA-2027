@@ -1,8 +1,10 @@
-# UTOPIA-2027
+# UTOPIA 2K27
 
-Official website for **UTOPIA 2027**, an annual Indian college cultural, music, and dance festival. Built on a theme-proof 5-skin editorial architecture (`ThemeSkin`), a centralized `<Logo />` brand slot ready for the competition winner, a film-directed *Taal* `BeatClock` motion engine (`GSAP + ScrollTrigger`, `Lenis`, `SplitType`, `Framer Motion`), and a clear sponsor conversion funnel.
+Official website for **UTOPIA 2K27**, the annual cultural program of **MCKV Institute of Engineering, Liluah, Howrah, West Bengal** (scheduled for **29–30 January 2027**). Built with Next.js App Router, Tailwind CSS, GSAP, Framer Motion, Three.js (with non-WebGL fallbacks), and Nodemailer SMTP contact handling.
 
-> **Current Phase:** Structure, Theme Skin System, `<Logo />` slot, and Home Phase 2 choreography are built using clearly marked placeholder copy (`/data/*`) while the **winning 2027 theme**, **official competition logo**, **venue (`TBA`)**, and **exact date (`20 January 2027 — Tentative`)** are locked.
+- **Live URL:** [https://www.utopiamckvie.site](https://www.utopiamckvie.site)
+- **Repository:** [Nirnoy12/UTOPIA-2027](https://github.com/Nirnoy12/UTOPIA-2027)
+- **Maintainer / GitHub:** [@Nirnoy12](https://github.com/Nirnoy12)
 
 ---
 
@@ -104,11 +106,12 @@ npm run dev
 
 ---
 
-## Changing Skins, Sponsor URL & Winning Logo
+## Changing Theme, Sponsors & Content
 
-- **Set the active theme:** Set `THEME_PRESET=<skin-id>` in `.env.local` or the Vercel build environment. The default is Echoes of Euphoria. See [the theme briefs](docs/theme-briefs.md) and [launch checklist](docs/todo-when-theme-decided.md).
-- **Swap in Winning Competition Logo (`< 30 min`):** Follow [docs/logo-integration.md](file:///c:/Users/nirno/Codes/utopia-2027/docs/logo-integration.md) — drop exported SVGs into `/public/brand/`, flip `isFinalLogo: true` in [data/brand.ts](file:///c:/Users/nirno/Codes/utopia-2027/data/brand.ts), and sync derived HSL tokens.
-- **Update sponsorship:** Edit tiers, event opportunities and the submission form link in [data/sponsors.ts](data/sponsors.ts). The tier pages direct sponsors to the team for confirmation and link to the submission form.
+- **Set the active theme:** Set `THEME_PRESET=echoes-of-euphoria` in `.env.local` (or Vercel Environment Variables).
+- **Events & competitions:** Edit [data/events.ts](data/events.ts) for on-stage, off-stage, and live performance details.
+- **Site config, team, gallery & production quotation:** Edit [data/site.ts](data/site.ts) and [data/team.ts](data/team.ts).
+- **Sponsorship:** Edit tiers and partnership links in [data/sponsors.ts](data/sponsors.ts).
 
 ---
 
@@ -116,9 +119,17 @@ npm run dev
 
 1. **Import Repository:** Open [Vercel](https://vercel.com/new), import `Nirnoy12/UTOPIA-2027` with default **Next.js** settings (no `vercel.json` needed).
 2. **Environment Variables (Production & Preview):**
-   - `NEXT_PUBLIC_SITE_URL` → `https://utopia-2027.vercel.app` (or custom domain)
+   - `NEXT_PUBLIC_SITE_URL` → `https://www.utopiamckvie.site` (or custom domain)
    - `NEXT_PUBLIC_SPONSOR_FORM_URL` → live Google Form URL
    - `THEME_PRESET` → `echoes-of-euphoria`
    - `NEXT_PUBLIC_ENABLE_ANALYTICS` → `false` *(flip `true` after enabling `@vercel/analytics` & `@vercel/speed-insights`)*
-3. **Preview Deployments:** Every push to a feature branch / PR (such as `feat/phase-2-skin-motion`) generates an isolated Vercel Preview URL for QA before merging to `main`.
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `CONTACT_RECEIVER_EMAIL` → SMTP credentials for `/api/contact`
+3. **Preview Deployments:** Every push to a feature branch / PR generates an isolated Vercel Preview URL for QA before merging to `main`.
 4. **Rollback:** Under **Deployments**, click `...` on a healthy build and select **Instant Rollback**.
+
+---
+
+## Maintainers & Contributors
+
+- **Nirnoy Chatterjee** — GitHub: [@Nirnoy12](https://github.com/Nirnoy12)
+- **Debayan Ghosh** — Contributor

@@ -34,6 +34,7 @@ export function TeamDirectory() {
 
   const [phase, setPhase] = useState<StagePhase>("scatter");
   const [fullscreenMember, setFullscreenMember] = useState<TeamMember | null>(null);
+  const [webglFailed, setWebglFailed] = useState(false);
 
   const { isDesktopPointer, prefersReducedMotion, enableWebGL } = useDeviceCapabilities();
 
@@ -107,7 +108,7 @@ export function TeamDirectory() {
     };
   }, [fullscreenMember, stepFullscreen]);
 
-  const useDesktopSpiral = isDesktopPointer && enableWebGL && !prefersReducedMotion;
+  const useDesktopSpiral = isDesktopPointer && enableWebGL && !prefersReducedMotion && !webglFailed;
 
   return (
     <div className="overflow-x-clip bg-bg text-ink">
@@ -141,6 +142,7 @@ export function TeamDirectory() {
               members={spiralMembers}
               progressRef={progressRef}
               onSelectMember={setFullscreenMember}
+              onContextError={() => setWebglFailed(true)}
             />
 
             {/* Stage 1 Hero Lockup */}

@@ -3,11 +3,13 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { TeamMember } from "@/data/site";
+import { canCreateWebGLContext, markWebGLUnavailable } from "@/lib/motion";
 
 interface TeamSpiralCanvasProps {
   members: TeamMember[];
   progressRef: React.MutableRefObject<number>;
   onSelectMember: (member: TeamMember) => void;
+  onContextError?: () => void;
 }
 
 function clamp01(v: number) {
@@ -235,24 +237,39 @@ export function TeamSpiralCanvas({
   members,
   progressRef,
   onSelectMember,
+  onContextError,
 }: TeamSpiralCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const onSelectRef = useRef(onSelectMember);
   onSelectRef.current = onSelectMember;
+  const onContextErrorRef = useRef(onContextError);
+  onContextErrorRef.current = onContextError;
 
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
 
+    if (!canCreateWebGLContext()) {
+      onContextErrorRef.current?.();
+      return;
+    }
+
     let rafId = 0;
     let disposed = false;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      preserveDrawingBuffer: true,
-      powerPreference: "high-performance",
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      markWebGLUnavailable();
+      onContextErrorRef.current?.();
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.domElement.style.width = "100%";

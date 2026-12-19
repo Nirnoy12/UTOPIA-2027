@@ -8,8 +8,10 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Award,
   Check,
   Circle,
+  Crown,
   Footprints,
   Gem,
   Guitar,
@@ -32,7 +34,13 @@ import styles from "./SponsorsExperience.module.css";
 
 const formatter = new Intl.NumberFormat("en-IN");
 const AUTO_ADVANCE_MS = 10_000;
-const tierIcons = { platinum: Gem, gold: Sparkles, silver: Circle };
+const tierIcons = {
+  "title-program": Crown,
+  "associate-title-program": Award,
+  platinum: Gem,
+  gold: Sparkles,
+  silver: Circle,
+};
 const mainEventIcons = { fashion: Shirt, flight: Footprints, octet: Mic2, band: Guitar };
 const sideEventIcons = {
   "raw-and-relish": Utensils,
@@ -263,6 +271,46 @@ function SponsorEventCarousel() {
   );
 }
 
+function SponsorTierGroup({
+  group,
+  title,
+}: {
+  group: (typeof SPONSOR_TIERS)[number]["group"];
+  title: string;
+}) {
+  return (
+    <section className={styles.tierGroup} id={`${group}-tiers`} aria-labelledby={`${group}-tiers-title`}>
+      <h3 id={`${group}-tiers-title`} className={styles.tierGroupTitle}>{title}</h3>
+      <div className={`${styles.tiers} ${group === "program" ? styles.programTiers : ""}`}>
+        {SPONSOR_TIERS.filter((tier) => tier.group === group).map((tier) => {
+          const Icon = tierIcons[tier.id];
+          return (
+            <article key={tier.id} className={styles.tier} data-tier={tier.id}>
+              <div className={styles.tierHeader}>
+                <div className={styles.tierIcon}>
+                  <Icon aria-hidden="true" size={24} strokeWidth={1.5} />
+                </div>
+                <h4>{tier.title}</h4>
+              </div>
+              <ul className={styles.benefits}>
+                {tier.benefits.map((benefit) => (
+                  <li key={benefit}>
+                    <Check size={16} aria-hidden="true" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link href={`/sponsors/payment/${tier.id}`} className={styles.tierButton}>
+                Select {tier.name} <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export function SponsorsExperience() {
   return (
     <div className={styles.page}>
@@ -305,31 +353,8 @@ export function SponsorsExperience() {
             <h2 id="sponsor-tiers-title">Festival partnership packages</h2>
           </header>
 
-          <div className={styles.tiers}>
-            {SPONSOR_TIERS.map((tier) => {
-              const Icon = tierIcons[tier.id];
-              return (
-                <article key={tier.id} className={styles.tier} data-tier={tier.id}>
-                  <div className={styles.tierIcon}>
-                    <Icon aria-hidden="true" size={24} strokeWidth={1.5} />
-                  </div>
-                  <h3>{tier.title}</h3>
-                  <p className={styles.tierPrice}>{tier.price}</p>
-                  <ul className={styles.benefits}>
-                    {tier.benefits.map((benefit) => (
-                      <li key={benefit}>
-                        <Check size={16} aria-hidden="true" />
-                        {benefit}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href={`/sponsors/payment/${tier.id}`} className={styles.tierButton}>
-                    Select {tier.name} <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
+          <SponsorTierGroup group="program" title="Program sponsorship" />
+          <SponsorTierGroup group="event" title="Event sponsorship tiers" />
         </div>
       </section>
 

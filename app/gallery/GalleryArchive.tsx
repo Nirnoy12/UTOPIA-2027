@@ -34,6 +34,7 @@ export function GalleryArchive() {
     cluster: GalleryCluster;
     frameIdx: number;
   } | null>(null);
+  const [webglFailed, setWebglFailed] = useState(false);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef<number>(0);
@@ -48,7 +49,7 @@ export function GalleryArchive() {
   const cycleCount = 3;
   const centerCycle = Math.floor(cycleCount / 2);
 
-  const useDesktopCanvas = isDesktopPointer && enableWebGL && !prefersReducedMotion;
+  const useDesktopCanvas = isDesktopPointer && enableWebGL && !prefersReducedMotion && !webglFailed;
 
   // Bind tall sticky scroll runway on desktop so scrolling glides gently across the dome
   useEffect(() => {
@@ -259,6 +260,7 @@ export function GalleryArchive() {
                 setActiveModalCluster(c);
                 setSingleFrame(null);
               }}
+              onContextError={() => setWebglFailed(true)}
               isOpen={Boolean(zoomedCluster)}
             />
 

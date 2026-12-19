@@ -3,12 +3,14 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GalleryCluster } from "@/data/site";
+import { canCreateWebGLContext, markWebGLUnavailable } from "@/lib/motion";
 
 interface CurvedSpatialGalleryProps {
   clusters: GalleryCluster[];
   scrollProgressRef: React.MutableRefObject<number>;
   onHoverCluster: (cluster: GalleryCluster | null) => void;
   onSelectCluster: (cluster: GalleryCluster) => void;
+  onContextError?: () => void;
   isOpen?: boolean;
 }
 
@@ -35,6 +37,7 @@ export function CurvedSpatialGallery({
   scrollProgressRef,
   onHoverCluster,
   onSelectCluster,
+  onContextError,
   isOpen = false,
 }: CurvedSpatialGalleryProps) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -45,6 +48,8 @@ export function CurvedSpatialGallery({
   hoverCbRef.current = onHoverCluster;
   const selectCbRef = useRef(onSelectCluster);
   selectCbRef.current = onSelectCluster;
+  const onContextErrorRef = useRef(onContextError);
+  onContextErrorRef.current = onContextError;
   const isOpenRef = useRef(isOpen);
   isOpenRef.current = isOpen;
 
@@ -52,15 +57,27 @@ export function CurvedSpatialGallery({
     const host = hostRef.current;
     if (!host || clusters.length === 0) return;
 
+    if (!canCreateWebGLContext()) {
+      onContextErrorRef.current?.();
+      return;
+    }
+
     let rafId = 0;
     let disposed = false;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: false,
-      preserveDrawingBuffer: true,
-      powerPreference: "high-performance",
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false,
+        preserveDrawingBuffer: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      markWebGLUnavailable();
+      onContextErrorRef.current?.();
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.setClearColor(0x07080d, 1);

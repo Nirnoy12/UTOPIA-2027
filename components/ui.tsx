@@ -33,6 +33,7 @@ export function TransitionLink({
   children,
   external: _external,
   onClick,
+  prefetch = false,
   ...rest
 }: TransitionLinkProps) {
   void _external;
@@ -65,7 +66,7 @@ export function TransitionLink({
   };
 
   return (
-    <Link href={href} onClick={handleClick} {...rest}>
+    <Link href={href} prefetch={prefetch} onClick={handleClick} {...rest}>
       {children}
     </Link>
   );

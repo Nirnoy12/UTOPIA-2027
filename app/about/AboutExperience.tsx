@@ -3,11 +3,19 @@
 import Image from "next/image";
 import { type TouchEvent, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
-import { Plus } from "lucide-react";
+import { ArrowDown, Pause, Play, Plus } from "lucide-react";
 import { RouteIntro, ScrollReveal } from "@/components/MotionSystem";
+import { TransitionLink } from "@/components/ui";
+import { ABOUT_FAQS } from "@/data/about";
 import { SITE_CONFIG } from "@/data/site";
-import { MOTION_TOKENS, splitReveal, useDeviceCapabilities } from "@/lib/motion";
-import { cn } from "@/lib/utils";
+import {
+  canCreateWebGLContext,
+  markWebGLUnavailable,
+  MOTION_TOKENS,
+  splitReveal,
+  useDeviceCapabilities,
+} from "@/lib/motion";
+import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 const HERO_SLIDES = [
   {
@@ -16,22 +24,25 @@ const HERO_SLIDES = [
     title: "About MCKVIE",
     body: "Established in 1999, MCKV Institute of Engineering (MCKVIE) is a top engineering college in West Bengal known for fostering technological learning and application. An autonomous NAAC 'A' Grade accredited institution affiliated with MAKAUT, we offer diverse B.Tech programs including Mechanical, Electrical, Computer Science, and specialized new-age courses in CSE (Data Science) and AI & Machine Learning, alongside M.Tech and MBA programs.",
     image: "/images/drive/singing-flute-mckvie.webp",
+    alt: "Student flautist performing live at MCKV Institute of Engineering",
     location: "MCKV Institute of Engineering · Liluah, Howrah",
   },
   {
     id: "philosophy",
     eyebrow: "Our Philosophy",
     title: "Holistic Growth",
-    body: "Beyond core academics, MCKVIE supports holistic student growth through cultural, technical and creative platforms. Students get opportunities in events, clubs, competitions and innovation activities helping them develop leadership, teamwork and creativity skills.",
+    body: "Beyond core academics, MCKVIE supports holistic student growth through cultural, technical and creative platforms. Students get opportunities in events, clubs, competitions and innovation activities helping them develop leadership, teamwork and creativity skills. At UTOPIA 2K27, this includes Flight of Feet (Solo & Duo and Group Dance), Octet, L'Allure, Raw and Relish, Fandom Forge and Scrap Culture.",
     image: "/images/drive/dance-lift.webp",
+    alt: "Dancers performing dynamic lift choreography on the UTOPIA main stage",
     location: "MCKV Institute of Engineering · Liluah, Howrah",
   },
   {
     id: "main-event",
     eyebrow: "The Main Event",
     title: "UTOPIA 2K27",
-    body: "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering — celebrating music, dance, art, fashion, creativity, and student talent across on-stage competitions, off-stage events, and upcoming live performances.",
+    body: "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering — celebrating music, dance, art, fashion, creativity, and student talent across on-stage competitions, off-stage events, and upcoming live performances. The 2027 edition combines four on-stage competitions (Octet, Flight of Feet, L'Allure and Band Performance), three off-stage competitions (Raw and Relish, Fandom Forge and Scrap Culture), and three live acts (guest artist, musical band and DJ).",
     image: "/images/drive/fashion-finale.webp",
+    alt: "Students walking the runway finale at UTOPIA",
     location: "29–30 January 2027 · MCKVIE Campus",
   },
 ] as const;
@@ -42,188 +53,298 @@ const HERO_SLIDES = [
 // without churning dependency arrays.
 const HERO_SLIDE_SPAN = 0.6;
 
-const ABOUT_FAQS = [
-  {
-    q: "When and where is UTOPIA 2K27 hosted?",
-    a: "Scheduled for 29–30 January 2027 at the MCKV Institute of Engineering campus in Liluah, Howrah, West Bengal.",
-  },
-  {
-    q: "How do students register for competitions?",
-    a: "Visit the Events page to check audition schedules, eligibility, and official registration links. Octet (singing), Flight of Feet (solo, duo and group dance), L'Allure (fashion show) and Band Performance registration details are currently live on the Events page.",
-  },
-  {
-    q: "How can brands partner or sponsor UTOPIA 2K27?",
-    a: "Explore partnership tiers on the Sponsors page and submit the Become a Sponsor form, or contact our student desk directly through the Contact page.",
-  },
-  {
-    q: "When will the day-wise schedule and guest lineup be announced?",
-    a: "Final day-wise timings and performing guest artists will be unveiled progressively on the Schedule and Home pages ahead of the festival.",
-  },
-] as const;
+const DRUMROLL_VIDEO = "/videos/drumroll.mp4";
+const DRUMROLL_POSTER = "/images/about/drumroll-poster.jpg";
+
+// The drumroll is the hero here, so the bottom-left card keeps the hero
+// slideshow's headings but only a one-line-style summary of each story.
+const [INSTITUTION_SLIDE, PHILOSOPHY_SLIDE, MAIN_EVENT_SLIDE] = HERO_SLIDES;
 
 const ACTS = [
   {
-    time: "On-Stage",
-    title: "Music & Live Performances",
-    text: "Vocals, live bands, and musical energy at MCKV Institute of Engineering.",
-    video: "/videos/about-1.mp4",
+    time: INSTITUTION_SLIDE.eyebrow,
+    mark: "Institution",
+    title: INSTITUTION_SLIDE.title,
+    text: "Established in 1999, an autonomous NAAC 'A' Grade institute affiliated with MAKAUT.",
+    location: INSTITUTION_SLIDE.location,
+    video: DRUMROLL_VIDEO,
+    poster: DRUMROLL_POSTER,
+    alt: "Drumroll film of the MCKV Institute of Engineering campus at night",
   },
   {
-    time: "Creativity",
-    title: "Art, Fashion & Off-Stage",
-    text: "Runway style, cosplay imagination, non-fire culinary craft, and art from waste.",
-    video: "/videos/about-2.mp4",
+    time: PHILOSOPHY_SLIDE.eyebrow,
+    mark: "Philosophy",
+    title: PHILOSOPHY_SLIDE.title,
+    text: "Beyond academics, students grow through cultural, technical and creative platforms.",
+    location: PHILOSOPHY_SLIDE.location,
+    image: "/images/about/act-philosophy.jpg",
+    alt: "Student vocalist singing on stage at UTOPIA",
   },
   {
-    time: "Dance",
-    title: "Flight of Feet",
-    text: "Solo, duo, and group dance performers taking center stage at UTOPIA 2K27.",
-    video: "/videos/about-3.mp4",
+    time: MAIN_EVENT_SLIDE.eyebrow,
+    mark: "Main Event",
+    title: MAIN_EVENT_SLIDE.title,
+    text: "The annual cultural program — music, dance, art, fashion and student talent.",
+    location: MAIN_EVENT_SLIDE.location,
+    image: "/images/about/act-main-event.jpg",
+    alt: "Classical dancer performing on the UTOPIA stage",
   },
-];
+] as const;
 
 function AboutActs() {
   const sectionRef = useRef<HTMLElement>(null);
   const mountRef = useRef<HTMLDivElement>(null);
+  const desktopControlsRef = useRef<{ pause: () => void; play: () => void } | null>(null);
+  const userPausedRef = useRef(false);
   const [act, setAct] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [failed, setFailed] = useState(false);
   const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
   const flat = !isDesktopPointer || prefersReducedMotion || failed;
 
   useEffect(() => {
+    userPausedRef.current = paused;
+    const controls = desktopControlsRef.current;
+    if (!controls) return;
+    if (paused) controls.pause();
+    else controls.play();
+  }, [paused]);
+
+  useEffect(() => {
     const section = sectionRef.current;
     const mount = mountRef.current;
     if (flat || !section || !mount) return;
+    if (!canCreateWebGLContext()) {
+      setFailed(true);
+      return;
+    }
+
     let disposed = false;
     let cleanup = () => {};
+    let startObserver: IntersectionObserver | null = null;
 
-    import("three")
-      .then((THREE) => {
-        if (disposed) return;
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.domElement.style.width = "100%";
-        renderer.domElement.style.height = "100%";
-        renderer.domElement.style.display = "block";
-        mount.appendChild(renderer.domElement);
+    const start = () => {
+      import("three")
+        .then((THREE) => {
+          if (disposed) return;
+          let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+          try {
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+          } catch {
+            markWebGLUnavailable();
+            setFailed(true);
+            return;
+          }
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          renderer.domElement.style.width = "100%";
+          renderer.domElement.style.height = "100%";
+          renderer.domElement.style.display = "block";
+          mount.appendChild(renderer.domElement);
 
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-        const ring = new THREE.Group();
-        scene.add(ring);
-        const bin: { dispose: () => void }[] = [renderer];
-        const css = getComputedStyle(document.documentElement);
-        const gold = new THREE.Color(css.getPropertyValue("--color-highlight").trim() || "#f5a40f");
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+          const ring = new THREE.Group();
+          scene.add(ring);
+          const bin: { dispose: () => void }[] = [renderer];
+          const css = getComputedStyle(document.documentElement);
+          const gold = new THREE.Color(css.getPropertyValue("--color-highlight").trim() || "#f5a40f");
 
-        const arc = (Math.PI * 100) / 180;
-        const videos = ACTS.map((item, i) => {
+          const arc = (Math.PI * 100) / 180;
+          // Act 1 is the drumroll film; acts 2 and 3 use stills until their films
+          // arrive. Each 100° arc is 16:9, matching the media crops.
           const video = document.createElement("video");
-          video.src = item.video;
+          video.src = DRUMROLL_VIDEO;
+          video.poster = DRUMROLL_POSTER;
           video.muted = true;
           video.loop = true;
           video.playsInline = true;
-          video.preload = "auto";
+          video.preload = "metadata";
           video.setAttribute("muted", "");
           video.setAttribute("playsinline", "");
           video.load();
 
-          const map = new THREE.VideoTexture(video);
-          map.colorSpace = THREE.SRGBColorSpace;
-          const geometry = new THREE.CylinderGeometry(4, 4, 3.93, 48, 1, true, (i * Math.PI * 2) / 3 - arc / 2, arc);
-          const material = new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide });
-          ring.add(new THREE.Mesh(geometry, material));
-          bin.push(map, geometry, material);
-          return video;
-        });
+          const videoMap = new THREE.VideoTexture(video);
+          videoMap.colorSpace = THREE.SRGBColorSpace;
+          bin.push(videoMap);
+          const loader = new THREE.TextureLoader();
+          ACTS.forEach((item, i) => {
+            let map: InstanceType<typeof THREE.Texture>;
+            if ("video" in item) {
+              map = videoMap;
+            } else {
+              map = loader.load(item.image);
+              map.colorSpace = THREE.SRGBColorSpace;
+              bin.push(map);
+            }
+            const geometry = new THREE.CylinderGeometry(4, 4, 3.93, 48, 1, true, (i * Math.PI * 2) / 3 - arc / 2, arc);
+            const material = new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide });
+            ring.add(new THREE.Mesh(geometry, material));
+            bin.push(geometry, material);
+          });
 
-        const rail = new THREE.TorusGeometry(4.15, 0.025, 8, 160);
-        const railMaterial = new THREE.MeshBasicMaterial({ color: gold });
-        for (const y of [-2.15, 2.15]) {
-          const mesh = new THREE.Mesh(rail, railMaterial);
-          mesh.rotation.x = Math.PI / 2;
-          mesh.position.y = y;
-          ring.add(mesh);
-        }
-
-        const points: number[] = [];
-        for (let i = 0; i < 700; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const r = 4.6 + Math.random() * 5;
-          points.push(Math.sin(a) * r, (Math.random() - 0.5) * 9, Math.cos(a) * r);
-        }
-        const dustGeometry = new THREE.BufferGeometry();
-        dustGeometry.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
-        const dustMaterial = new THREE.PointsMaterial({ color: gold, size: 0.07 });
-        const dust = new THREE.Points(dustGeometry, dustMaterial);
-        scene.add(dust);
-        bin.push(rail, railMaterial, dustGeometry, dustMaterial);
-
-        const resizer = new ResizeObserver(() => {
-          const { clientWidth: w, clientHeight: h } = mount;
-          if (!w || !h) return;
-          renderer.setSize(w, h);
-          camera.aspect = w / h;
-          camera.position.z = 4 + Math.max(8.3, 8.9 / camera.aspect);
-          camera.updateProjectionMatrix();
-        });
-        resizer.observe(mount);
-
-        let visible = false;
-        const watcher = new IntersectionObserver(([entry]) => {
-          visible = entry.isIntersecting;
-          for (const video of videos) {
-            if (visible) video.play().catch(() => {});
-            else video.pause();
+          const rail = new THREE.TorusGeometry(4.15, 0.025, 8, 160);
+          const railMaterial = new THREE.MeshBasicMaterial({ color: gold });
+          for (const y of [-2.15, 2.15]) {
+            const mesh = new THREE.Mesh(rail, railMaterial);
+            mesh.rotation.x = Math.PI / 2;
+            mesh.position.y = y;
+            ring.add(mesh);
           }
-        });
-        watcher.observe(section);
 
-        let pointer = 0;
-        const onPointer = (e: PointerEvent) => {
-          pointer = e.clientX / window.innerWidth - 0.5;
-        };
-        window.addEventListener("pointermove", onPointer, { passive: true });
-
-        let frame = 0;
-        let turn = 0;
-        let lastAct = 0;
-        const render = (time: number) => {
-          frame = requestAnimationFrame(render);
-          if (!visible) return;
-          const box = section.getBoundingClientRect();
-          const denom = Math.max(1, box.height - window.innerHeight);
-          const progress = Math.min(1, Math.max(0, -box.top / denom));
-          const nextAct = Math.round(progress * 2);
-          if (nextAct !== lastAct) {
-            lastAct = nextAct;
-            setAct(nextAct);
+          const points: number[] = [];
+          for (let i = 0; i < 700; i++) {
+            const a = Math.random() * Math.PI * 2;
+            const r = 4.6 + Math.random() * 5;
+            points.push(Math.sin(a) * r, (Math.random() - 0.5) * 9, Math.cos(a) * r);
           }
-          turn += (progress * 2 - turn) * 0.08;
-          ring.rotation.y = (-turn * Math.PI * 2) / 3 + pointer * 0.15;
-          dust.rotation.y = time * 0.00004 - turn * 0.4;
-          camera.position.y = Math.sin(time * 0.0005) * 0.15;
-          renderer.render(scene, camera);
-        };
-        frame = requestAnimationFrame(render);
+          const dustGeometry = new THREE.BufferGeometry();
+          dustGeometry.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+          const dustMaterial = new THREE.PointsMaterial({ color: gold, size: 0.07 });
+          const dust = new THREE.Points(dustGeometry, dustMaterial);
+          scene.add(dust);
+          bin.push(rail, railMaterial, dustGeometry, dustMaterial);
 
-        cleanup = () => {
-          cancelAnimationFrame(frame);
-          resizer.disconnect();
-          watcher.disconnect();
-          window.removeEventListener("pointermove", onPointer);
-          for (const video of videos) {
+          let visible = false;
+          let rafId: number | null = null;
+          let turn = 0;
+          let targetTurn = 0;
+          let lastAct = 0;
+          let pointer = 0;
+
+          const updateProgress = () => {
+            const box = section.getBoundingClientRect();
+            const denom = Math.max(1, box.height - window.innerHeight);
+            const progress = Math.min(1, Math.max(0, -box.top / denom));
+            targetTurn = progress * 2;
+            const nextAct = Math.round(progress * 2);
+            if (nextAct !== lastAct) {
+              lastAct = nextAct;
+              setAct(nextAct);
+            }
+          };
+
+          const draw = (time: number) => {
+            rafId = null;
+            if (!visible) return;
+            updateProgress();
+            turn += (targetTurn - turn) * 0.08;
+            ring.rotation.y = (-turn * Math.PI * 2) / 3 + pointer * 0.15;
+            dust.rotation.y = time * 0.00004 - turn * 0.4;
+            camera.position.y = Math.sin(time * 0.0005) * 0.15;
+            renderer.render(scene, camera);
+            if (!userPausedRef.current) rafId = requestAnimationFrame(draw);
+          };
+
+          const requestFrame = () => {
+            if (rafId === null && visible && !userPausedRef.current) {
+              rafId = requestAnimationFrame(draw);
+            }
+          };
+
+          const stopLoop = () => {
+            if (rafId !== null) cancelAnimationFrame(rafId);
+            rafId = null;
+          };
+
+          const renderOnce = () => {
+            if (!visible) return;
+            updateProgress();
+            turn = targetTurn;
+            const now = performance.now();
+            ring.rotation.y = (-turn * Math.PI * 2) / 3 + pointer * 0.15;
+            dust.rotation.y = now * 0.00004 - turn * 0.4;
+            camera.position.y = Math.sin(now * 0.0005) * 0.15;
+            renderer.render(scene, camera);
+          };
+
+          const playVideo = () => {
+            if (visible && !userPausedRef.current) video.play().catch(() => {});
+          };
+
+          desktopControlsRef.current = {
+            pause: () => {
+              video.pause();
+              stopLoop();
+              renderOnce();
+            },
+            play: () => {
+              playVideo();
+              requestFrame();
+            },
+          };
+
+          const watcher = new IntersectionObserver(
+            ([entry]) => {
+              visible = entry.isIntersecting;
+              if (visible) {
+                playVideo();
+                requestFrame();
+              } else {
+                video.pause();
+                stopLoop();
+              }
+            },
+            { threshold: 0.12 }
+          );
+          watcher.observe(section);
+
+          const onPointer = (e: PointerEvent) => {
+            pointer = e.clientX / window.innerWidth - 0.5;
+            if (userPausedRef.current) renderOnce();
+          };
+          window.addEventListener("pointermove", onPointer, { passive: true });
+
+          const onScroll = () => {
+            if (userPausedRef.current) renderOnce();
+          };
+          window.addEventListener("scroll", onScroll, { passive: true });
+
+          const resizer = new ResizeObserver(() => {
+            const { clientWidth: w, clientHeight: h } = mount;
+            if (!w || !h) return;
+            renderer.setSize(w, h);
+            camera.aspect = w / h;
+            camera.position.z = 4 + Math.max(8.3, 8.9 / camera.aspect);
+            camera.updateProjectionMatrix();
+            if (userPausedRef.current) renderOnce();
+          });
+          resizer.observe(mount);
+
+          if (userPausedRef.current) video.pause();
+
+          cleanup = () => {
+            stopLoop();
+            resizer.disconnect();
+            watcher.disconnect();
+            window.removeEventListener("pointermove", onPointer);
+            window.removeEventListener("scroll", onScroll);
+            desktopControlsRef.current = null;
             video.pause();
             video.removeAttribute("src");
             video.load();
-          }
-          bin.forEach((item) => item.dispose());
-          renderer.domElement.remove();
-        };
-      })
-      .catch(() => setFailed(true));
+            bin.forEach((item) => item.dispose());
+            renderer.domElement.remove();
+          };
+        })
+        .catch(() => setFailed(true));
+    };
+
+    // Keep Three.js and the drumroll video out of the initial payload; start
+    // loading only when the stage is approaching the viewport.
+    startObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        startObserver?.disconnect();
+        startObserver = null;
+        start();
+      },
+      { rootMargin: "320px 0px" }
+    );
+    startObserver.observe(section);
 
     return () => {
       disposed = true;
+      startObserver?.disconnect();
       cleanup();
     };
   }, [flat]);
@@ -239,25 +360,108 @@ function AboutActs() {
   };
 
   if (flat) {
+    const current = ACTS[act];
     return (
-      <section className="bg-[var(--stage-bg)] py-20 text-[var(--stage-ink)]">
-        <div className="mx-auto grid max-w-[1360px] gap-8 px-4 sm:px-6 md:grid-cols-3 lg:px-10">
-          {ACTS.map((item) => (
-            <figure key={item.time}>
-              <video
-                src={item.video}
-                controls
-                muted
-                playsInline
-                preload="metadata"
-                className="aspect-square w-full rounded-xl object-cover"
+      <section
+        aria-label="A day at UTOPIA"
+        className="bg-[var(--stage-bg)] py-16 text-[var(--stage-ink)] sm:py-20"
+      >
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+          <div className="grid w-full grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-14">
+            {/* Media */}
+            <div className="lg:col-span-6">
+              <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-[#161618]">
+                {"video" in current ? (
+                  <video
+                    src={current.video}
+                    poster={current.poster}
+                    controls
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={current.alt}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={current.image}
+                    alt={current.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                )}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(11,11,12,0.08) 0%, rgba(11,11,12,0.42) 100%)",
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Copy */}
+            <div className="lg:col-span-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.time}
+                  initial={flat ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={flat ? undefined : { opacity: 0, y: -8 }}
+                  transition={flat ? { duration: 0 } : { duration: 0.4, ease: MOTION_TOKENS.easings.enter }}
+                >
+                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-highlight sm:text-[11px]">
+                    {current.time}
+                  </p>
+                  <h2 className="mt-2 font-display text-2xl font-bold leading-[1.06] tracking-[-0.02em] sm:text-3xl lg:text-4xl">
+                    {current.title}
+                  </h2>
+                  <p className="mt-3 min-h-[2.5rem] max-w-xl text-sm leading-relaxed text-[var(--stage-ink-muted)] sm:text-base">
+                    {current.text}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Hero-style controls: progress line, numbered selectors, counter */}
+          <div className="mt-8 sm:mt-10">
+            <div className="mb-4 h-px w-full overflow-hidden bg-[var(--stage-ink)]/15">
+              <div
+                className="h-full origin-left bg-highlight transition-transform duration-500 ease-out motion-reduce:transition-none"
+                style={{ transform: `scaleX(${(act + 1) / ACTS.length})` }}
               />
-              <figcaption className="mt-3">
-                <h2 className="font-display text-2xl font-bold">{item.title}</h2>
-                <p className="text-sm text-[var(--stage-ink-muted)]">{item.text}</p>
-              </figcaption>
-            </figure>
-          ))}
+            </div>
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2 sm:gap-3">
+                {ACTS.map((item, i) => (
+                  <button
+                    key={item.time}
+                    type="button"
+                    onClick={() => setAct(i)}
+                    aria-label={`Show act ${i + 1}: ${item.title}`}
+                    aria-pressed={i === act}
+                    className={cn(
+                      "flex h-11 min-w-11 items-center justify-center rounded-full border px-3 font-mono text-[11px] uppercase tracking-[0.16em] transition-all",
+                      i === act
+                        ? "border-[var(--stage-ink)] bg-[var(--stage-ink)] text-[var(--stage-bg)]"
+                        : "border-[var(--stage-border)] bg-[var(--stage-bg)]/40 text-[var(--stage-ink)]/70 hover:border-[var(--stage-ink)]/60"
+                    )}
+                  >
+                    <span>0{i + 1}</span>
+                  </button>
+                ))}
+                <span className="ml-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--stage-ink)]/55 sm:text-[11px]">
+                  0{act + 1} / 0{ACTS.length}
+                </span>
+              </div>
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--stage-ink)]/70 sm:inline">
+                {current.location}
+              </span>
+            </div>
+          </div>
         </div>
       </section>
     );
@@ -272,25 +476,43 @@ function AboutActs() {
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <p
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[14vh] select-none text-center font-display text-[24vw] font-extrabold uppercase leading-none text-highlight opacity-20"
+          className="pointer-events-none absolute inset-x-0 top-[16vh] select-none whitespace-nowrap text-center font-display text-[14vw] font-extrabold uppercase leading-none text-highlight opacity-20"
         >
-          {ACTS[act].time}
+          {ACTS[act].mark}
         </p>
-        <div ref={mountRef} className="absolute inset-0" />
+        <div ref={mountRef} aria-hidden="true" className="absolute inset-0" />
         <div className="absolute inset-x-4 bottom-24 rounded-xl border border-[var(--stage-border)] bg-[var(--stage-surface)]/95 p-5 backdrop-blur-md sm:left-10 sm:right-auto sm:max-w-sm lg:bottom-10">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
-            Act 0{act + 1} · {ACTS[act].time}
-          </p>
-          <h2 className="mt-1 font-display text-2xl font-bold sm:text-3xl">{ACTS[act].title}</h2>
-          <p className="mt-2 text-sm text-[var(--stage-ink-muted)]">{ACTS[act].text}</p>
+          <div className="flex items-start justify-between gap-3">
+            <p className="pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-highlight">
+              {ACTS[act].time}
+            </p>
+            <button
+              type="button"
+              onClick={() => setPaused((value) => !value)}
+              aria-label={paused ? "Play drumroll film" : "Pause drumroll film"}
+              title={paused ? "Play drumroll film" : "Pause drumroll film"}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--stage-border)] bg-[var(--stage-bg)]/60 text-[var(--stage-ink)] transition-colors hover:border-highlight hover:text-highlight"
+            >
+              {paused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 className="mt-1 font-display text-2xl font-bold sm:text-3xl">{ACTS[act].title}</h2>
+            <p className="mt-2 min-h-[2.5rem] text-sm text-[var(--stage-ink-muted)]">{ACTS[act].text}</p>
+          </div>
           <div className="mt-4 flex flex-wrap gap-2">
             {ACTS.map((item, i) => (
               <button
                 key={item.time}
                 type="button"
                 onClick={() => jump(i)}
+                aria-label={`Show act ${i + 1}: ${item.title}`}
                 aria-pressed={i === act}
-                className={`rounded-pill border px-3 py-2.5 text-xs font-semibold transition-colors sm:px-4 sm:py-1.5 ${
+                className={`inline-flex min-h-11 items-center rounded-pill border px-3 py-2.5 text-xs font-semibold transition-colors sm:px-4 ${
                   i === act
                     ? "border-highlight bg-highlight text-highlight-ink"
                     : "border-[var(--stage-border)] text-[var(--stage-ink-muted)] hover:text-[var(--stage-ink)]"
@@ -310,12 +532,21 @@ export function AboutExperience() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const heroWrapperRef = useRef<HTMLDivElement>(null);
   const heroStickyRef = useRef<HTMLElement>(null);
-  const introVideoRef = useRef<HTMLDivElement>(null);
+  const introSectionRef = useRef<HTMLDivElement>(null);
+  const introVideoRef = useRef<HTMLVideoElement>(null);
+  const introUserPausedRef = useRef(false);
   const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
   const noMotion = !isDesktopPointer || prefersReducedMotion;
 
   const [slideIdx, setSlideIdx] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [introPlaying, setIntroPlaying] = useState(false);
+  const [heroNear, setHeroNear] = useState(false);
+  const [heroAutoPaused, setHeroAutoPaused] = useState(false);
+  const heroAutoPausedRef = useRef(false);
+  useEffect(() => {
+    heroAutoPausedRef.current = heroAutoPaused;
+  }, [heroAutoPaused]);
 
   // Hero exit progress: 0 while the hero is pinned, 1 exactly when the sticky
   // section releases. Measured from layout rects on scroll/resize rather than
@@ -401,7 +632,7 @@ export function AboutExperience() {
   const heroContentScale = useTransform(heroProgress, [0, HERO_SLIDE_SPAN, 1], [1, 1, 0.94]);
 
   const { scrollYProgress: introVideoScrollProgress } = useScroll({
-    target: introVideoRef,
+    target: introSectionRef,
     offset: ["start start", "end start"],
   });
 
@@ -416,11 +647,60 @@ export function AboutExperience() {
     ]
   );
 
+  // Play the intro film only while it is on screen. Reduced-motion visitors
+  // see the poster and can opt in with the control if they want the motion.
+  useEffect(() => {
+    const section = introSectionRef.current;
+    const video = introVideoRef.current;
+    if (!section || !video) return;
+
+    let inView = false;
+    const tryPlay = () => {
+      if (prefersReducedMotion || introUserPausedRef.current) return;
+      if (inView) void video.play().catch(() => {});
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) tryPlay();
+        else video.pause();
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(section);
+
+    const onPlay = () => setIntroPlaying(true);
+    const onPause = () => setIntroPlaying(false);
+    video.addEventListener("play", onPlay);
+    video.addEventListener("pause", onPause);
+
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("play", onPlay);
+      video.removeEventListener("pause", onPause);
+      video.pause();
+    };
+  }, [prefersReducedMotion]);
+
+  const toggleIntroPlayback = () => {
+    const video = introVideoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      introUserPausedRef.current = false;
+      void video.play().catch(() => {});
+    } else {
+      introUserPausedRef.current = true;
+      video.pause();
+    }
+  };
+
   // Auto-advance the slideshow only while the pinned hero is visible, the
   // user has stopped scrolling, and the triangle collapse has not started.
   useEffect(() => {
     if (noMotion) return;
     const timer = window.setInterval(() => {
+      if (heroAutoPausedRef.current) return;
       if (!heroInViewRef.current || heroInTransitionRef.current) return;
       if (performance.now() - heroLastScrollAtRef.current < 1400) return;
       setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -428,21 +708,38 @@ export function AboutExperience() {
     return () => window.clearInterval(timer);
   }, [noMotion]);
 
-  // Preload only the upcoming slide at low priority so the crossfade never
-  // lands on an empty frame, while keeping the first slide as the sole
-  // high-priority (LCP) image.
+  // Manual pause/resume of the hero slideshow auto-advance (for visitors
+  // who read slowly and want to stay on a slide).
+  const toggleHeroAutoPaused = () => {
+    setHeroAutoPaused((prev) => !prev);
+  };
+
+  // Warm the upcoming slide image only once the slideshow is approaching the
+  // viewport, so the initial page load stays focused on the intro film.
   useEffect(() => {
+    const wrapper = heroWrapperRef.current;
+    if (!wrapper) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setHeroNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "600px 0px" }
+    );
+    observer.observe(wrapper);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!heroNear) return;
     const next = HERO_SLIDES[(slideIdx + 1) % HERO_SLIDES.length];
-    const link = document.createElement("link");
-    link.rel = "preload";
-    link.as = "image";
-    link.href = next.image;
-    link.setAttribute("fetchpriority", "low");
-    document.head.appendChild(link);
+    const img = new window.Image();
+    img.src = next.image;
     return () => {
-      link.remove();
+      img.src = "";
     };
-  }, [slideIdx]);
+  }, [slideIdx, heroNear]);
 
   useEffect(() => {
     if (noMotion || !headlineRef.current) return;
@@ -499,7 +796,7 @@ export function AboutExperience() {
       {/* 1. INTRO VIDEO SECTION (full-width background video)            */}
       {/* ================================================================= */}
       <div
-        ref={introVideoRef}
+        ref={introSectionRef}
         className={cn(
           "relative bg-[#0B0B0C]",
           noMotion ? "h-auto" : "h-[155svh]"
@@ -516,39 +813,63 @@ export function AboutExperience() {
             className="relative flex h-full min-h-[58svh] w-full flex-col justify-between overflow-hidden bg-[#0B0B0C] will-change-[clip-path]"
           >
             <video
+              ref={introVideoRef}
               src="/videos/intro.mp4"
               poster="/videos/intro-poster.jpg"
-              preload="metadata"
+              preload={prefersReducedMotion ? "none" : "metadata"}
               className="absolute inset-0 h-full w-full object-cover"
               muted
               loop
               playsInline
-              autoPlay
               aria-hidden="true"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(11,11,12,0) 0%, rgba(11,11,12,0.75) 100%)",
+                  "linear-gradient(180deg, rgba(11,11,12,0.55) 0%, rgba(11,11,12,0.08) 30%, rgba(11,11,12,0.45) 68%, rgba(11,11,12,0.94) 100%)",
               }}
             />
+            <button
+              type="button"
+              onClick={toggleIntroPlayback}
+              aria-label={introPlaying ? "Pause background film" : "Play background film"}
+              title={introPlaying ? "Pause background film" : "Play background film"}
+              className="absolute right-4 top-20 z-20 inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-[#F5F4F0]/25 bg-[#0B0B0C]/45 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/85 backdrop-blur-sm transition-colors hover:border-highlight hover:text-highlight sm:right-8 sm:top-24 sm:w-auto sm:px-3.5 lg:right-12"
+            >
+              {introPlaying ? (
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{introPlaying ? "Pause film" : "Play film"}</span>
+            </button>
+            {/* Scroll-to-content anchor (kept per request) */}
+            <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-4 pb-6 pt-24 sm:px-8 sm:pb-8 lg:px-12 lg:pb-10">
+              <a
+                href="#chronicle"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-[#F5F4F0]/25 bg-[#0B0B0C]/35 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/85 backdrop-blur-sm transition-colors hover:border-highlight hover:text-highlight sm:absolute sm:bottom-8 sm:right-8 lg:bottom-10 lg:right-12"
+              >
+                Scroll to explore
+                <ArrowDown aria-hidden="true" className="h-3 w-3 animate-bounce motion-reduce:animate-none" />
+              </a>
+            </div>
           </motion.div>
         </section>
       </div>
 
       {/* ================================================================= */}
-      {/* 2. WARM STONE EDITORIAL INTRO ("Re-Architecture" 3-col layout)    */}
+      {/* 2. EDITORIAL CHRONICLE (institution, facts, festival snapshot)    */}
       {/* ================================================================= */}
       <section id="chronicle" className="relative z-10 bg-bg py-16 text-[#141414] sm:py-24 lg:py-28">
         <ScrollReveal className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
-          <h1
+          <h2
             ref={headlineRef}
             className="max-w-6xl text-center font-display font-bold leading-[0.98] tracking-[-0.04em] text-[#141414] md:text-left"
             style={{ fontSize: "clamp(2.1rem, 5.1vw, 4.75rem)" }}
           >
             {SITE_CONFIG.name}, the annual cultural program of MCKV Institute of Engineering uniting students across two electric winter days.
-          </h1>
+          </h2>
 
           <div className="mt-14 border-t border-[#141414]/15 pt-10" id="institutional-logos">
             <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
@@ -608,7 +929,7 @@ export function AboutExperience() {
                 Our conviction: an annual cultural program holds a rhythm of its own—built from morning processions, hand-painted banners, dusk performances, and floodlit stage showcases.
               </p>
               <p>
-                Across the two days, the program brings together four on-stage competitions — Octet (singing), Flight of Feet (dance), L&apos;Allure (fashion show) and Band Performance — and three off-stage competitions, Raw and Relish (non-fire cooking), Fandom Forge (cosplay) and Scrap Culture (art from waste), alongside three live performances and a Group Dance showcase.
+                Across the two days, the program brings together four on-stage competitions — Octet (singing), Flight of Feet (dance, including a Group Dance showcase), L&apos;Allure (fashion show) and Band Performance — and three off-stage competitions, Raw and Relish (non-fire cooking), Fandom Forge (cosplay) and Scrap Culture (art from waste). Three headline live acts — a guest artist, a musical band and a DJ night — are part of the line-up.
               </p>
             </div>
 
@@ -618,32 +939,49 @@ export function AboutExperience() {
               </p>
               <div className="mt-4">
                 {[
-                  { label: "When", value: SITE_CONFIG.dateLabel },
-                  { label: "Where", value: SITE_CONFIG.venueShort },
-                  { label: "Hosted by", value: SITE_CONFIG.hostInstitute },
-                  { label: "Reach us", value: SITE_CONFIG.contactEmail },
-                ].map((fact) => (
-                  <div key={fact.label} className="border-t border-[#141414]/15 py-3 first:border-t-0 first:pt-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">{fact.label}</p>
-                    <p className="mt-1 break-all text-sm font-medium text-[#141414]">{fact.value}</p>
-                  </div>
-                ))}
+                  { label: "When", value: SITE_CONFIG.dateLabel, href: "/schedule" },
+                  { label: "Where", value: SITE_CONFIG.venueShort, href: SITE_CONFIG.mapsUrl },
+                  { label: "Hosted by", value: SITE_CONFIG.hostInstitute, href: SITE_CONFIG.collegeWebsiteUrl },
+                  { label: "Reach us", value: SITE_CONFIG.contactEmail, href: `mailto:${SITE_CONFIG.contactEmail}` },
+                ].map((fact) => {
+                  const linkClass =
+                    "break-all text-sm font-medium text-[#141414] underline decoration-[#141414]/25 underline-offset-4 transition-colors hover:text-accent";
+                  return (
+                    <div key={fact.label} className="border-t border-[#141414]/15 py-3 first:border-t-0 first:pt-0">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">{fact.label}</p>
+                      <p className="mt-1 break-all text-sm font-medium text-[#141414]">
+                        {fact.href.startsWith("/") ? (
+                          <TransitionLink href={fact.href} className={linkClass}>
+                            {fact.value}
+                          </TransitionLink>
+                        ) : fact.href.startsWith("mailto:") ? (
+                          <a href={fact.href} className={linkClass}>
+                            {fact.value}
+                          </a>
+                        ) : (
+                          <a href={fact.href} {...EXTERNAL_LINK_PROPS} className={linkClass}>
+                            {fact.value}
+                          </a>
+                        )}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
-
         </ScrollReveal>
       </section>
 
       {/* ================================================================= */}
-      {/* 3. 3D ROTATING 3-VIDEO STAGE (Noon / Dusk / Night Dummy Videos)   */}
+      {/* 3. ACTS STAGE (drumroll + stills; desktop 3D / flat fallback)     */}
       {/* ================================================================= */}
       <div id="acts-stage">
         <AboutActs />
       </div>
 
       {/* ================================================================= */}
-      {/* 4. FULL-VIEWPORT HERO SLIDESHOW (PDA-style split lockup + tagline) */}
+      {/* 4. HIGHLIGHTS SLIDESHOW (split lockup + selectors)                */}
       {/* ================================================================= */}
       <div
         ref={heroWrapperRef}
@@ -656,6 +994,9 @@ export function AboutExperience() {
           ref={heroStickyRef}
           onTouchStart={onHeroTouchStart}
           onTouchEnd={onHeroTouchEnd}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="UTOPIA highlights"
           className={cn(
             "flex w-full flex-col justify-between overflow-hidden bg-bg text-[#F5F4F0]",
             noMotion ? "relative h-auto" : "sticky top-0 h-[100svh] [@media(min-height:640px)]:min-h-[640px]"
@@ -667,23 +1008,6 @@ export function AboutExperience() {
           >
             {/* Top spacer for floating transparent navbar */}
             <div className="relative z-10 h-14 shrink-0 sm:h-20" />
-
-            {/* Heading band: UTOPIA · 2027 · Culture & Sound */}
-            <motion.div
-              style={
-                noMotion
-                  ? undefined
-                  : { opacity: heroContentOpacity, scale: heroContentScale }
-              }
-              className="relative z-10 mx-auto w-full max-w-[1400px] shrink-0 px-4 sm:px-8 lg:px-12"
-            >
-              <h2 className="grid grid-cols-2 items-center gap-4 text-xs font-medium tracking-[0.14em] text-[#F5F4F0]/90 sm:grid-cols-4 sm:text-sm">
-                <span>UTOPIA</span>
-                <span className="text-right sm:text-center">2027</span>
-                <span className="hidden text-center sm:block">Culture &amp; Sound</span>
-                <span className="hidden text-right sm:block">Annual Cultural Program</span>
-              </h2>
-            </motion.div>
 
             {/* Split lockup: media left, copy right */}
             <motion.div
@@ -712,9 +1036,8 @@ export function AboutExperience() {
                       >
                         <Image
                           src={currentSlide.image}
-                          alt={currentSlide.title}
+                          alt={currentSlide.alt}
                           fill
-                          priority={slideIdx === 0}
                           sizes="(max-width: 1024px) 100vw, 50vw"
                           className="object-cover"
                         />
@@ -797,6 +1120,21 @@ export function AboutExperience() {
                   <span className="ml-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/55 sm:text-[11px]">
                     0{slideIdx + 1} / 0{HERO_SLIDES.length}
                   </span>
+                  {!noMotion && (
+                    <button
+                      type="button"
+                      onClick={toggleHeroAutoPaused}
+                      aria-pressed={heroAutoPaused}
+                      aria-label={
+                        heroAutoPaused
+                          ? "Resume hero slideshow"
+                          : "Pause hero slideshow"
+                      }
+                      className="ml-1 inline-flex h-9 items-center justify-center rounded-full border border-[#F5F4F0]/30 bg-[#0B0B0C]/40 px-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F5F4F0]/70 transition-colors hover:border-[#F5F4F0]/70"
+                    >
+                      {heroAutoPaused ? "Resume" : "Pause"}
+                    </button>
+                  )}
                 </div>
 
                 <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F4F0]/70 sm:inline">
@@ -835,10 +1173,12 @@ export function AboutExperience() {
             {ABOUT_FAQS.map((item, idx) => {
               const isOpen = openFaqIdx === idx;
               return (
-                <div key={item.q}>
+                <div key={item.id}>
                   <button
+                    id={`faq-trigger-${item.id}`}
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${item.id}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-accent"
                   >
@@ -853,11 +1193,16 @@ export function AboutExperience() {
                       )}
                     />
                   </button>
-                  {isOpen && (
+                  <div
+                    id={`faq-panel-${item.id}`}
+                    role="region"
+                    aria-labelledby={`faq-trigger-${item.id}`}
+                    hidden={!isOpen}
+                  >
                     <p className="max-w-2xl pb-5 text-sm leading-relaxed text-[#141414]/75 sm:text-base">
                       {item.a}
                     </p>
-                  )}
+                  </div>
                 </div>
               );
             })}

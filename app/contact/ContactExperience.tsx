@@ -20,6 +20,7 @@ import { Button } from "@/components/ui";
 import {
   CONTACT_META,
   COORDINATOR_CONTACTS,
+  FACULTY_COORDINATORS,
   INQUIRY_TOPICS,
   SITE_CONFIG,
   SPONSOR_FORM_URL,
@@ -72,6 +73,8 @@ export function ContactExperience() {
   const [topic, setTopic] = useState<string>(INQUIRY_TOPICS[0]);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -85,8 +88,10 @@ export function ContactExperience() {
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+
     const nextErrors: { name?: string; email?: string; message?: string } = {};
     if (name.trim().length < 2) nextErrors.name = "Please enter at least 2 characters.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -98,8 +103,36 @@ export function ContactExperience() {
     }
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
+    setSubmitError(null);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          topic,
+          message: message.trim(),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setSubmitError(
+          data.error ||
+            `Could not send your message right now. Please email ${SITE_CONFIG.contactEmail}.`
+        );
+        return;
+      }
       setSubmitted(true);
+    } catch {
+      setSubmitError(
+        `Network error while sending your message. Please email ${SITE_CONFIG.contactEmail}.`
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -166,7 +199,9 @@ export function ContactExperience() {
                     Dispatch Received, {name}.
                   </h2>
                   <p className="mt-2 max-w-md text-sm text-ink-muted">
-                    Your note regarding <strong className="text-ink">{topic}</strong> has been logged in our inquiry desk queue. For sponsorship MoUs, please also complete our official Sponsor Inquiry Form.
+                    Your note regarding <strong className="text-ink">{topic}</strong> has been sent to{" "}
+                    <strong className="text-ink">{SITE_CONFIG.contactEmail}</strong>, and an acknowledgement email has been sent to{" "}
+                    <strong className="text-ink">{email}</strong>.
                   </p>
                   <div className="mt-6 flex flex-wrap justify-center gap-3">
                     <Button href={SPONSOR_FORM_URL} external variant="primary" size="md">
@@ -269,6 +304,15 @@ export function ContactExperience() {
                     )}
                   </div>
 
+                  {submitError && (
+                    <p
+                      role="alert"
+                      className="rounded-xl border border-[#d9381e]/40 bg-[#d9381e]/10 px-4 py-3 text-xs font-semibold text-[#d9381e]"
+                    >
+                      {submitError}
+                    </p>
+                  )}
+
                   <div className="flex flex-wrap items-center justify-center gap-4 pt-2 sm:justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
                       <Clock className="h-3.5 w-3.5 text-[#d9381e]" aria-hidden="true" />
@@ -276,10 +320,11 @@ export function ContactExperience() {
                     </span>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 rounded-full border-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-7 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#fcf6ea] shadow-[4px_4px_0_#18110f] transition-transform hover:-translate-y-0.5"
+                      disabled={submitting}
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] px-7 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#fcf6ea] shadow-[4px_4px_0_#18110f] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-65"
                     >
                       <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                      Send Dispatch
+                      {submitting ? "Sending..." : "Send Dispatch"}
                     </button>
                   </div>
                 </form>
@@ -380,6 +425,37 @@ export function ContactExperience() {
                 </div>
               </div>
             )}
+
+            <div className="rounded-3xl border-2 border-[#18110f] bg-surface p-6 shadow-[5px_5px_0_#18110f]">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#d9381e]">
+                Faculty Coordinators
+              </p>
+              <div className="mt-4 divide-y divide-[#18110f]/12">
+                {FACULTY_COORDINATORS.map((fc) => (
+                  <div key={fc.id} className="py-4 first:pt-1 last:pb-1">
+                    <h3 className="font-display text-xl font-bold text-ink">{fc.name}</h3>
+                    <div className="mt-2 flex flex-wrap items-center gap-3 text-sm font-medium">
+                      <a
+                        href={`tel:${fc.phone.replace(/[^\d+]/g, "")}`}
+                        className="inline-flex items-center gap-1.5 text-ink-muted transition-colors hover:text-[#d9381e]"
+                      >
+                        <Phone className="h-4 w-4 text-[#d9381e]" aria-hidden="true" />
+                        {fc.phone}
+                      </a>
+                      <a
+                        href={getWhatsAppHref(fc.phone)}
+                        {...EXTERNAL_LINK_PROPS}
+                        aria-label={`Chat with ${fc.name} on WhatsApp`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#d9381e] transition-colors hover:text-ink"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             <div className="flex flex-1 flex-col rounded-3xl border-2 border-[#18110f] bg-surface p-6 shadow-[5px_5px_0_#18110f]">
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#d9381e]">

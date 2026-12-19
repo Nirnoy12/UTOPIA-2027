@@ -466,7 +466,7 @@ export function CustomCursor() {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[200] will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-[999] will-change-transform"
     >
       <div
         className={cn(

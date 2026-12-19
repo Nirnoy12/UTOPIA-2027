@@ -1,10 +1,9 @@
 "use client";
 
 import { ArrowUpRight, Globe, Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
-import { usePathname } from "next/navigation";
 import { TransitionLink } from "@/components/ui";
 import { SITE_CONFIG } from "@/data/site";
-import { cn, EXTERNAL_LINK_PROPS } from "@/lib/utils";
+import { EXTERNAL_LINK_PROPS } from "@/lib/utils";
 
 const EXPLORE_LINKS = [
   { label: "ABOUT US", href: "/about" },
@@ -27,14 +26,9 @@ function SocialIcon({ label }: { label: string }) {
 }
 
 export function Footer() {
-  const pathname = usePathname();
-  const isSponsors = pathname === "/sponsors" || pathname.startsWith("/sponsors/");
   return (
     <footer
-      className={cn(
-        "relative z-10 overflow-hidden border-t border-[#F5F4F0]/15 pb-10 pt-12 text-[#F5F4F0] sm:pt-14 lg:pb-12 lg:pt-16",
-        isSponsors ? "bg-[var(--festival-cocoa)]" : "bg-[#0B0B0C]"
-      )}
+      className="relative z-10 overflow-hidden border-t border-[#F5F4F0]/15 bg-[var(--festival-cocoa)] pb-10 pt-12 text-[#F5F4F0] sm:pt-14 lg:pb-12 lg:pt-16"
     >
       {/* Subtle warm dark texture matching editorial footer look */}
       <div

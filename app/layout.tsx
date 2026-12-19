@@ -28,8 +28,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(ENV.siteUrl),
   icons: {
-    icon: [{ url: "/brand/favicon.png", type: "image/png" }],
-    shortcut: "/brand/favicon.png",
+    icon: [
+      { url: "/brand/favicon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/favicon.ico",
     apple: "/brand/utopia-logo.webp",
   },
   title: {
@@ -37,6 +40,14 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  keywords: [
+    "UTOPIA 2K27",
+    "UTOPIA MCKVIE",
+    "utopiamckvie",
+    "MCKV Institute of Engineering",
+    "MCKVIE annual cultural program",
+    "Liluah Howrah college fest",
+  ],
   alternates: {
     canonical: "/",
   },

@@ -447,6 +447,20 @@ html[data-layer-grain="off"] .paper-grain-overlay {
   animation-play-state: paused;
 }
 
+@keyframes utopia-ticker-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.utopia-ticker-blink {
+  animation: utopia-ticker-blink 1.4s ease-in-out infinite;
+}
+
 /* 3D mechanical split-flap countdown animations */
 @keyframes utopia-flip-top {
   0% {
@@ -511,9 +525,9 @@ html[data-layer-grain="off"] .paper-grain-overlay {
 }
 
 @media (max-width: 1023px), (pointer: coarse) {
-  *:not(.sponsor-marquee-auto),
-  *:not(.sponsor-marquee-auto)::before,
-  *:not(.sponsor-marquee-auto)::after {
+  *:not(.sponsor-marquee-auto):not(.utopia-marquee-track-ltr):not(.utopia-ticker-blink),
+  *:not(.sponsor-marquee-auto):not(.utopia-marquee-track-ltr):not(.utopia-ticker-blink)::before,
+  *:not(.sponsor-marquee-auto):not(.utopia-marquee-track-ltr):not(.utopia-ticker-blink)::after {
     animation: none !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -521,8 +535,7 @@ html[data-layer-grain="off"] .paper-grain-overlay {
     scroll-behavior: auto !important;
   }
 
-  .utopia-marquee-track,
-  .utopia-marquee-track-ltr {
+  .utopia-marquee-track {
     transform: none !important;
   }
 }

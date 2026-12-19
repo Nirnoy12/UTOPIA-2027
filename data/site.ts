@@ -232,10 +232,49 @@ export const HOME_SPONSORS: HomeSponsorLogo[] = [
 
 export const SPONSOR_TIERS = [
   {
+    id: "title-program",
+    name: "Title Program",
+    title: "Title Program Sponsor",
+    group: "program",
+    benefits: [
+      "Logo on the front of the festival T-shirt (exact position negotiable)",
+      "Logo on the gate pass, if issued",
+      "Logo above the program title on posters and/or banners",
+      "Brand visibility on the on-stage LED backdrop 10 times per day",
+      "Free stall at the event venue",
+      "Seminar publicity, if requested",
+      "Anchor announcements during event breaks five times per day plus once per event",
+      "Domain-specific students’ database, if requested",
+      "Special brand showcasing on campus (to be decided)",
+      "Promotion across social media platforms, including the institute’s social media",
+      "Promotion through the institute website",
+      "Dedicated team of 12–14 members for the Fashion Show",
+    ],
+  },
+  {
+    id: "associate-title-program",
+    name: "Associate Title Program",
+    title: "Associate Title Program Sponsor",
+    group: "program",
+    benefits: [
+      "Logo on the back of the festival T-shirt (exact position negotiable)",
+      "Logo below the program title on posters and/or banners",
+      "Brand visibility on the on-stage LED backdrop seven times per day",
+      "Free stall at the event venue",
+      "Seminar publicity, if requested",
+      "Anchor announcements during event breaks three times per day plus once per event",
+      "Domain-specific students’ database, if requested",
+      "Special brand showcasing on campus (to be decided)",
+      "Promotion across social media platforms",
+      "Promotion through the institute website",
+      "Dedicated team of 6–8 members for the Fashion Show",
+    ],
+  },
+  {
     id: "platinum",
     name: "Platinum",
     title: "Platinum Event Sponsor",
-    price: "₹50,000–₹65,000",
+    group: "event",
     benefits: [
       "Logo on the right sleeve of the festival T-shirt",
       "Logo directly below Associate Title Sponsor logos on the stage backdrop, posters, and/or banners",
@@ -250,7 +289,7 @@ export const SPONSOR_TIERS = [
     id: "gold",
     name: "Gold",
     title: "Gold Event Sponsor",
-    price: "₹35,000–₹45,000",
+    group: "event",
     benefits: [
       "Logo below Platinum Event Sponsor logos on the stage backdrop, posters, and/or banners",
       "Free stall at the event venue",
@@ -263,9 +302,14 @@ export const SPONSOR_TIERS = [
   {
     id: "silver",
     name: "Silver",
-    title: "Silver Sponsor",
-    price: "₹25,000–₹30,000",
-    benefits: ["Logo displayed on electronic screens", "Anchor announcement"],
+    title: "Silver Event Sponsor",
+    group: "event",
+    benefits: [
+      "Logo below Gold Event Sponsor logos on the stage backdrop, posters, and/or banners",
+      "Free stall at the event venue",
+      "Publicity during event-break announcements",
+      "Brand display on the on-stage LED backdrop once during the sponsored event",
+    ],
   },
 ] as const;
 
@@ -826,6 +870,46 @@ export const INQUIRY_TOPICS = [
   "Media / Press Pass",
   "General Question",
 ] as const;
+
+export interface FacultyCoordinator {
+  id: string;
+  name: string;
+  role: string;
+  phone: string;
+}
+
+export const FACULTY_COORDINATORS: FacultyCoordinator[] = [
+  {
+    id: "fc-1",
+    name: "Mr. Surojit Bhattacharyya",
+    role: "Faculty Coordinator",
+    phone: "+91 98747 34389",
+  },
+  {
+    id: "fc-2",
+    name: "Mr. Soham Goswami",
+    role: "Faculty Coordinator",
+    phone: "+91 93314 84398",
+  },
+];
+
+export const PRODUCTION_QUOTATION = {
+  badge: "Official Production Notice · UTOPIA 2K27",
+  title: "Production & Stage Quotation",
+  subtitle:
+    "Event production companies interested in stage, sound, lighting, and event production for UTOPIA 2K27 at MCKV Institute of Engineering may review the quotation document and submit their proposal below.",
+  documentUrl:
+    "https://docs.google.com/document/d/1Oj5Bgsb1A9VRbUX5nRAWj6G8Gmdeo-Nn/edit?usp=sharing&ouid=114571292133829455519&rtpof=true&sd=true",
+  documentLabel: "Open Quotation Document (Google Docs)",
+  email: "utopia@mckvie.edu.in",
+  submissionDeadline: "11:59 PM on 20th December 2026",
+  instructions: [
+    "Open and review the official quotation Google Document carefully for complete production requirements and specifications.",
+    "Prepare an itemized quotation covering stage, sound, lighting, power/setup, taxes, and on-site technical support.",
+    "Submit your quotation before 11:59 PM on 20th December 2026, and email official correspondence or soft copies to utopia@mckvie.edu.in.",
+    "For any technical or site-visit queries, please email utopia@mckvie.edu.in.",
+  ],
+} as const;
 
 export const CONTACT_META = {
   responseTime: "Official Cultural Program Correspondence",

@@ -111,6 +111,46 @@ export interface DeviceMotionCapabilities {
   hydrated: boolean;
 }
 
+let cachedWebGLSupport: boolean | null = null;
+
+/**
+ * Probes whether the browser can create a working WebGL context without
+ * throwing when hardware acceleration or GPU sandboxing disables WebGL.
+ */
+export function canCreateWebGLContext(): boolean {
+  if (typeof window === "undefined") return false;
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
+
+  try {
+    const canvas = document.createElement("canvas");
+    const gl =
+      canvas.getContext("webgl2") ||
+      canvas.getContext("webgl") ||
+      canvas.getContext("experimental-webgl");
+
+    if (!gl || typeof (gl as WebGLRenderingContext).getParameter !== "function") {
+      cachedWebGLSupport = false;
+      return false;
+    }
+
+    try {
+      (gl as WebGLRenderingContext).getExtension("WEBGL_lose_context")?.loseContext();
+    } catch {
+      // ignore probe cleanup errors
+    }
+
+    cachedWebGLSupport = true;
+    return true;
+  } catch {
+    cachedWebGLSupport = false;
+    return false;
+  }
+}
+
+export function markWebGLUnavailable(): void {
+  cachedWebGLSupport = false;
+}
+
 const DEFAULT_CAPABILITIES: DeviceMotionCapabilities = {
   capabilityTier: "mobile",
   tier: "mobile",
@@ -161,6 +201,8 @@ export function useDeviceCapabilities(): DeviceMotionCapabilities {
             ? "desktop"
             : "mobile";
 
+      const hasWebGL = capabilityTier === "high" && canCreateWebGLContext();
+
       setCaps({
         capabilityTier,
         tier,
@@ -168,7 +210,7 @@ export function useDeviceCapabilities(): DeviceMotionCapabilities {
         isTouch,
         prefersReducedMotion,
         isLowEnd,
-        enableWebGL: capabilityTier === "high",
+        enableWebGL: hasWebGL,
         enableCursor: isDesktopPointer && capabilityTier !== "reduced",
         enableLenis: (capabilityTier === "high" || capabilityTier === "mid") && !prefersReducedMotion,
         hydrated: true,

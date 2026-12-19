@@ -47,6 +47,13 @@
   position: absolute;
   inset: 0 0 0 32%;
   z-index: -1;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / .06) 24%,
+    rgb(0 0 0 / .4) 55%,
+    black 100%
+  );
 }
 
 .heroArt img, .featureArt img {
@@ -54,15 +61,9 @@
   filter: sepia(.08) saturate(1.05);
 }
 
-.heroArt img { object-position: 58% 54%; }
-
-.heroArt::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(0deg, var(--sp-paper), transparent 44%),
-    linear-gradient(90deg, var(--sp-paper), color-mix(in srgb, var(--sp-paper) 94%, transparent) 32%, color-mix(in srgb, var(--sp-paper) 45%, transparent) 64%, transparent 100%);
+.heroArt img {
+  object-position: 58% 54%;
+  mask-image: linear-gradient(to top, transparent, black 44%);
 }
 
 .heroCopy {
@@ -105,7 +106,7 @@
 
 .hero h1 em { color: var(--sp-accent-ink); font-style: normal; }
 
-.sectionHeading > p:not(.eyebrow), .paymentHero .intro, .formPanel > p:not(.eyebrow) {
+.sectionHeading > p:not(.eyebrow), .formPanel > p:not(.eyebrow) {
   color: var(--sp-muted);
   line-height: 1.65;
 }
@@ -173,7 +174,24 @@
 .sectionHeading > p:not(.eyebrow) { max-width: 28rem; font-size: .98rem; }
 .tierHeading { display: block; }
 .tierHeading h2 { text-wrap: wrap; }
-.tiers { display: grid; grid-auto-rows: 1fr; gap: 1.1rem; }
+.tierGroup { scroll-margin-top: 6.75rem; }
+.tierGroup + .tierGroup { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.tierGroupTitle {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+}
+.tierGroupTitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--sp-line);
+}
+.tiers { display: grid; gap: 1.1rem; }
+.programTiers { gap: clamp(1.15rem, 2.5vw, 1.75rem); }
 .tier {
   display: flex;
   flex-direction: column;
@@ -206,8 +224,48 @@
   background: var(--sp-gradient);
   color: #fcf6ea;
 }
-.tier h3 { font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 700; margin-top: .95rem; }
-.tierPrice { font-size: clamp(1.18rem, 2vw, 1.48rem); color: var(--sp-accent-ink); margin-top: .28rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tierHeader { width: 100%; }
+.tier h4 { font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 700; margin-top: .95rem; }
+.programTiers .tier {
+  --program-accent: var(--sp-accent-ink);
+  border-top: 5px solid var(--program-accent);
+  background: linear-gradient(145deg, #fce6d8, var(--color-surface-elevated) 32%);
+  box-shadow: 5px 5px 0 var(--program-accent);
+}
+.programTiers .tier[data-tier="title-program"] {
+  --program-accent: #a66b14;
+  background: linear-gradient(145deg, #ffecc2, var(--color-surface-elevated) 32%);
+}
+.programTiers .tier:hover, .programTiers .tier:focus-within {
+  border-color: var(--program-accent);
+  box-shadow: 7px 7px 0 var(--program-accent);
+}
+.programTiers .tierHeader {
+  display: flex;
+  align-items: center;
+  gap: clamp(.7rem, 2vw, 1.1rem);
+}
+.programTiers .tierIcon {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  background: var(--sp-gold);
+  color: var(--sp-ink);
+}
+.programTiers .tier[data-tier="associate-title-program"] .tierIcon {
+  background: #f6d5bf;
+  color: var(--sp-ink);
+}
+.programTiers h4 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.4rem, 2.7vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  margin-top: 0;
+  text-wrap: balance;
+}
+.programTiers .benefits { margin-top: 1.25rem; }
+.programTiers .benefits svg { color: var(--program-accent); }
 .benefits { border-top: 1px solid var(--sp-line); padding-block: 1rem 1.2rem; margin-top: .95rem; width: 100%; }
 .benefits li { display: flex; align-items: flex-start; gap: .55rem; font-size: .9rem; line-height: 1.45; }
 .benefits li + li { margin-top: .58rem; }
@@ -384,7 +442,6 @@
 .packageHeroLayout { display: grid; align-items: center; }
 .packageArtwork { display: none; color: var(--sp-accent-ink); }
 .paymentHero .eyebrow { margin-top: .8rem; }
-.paymentHero .intro { margin-top: .7rem; }
 .paymentSection { padding-block: clamp(1.5rem, 4.5vw, 3.7rem); }
 .paymentSteps { display: grid; gap: .55rem; margin-bottom: 1.25rem; }
 .paymentSteps li { border: 2px solid rgba(24, 17, 15, 0.25); border-radius: .65rem; padding: .7rem .85rem; display: flex; align-items: center; gap: .55rem; font-size: .9rem; background: var(--sp-panel); }
@@ -424,12 +481,15 @@
 
 @media (min-width: 44rem) {
   .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .programTiers { grid-template-columns: minmax(0, 1fr); }
   .eventBridgeInner { grid-template-columns: minmax(0, 1fr) auto; }
   .paymentGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
   .paymentSteps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .eventList { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
 }
 @media (min-width: 48rem) {
+  .programTiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .programTiers .tierHeader { min-height: 4.75rem; }
   .packageHeroLayout {
     grid-template-columns: minmax(0, 1fr) clamp(11rem, 28vw, 22rem);
     gap: clamp(1rem, 3vw, 2.2rem);
@@ -453,15 +513,16 @@
 @media (max-width: 54.99rem) {
   .heroArt {
     inset: 0;
+    mask-image: none;
   }
-  .heroArt::after {
-    background: linear-gradient(0deg, var(--sp-paper), color-mix(in srgb, var(--sp-paper) 88%, transparent) 48%, color-mix(in srgb, var(--sp-paper) 85%, transparent) 100%);
+  .heroArt img {
+    mask-image: linear-gradient(to top, transparent, rgb(0 0 0 / .12) 48%, rgb(0 0 0 / .15));
   }
 }
 @media (max-width: 47.99rem) {
   .heroCopy, .sectionHeading, .paymentHero .shell { text-align: center; }
   .hero h1 { margin-inline: auto; }
-  .sectionHeading > p:not(.eyebrow), .paymentHero .intro { margin-inline: auto; }
+  .sectionHeading > p:not(.eyebrow) { margin-inline: auto; }
   .eyebrow { justify-content: center; }
   .actions { justify-content: center; }
   .reach dl > div:first-child { padding-left: clamp(.48rem, 3.2vw, 2.6rem); }

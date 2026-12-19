@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { useSkin } from "@/components/MotionSystem";
+import { canCreateWebGLContext, markWebGLUnavailable } from "@/lib/motion";
 
 const STAGE_TEXTURES = [
   "/images/drive/dance-classical.webp",
@@ -69,15 +70,23 @@ export function UniverseScene() {
     const container = containerRef.current;
     if (!container) return;
 
+    if (!canCreateWebGLContext()) return;
+
     let rafId = 0;
     let disposed = false;
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      preserveDrawingBuffer: true,
-      powerPreference: "high-performance",
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      markWebGLUnavailable();
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.domElement.style.width = "100%";

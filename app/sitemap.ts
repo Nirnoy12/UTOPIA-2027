@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/gallery",
     "/team",
     "/contact",
+    "/production-quotation",
   ].map((route) => ({
     url: `${ENV.siteUrl}${route}`,
     lastModified: new Date(),

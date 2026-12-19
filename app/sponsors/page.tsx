@@ -6,7 +6,7 @@ import { ENV } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Sponsors",
   description:
-    `Explore Platinum, Gold and Silver sponsorship tiers and event partnerships at UTOPIA 2027 on ${SITE_CONFIG.dateLabel}.`,
+    `Explore Title and Associate Title Program sponsorships, Platinum, Gold and Silver event sponsorships at UTOPIA 2027 on ${SITE_CONFIG.dateLabel}.`,
   alternates: { canonical: "/sponsors" },
   openGraph: {
     title: `Sponsors | ${SITE_CONFIG.name}`,

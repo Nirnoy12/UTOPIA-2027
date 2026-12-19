@@ -1,20 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { ArrowRight, ArrowUpRight, Calendar, MapPin } from "lucide-react";
 import { useMotionSystem, useSkin } from "@/components/MotionSystem";
+import { ProductionQuotationCard } from "@/components/ProductionQuotationCard";
 import { Button } from "@/components/ui";
-import { SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
+import { PRODUCTION_QUOTATION, SITE_CONFIG, SPONSORS_PATH } from "@/data/site";
 import { useDeviceCapabilities } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const HEADLINE_NEWS = [
-  "UTOPIA 2K27 · 29 – 30 JANUARY 2027",
-  "GUEST ARTIST ANNOUNCING SOON",
-  "BAND & DJ ANNOUNCING SOON",
-  "MCKV INSTITUTE OF ENGINEERING, LILUAH, HOWRAH",
-] as const;
+const QUOTATION_NOTICE_TEXT = "Interested in event management and production? Contact us.";
 
 interface TimeLeft {
   days: number;
@@ -190,12 +187,27 @@ export function HomeHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleGroupRef = useRef<HTMLDivElement>(null);
   const timerWrapRef = useRef<HTMLDivElement>(null);
+  const [showQuotationModal, setShowQuotationModal] = useState(false);
 
   const { preloaderDone, layers } = useMotionSystem();
   const { skin } = useSkin();
   const { isDesktopPointer, prefersReducedMotion } = useDeviceCapabilities();
 
   const noMobileMotion = !isDesktopPointer || prefersReducedMotion;
+
+  useEffect(() => {
+    if (!showQuotationModal) return;
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowQuotationModal(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [showQuotationModal]);
 
   useEffect(() => {
     if (!preloaderDone || noMobileMotion) return;
@@ -343,33 +355,70 @@ export function HomeHero() {
         </div>
       </div>
 
-      {/* Saturated Crimson-to-Marigold Ticker Strip (Static Scrollable on Mobile, Marquee on Desktop) */}
-      <div className="no-scrollbar relative z-10 mt-5 overflow-x-auto border-y border-[#18110f]/25 bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-2.5 text-[#fcf6ea] shadow-[0_8px_24px_rgba(217,56,30,0.25)] lg:overflow-hidden">
-        <div className="utopia-marquee-track-ltr flex items-center gap-6 whitespace-nowrap px-4 font-mono text-[10px] font-extrabold uppercase tracking-[0.2em] sm:text-[11px] lg:gap-8 lg:px-0 lg:tracking-[0.22em]">
-          <div className="flex items-center gap-6 lg:gap-8 lg:pr-8">
-            {HEADLINE_NEWS.map((item, idx) => (
-              <span key={`news-m-${idx}`} className="inline-flex items-center gap-6 lg:hidden">
-                <span>{item}</span>
-                <span aria-hidden="true">✦</span>
-              </span>
-            ))}
-            {[...HEADLINE_NEWS, ...HEADLINE_NEWS].map((item, idx) => (
-              <span key={`news-a-${idx}`} className="hidden items-center gap-8 lg:inline-flex">
-                <span>{item}</span>
-                <span aria-hidden="true">✦</span>
-              </span>
+      {/* Saturated Crimson-to-Marigold Ticker Strip (Animated Marquee on Mobile & Desktop) */}
+      <div className="relative z-10 mt-5 overflow-hidden border-y-2 border-[#18110f] bg-gradient-to-r from-[#d9381e] via-[#eb5e28] to-[#f5a832] py-3.5 text-[#fffaf1] shadow-[0_12px_30px_rgba(217,56,30,0.34)] sm:py-4">
+        <div className="utopia-marquee-track-ltr flex items-center gap-6 whitespace-nowrap font-mono text-xs font-extrabold uppercase tracking-[0.12em] hover:[animation-play-state:paused] sm:text-sm lg:gap-8 lg:text-[15px] lg:tracking-[0.14em]">
+          <div className="flex items-center gap-6 pr-6 lg:gap-8 lg:pr-8">
+            {[0, 1].map((idx) => (
+              <button
+                key={`quote-a-${idx}`}
+                type="button"
+                onClick={() => setShowQuotationModal(true)}
+                className="utopia-ticker-blink inline-flex cursor-pointer items-center gap-3 text-left text-[#fffaf1] no-underline drop-shadow-[0_1px_2px_rgba(24,17,15,0.35)] hover:no-underline sm:gap-4"
+              >
+                <span className="rounded-full bg-[#18110f] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.18em] text-[#f5b841] sm:px-3">
+                  Notice
+                </span>
+                <span>{QUOTATION_NOTICE_TEXT}</span>
+                <span aria-hidden="true" className="ml-1 sm:ml-2">
+                  ✦
+                </span>
+              </button>
             ))}
           </div>
-          <div aria-hidden="true" className="hidden items-center gap-8 pr-8 lg:flex">
-            {[...HEADLINE_NEWS, ...HEADLINE_NEWS].map((item, idx) => (
-              <span key={`news-b-${idx}`} className="inline-flex items-center gap-8">
-                <span>{item}</span>
-                <span>✦</span>
-              </span>
+          <div aria-hidden="true" className="flex items-center gap-6 pr-6 lg:gap-8 lg:pr-8">
+            {[0, 1].map((idx) => (
+              <button
+                key={`quote-b-${idx}`}
+                type="button"
+                onClick={() => setShowQuotationModal(true)}
+                tabIndex={-1}
+                className="utopia-ticker-blink inline-flex cursor-pointer items-center gap-3 text-left text-[#fffaf1] no-underline drop-shadow-[0_1px_2px_rgba(24,17,15,0.35)] hover:no-underline sm:gap-4"
+              >
+                <span className="rounded-full bg-[#18110f] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.18em] text-[#f5b841] sm:px-3">
+                  Notice
+                </span>
+                <span>{QUOTATION_NOTICE_TEXT}</span>
+                <span className="ml-1 sm:ml-2">✦</span>
+              </button>
             ))}
           </div>
         </div>
       </div>
+
+      {showQuotationModal &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={PRODUCTION_QUOTATION.title}
+            data-lenis-prevent
+            onClick={() => setShowQuotationModal(false)}
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-[#18110f]/75 p-3 backdrop-blur-md sm:p-6"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[2rem]"
+            >
+              <ProductionQuotationCard
+                onClose={() => setShowQuotationModal(false)}
+                showDedicatedPageLink
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

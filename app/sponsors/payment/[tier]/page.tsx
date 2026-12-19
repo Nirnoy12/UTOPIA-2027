@@ -21,18 +21,18 @@ export default async function SponsorPackagePage({ params }: { params: Promise<{
   const { tier } = await params;
   const selection = SPONSOR_TIERS.find(({ id }) => id === tier);
   if (!selection) notFound();
+  const tierSelectionHref = `/sponsors#${selection.group}-tiers`;
 
   return (
     <div className={styles.page}>
       <header className={styles.paymentHero}>
         <div className={`${styles.shell} ${styles.packageHeroLayout}`}>
           <div>
-            <Link href="/sponsors#sponsor-tiers" className={styles.backLink}>
+            <Link href={tierSelectionHref} className={styles.backLink}>
               <ArrowLeft size={16} aria-hidden="true" /> Change sponsorship tier
             </Link>
             <p className={styles.eyebrow}><span /> UTOPIA 2027 · Sponsorship next steps</p>
             <h1>{selection.title}</h1>
-            <p className={styles.intro}>Package range: <strong>{selection.price}</strong></p>
           </div>
           <SponsorPackageArtwork className={styles.packageArtwork} />
         </div>
@@ -41,7 +41,7 @@ export default async function SponsorPackagePage({ params }: { params: Promise<{
       <div className={`${styles.shell} ${styles.paymentSection}`}>
         <ol className={styles.paymentSteps} aria-label="Sponsorship steps">
           <li className={styles.stepLinkItem}>
-            <Link href="/sponsors#sponsor-tiers" className={styles.stepLink}>
+            <Link href={tierSelectionHref} className={styles.stepLink}>
               <strong>01</strong> Select a tier <ArrowLeft size={16} aria-hidden="true" />
             </Link>
           </li>
