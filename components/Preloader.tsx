@@ -206,7 +206,7 @@ export function Preloader() {
             />
           </div>
 
-          {/* Step 2: Animation Video revealed when "Bring the logo to life" is clicked */}
+      {/* Step 2: Animation Video revealed when "Bring the logo to life" is clicked */}
           <video
             ref={videoRef}
             src="/videos/preloader-reveal.mp4"
@@ -224,7 +224,7 @@ export function Preloader() {
               }
             }}
             onEnded={triggerGoldenFlashOpen}
-            className={`h-full w-full object-contain transition-opacity duration-300 ${
+            className={`h-full w-full bg-[#2b2017] object-contain transition-opacity duration-300 ${
               showingVideo ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           />

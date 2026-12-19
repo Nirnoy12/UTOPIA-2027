@@ -673,6 +673,6 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "MCKV Institute of Engineering, Liluah, Howrah",
     registrationUrl: "/revealing-soon",
     featured: false,
-    image: "/gallery/30.svg",
+    image: "/images/events/scrap-culture.webp",
   },
 ];

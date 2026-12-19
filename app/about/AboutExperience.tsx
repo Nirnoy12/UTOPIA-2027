@@ -23,8 +23,8 @@ const HERO_SLIDES = [
     eyebrow: "The Institution",
     title: "About MCKVIE",
     body: "Established in 1999, MCKV Institute of Engineering (MCKVIE) is a top engineering college in West Bengal known for fostering technological learning and application. An autonomous NAAC 'A' Grade accredited institution affiliated with MAKAUT, we offer diverse B.Tech programs including Mechanical, Electrical, Computer Science, and specialized new-age courses in CSE (Data Science) and AI & Machine Learning, alongside M.Tech and MBA programs.",
-    image: "/images/drive/singing-flute-mckvie.webp",
-    alt: "Student flautist performing live at MCKV Institute of Engineering",
+    image: "/images/about/hero-institution.webp",
+    alt: "MCKV Institute of Engineering main academic building and campus courtyard",
     location: "MCKV Institute of Engineering · Liluah, Howrah",
   },
   {
@@ -32,8 +32,8 @@ const HERO_SLIDES = [
     eyebrow: "Our Philosophy",
     title: "Holistic Growth",
     body: "Beyond core academics, MCKVIE supports holistic student growth through cultural, technical and creative platforms. Students get opportunities in events, clubs, competitions and innovation activities helping them develop leadership, teamwork and creativity skills. At UTOPIA 2K27, this includes Flight of Feet (Solo & Duo and Group Dance), Octet, L'Allure, Raw and Relish, Fandom Forge and Scrap Culture.",
-    image: "/images/drive/dance-lift.webp",
-    alt: "Dancers performing dynamic lift choreography on the UTOPIA main stage",
+    image: "/images/about/hero-philosophy.webp",
+    alt: "Faculty and students lighting the ceremonial inauguration lamp on the MCKVIE stage",
     location: "MCKV Institute of Engineering · Liluah, Howrah",
   },
   {
@@ -41,8 +41,8 @@ const HERO_SLIDES = [
     eyebrow: "The Main Event",
     title: "UTOPIA 2K27",
     body: "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering — celebrating music, dance, art, fashion, creativity, and student talent across on-stage competitions, off-stage events, and upcoming live performances. The 2027 edition combines four on-stage competitions (Octet, Flight of Feet, L'Allure and Band Performance), three off-stage competitions (Raw and Relish, Fandom Forge and Scrap Culture), and three live acts (guest artist, musical band and DJ).",
-    image: "/images/drive/fashion-finale.webp",
-    alt: "Students walking the runway finale at UTOPIA",
+    image: "/images/about/hero-main-event.webp",
+    alt: "Live band performing on the UTOPIA festival main stage under festival spotlights",
     location: "29–30 January 2027 · MCKVIE Campus",
   },
 ] as const;
