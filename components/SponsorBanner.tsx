@@ -23,7 +23,7 @@ export function SponsorBanner() {
         <div className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-[2rem] border border-ink/15 bg-[#1b1514] p-8 text-[#fcf6ea] shadow-[0_28px_70px_rgba(24,17,15,0.2)] lg:flex-row lg:items-center lg:p-12">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <Image
-              src="/gallery/6.svg"
+              src="/images/drive/dance-amber.webp"
               alt=""
               fill
               sizes="100vw"

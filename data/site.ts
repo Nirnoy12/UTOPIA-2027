@@ -187,14 +187,14 @@ export const BRAND_ASSETS: BrandAssetsConfig = {
   placeholderAriaLabel: "UTOPIA 2K27 — MCKV Institute of Engineering Official Logo",
   placeholderNotice: "Theme: Echoes of Euphoria · 29–30 January 2027",
   assets: {
-    logoColorSvg: "/brand/utopia.svg",
-    logoMonoInkSvg: "/brand/utopia.svg",
-    logoMonoLightSvg: "/brand/utopia.svg",
-    markColorSvg: "/brand/utopia.svg",
-    markMonoSvg: "/brand/utopia.svg",
-    favicon512Png: "/brand/utopia.svg",
-    ogBadgeSvg: "/brand/utopia.svg",
-    officialLogoJpg: "/brand/utopia.svg",
+    logoColorSvg: "/brand/utopia-logo.webp",
+    logoMonoInkSvg: "/brand/utopia-logo.webp",
+    logoMonoLightSvg: "/brand/utopia-logo.webp",
+    markColorSvg: "/brand/utopia-logo.webp",
+    markMonoSvg: "/brand/utopia-logo.webp",
+    favicon512Png: "/brand/favicon.png",
+    ogBadgeSvg: "/brand/utopia-logo.webp",
+    officialLogoJpg: "/brand/utopia-logo.webp",
   },
   clearSpaceRatio: 0.5,
   minWidthPx: {
@@ -274,21 +274,21 @@ export const MAIN_SPONSOR_EVENTS = [
     id: "fashion",
     name: "L’ALLURE",
     type: "Fashion show",
-    image: "/images/events/l-allure-audition.jpg",
+    image: "/images/drive/fashion-runway.webp",
     description: "A natural fit for jewellery and clothing brands looking to connect with an audience drawn to fashion and design.",
   },
   {
     id: "flight",
     name: "FLIGHT OF FEET",
     type: "Dance competition",
-    image: "/images/events/dance-group-audition.jpg",
+    image: "/images/drive/dance-folk.webp",
     description: "Back student dancers as they share the choreography and movement they’ve made their own.",
   },
   {
     id: "octet",
     name: "OCTET",
     type: "Singing competition",
-    image: "/gallery/12.svg",
+    image: "/images/drive/singing-vocalist.webp",
     description: "Support student vocalists as they bring their own interpretations to the stage.",
   },
   {
@@ -642,11 +642,8 @@ export const GALLERY_DATA: GalleryItem[] = [
   },
 ];
 
-const CLOUDINARY_CLOUD = "ysgenkjc";
-
-/** Builds a Cloudinary delivery URL. f_auto = best format, q_auto = smart compression, w = width in px. */
-const cld = (name: string, width = 1200) =>
-  `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/upload/f_auto,q_auto,w_${width}/${name}.jpg`;
+/** Serves pre-optimized local WebP gallery photos (`public/images/gallery/*.webp`) directly via Vercel Edge CDN. */
+const cld = (name: string) => `/images/gallery/${name}.webp`;
 
 export const GALLERY_CLUSTERS: GalleryCluster[] = [
   {

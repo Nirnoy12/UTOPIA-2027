@@ -174,22 +174,11 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    if (prefersReducedMotion || !isDesktopPointer) {
-      setPreloaderDoneState(true);
-      if (prefersReducedMotion) {
-        audioEngine.disable();
-        setSoundEnabled(false);
-      }
-      return;
+    if (prefersReducedMotion) {
+      audioEngine.disable();
+      setSoundEnabled(false);
     }
-    try {
-      if (window.sessionStorage.getItem(SESSION_PRELOADER_KEY) === "1") {
-        setPreloaderDoneState(true);
-      }
-    } catch {
-      // Ignore
-    }
-  }, [hydrated, prefersReducedMotion, isDesktopPointer]);
+  }, [hydrated, prefersReducedMotion]);
 
   const enterWithSound = useCallback(async () => {
     if (!prefersReducedMotion) {

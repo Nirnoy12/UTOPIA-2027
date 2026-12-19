@@ -5,15 +5,15 @@ import * as THREE from "three";
 import { useSkin } from "@/components/MotionSystem";
 
 const STAGE_TEXTURES = [
-  "/gallery/1.svg",
-  "/gallery/14.svg",
-  "/gallery/10.svg",
-  "/gallery/26.svg",
-  "/gallery/12.svg",
-  "/gallery/7.svg",
-  "/gallery/4.svg",
-  "/gallery/20.svg",
-  "/gallery/22.svg",
+  "/images/drive/dance-classical.webp",
+  "/images/drive/fashion-runway.webp",
+  "/images/drive/singing-vocalist.webp",
+  "/images/drive/dance-folk.webp",
+  "/images/drive/fashion-finale.webp",
+  "/images/drive/singing-flute-mckvie.webp",
+  "/images/drive/dance-amber.webp",
+  "/images/drive/fashion-crimson.webp",
+  "/images/drive/cooking-platter.webp",
 ];
 
 function lerp(a: number, b: number, t: number) {

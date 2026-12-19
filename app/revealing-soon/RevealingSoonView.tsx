@@ -22,8 +22,8 @@ const LETTER_CONFIGS: LetterConfig[] = [
   {
     id: "letter-s",
     label: "S",
-    frontSrc: "/gallery/14.svg",
-    backSrc: "/images/events/l-allure-audition.jpg",
+    frontSrc: "/images/drive/fashion-runway.webp",
+    backSrc: "/images/drive/dance-classical.webp",
     grid: [
       [1, 1, 1],
       [1, 0, 0],
@@ -35,8 +35,8 @@ const LETTER_CONFIGS: LetterConfig[] = [
   {
     id: "letter-o1",
     label: "O",
-    frontSrc: "/gallery/1.svg",
-    backSrc: "/gallery/4.svg",
+    frontSrc: "/images/drive/dance-folk.webp",
+    backSrc: "/images/drive/singing-vocalist.webp",
     grid: [
       [1, 1, 1],
       [1, 2, 1],
@@ -48,8 +48,8 @@ const LETTER_CONFIGS: LetterConfig[] = [
   {
     id: "letter-o2",
     label: "O",
-    frontSrc: "/gallery/10.svg",
-    backSrc: "/gallery/12.svg",
+    frontSrc: "/images/drive/singing-stage.webp",
+    backSrc: "/images/drive/fashion-finale.webp",
     grid: [
       [1, 1, 1],
       [1, 2, 1],
@@ -61,8 +61,8 @@ const LETTER_CONFIGS: LetterConfig[] = [
   {
     id: "letter-n",
     label: "N",
-    frontSrc: "/gallery/2.svg",
-    backSrc: "/gallery/20.svg",
+    frontSrc: "/images/drive/cooking-platter.webp",
+    backSrc: "/images/drive/cosplay-showcase.webp",
     grid: [
       [1, 0, 0, 1],
       [1, 1, 0, 1],
@@ -74,12 +74,12 @@ const LETTER_CONFIGS: LetterConfig[] = [
 ];
 
 const ALT_BACK_FRAMES = [
-  "/gallery/6.svg",
-  "/gallery/7.svg",
-  "/gallery/8.svg",
-  "/gallery/16.svg",
-  "/gallery/26.svg",
-  "/gallery/29.svg",
+  "/images/drive/dance-emerald.webp",
+  "/images/drive/fashion-crimson.webp",
+  "/images/drive/singing-duo.webp",
+  "/images/drive/dance-saree.webp",
+  "/images/drive/fashion-trio.webp",
+  "/images/drive/singing-flute-mckvie.webp",
 ];
 
 function SparkleCross({ angle }: { angle: number }) {

@@ -627,7 +627,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "MCKV Institute of Engineering, Liluah, Howrah",
     registrationUrl: "/revealing-soon",
     featured: false,
-    image: "/gallery/29.svg",
+    image: "/images/drive/cooking-platter.webp",
   },
   {
     id: "ev-off-2",
@@ -650,7 +650,7 @@ export const EVENTS_DATA: EventItem[] = [
     venue: "MCKV Institute of Engineering, Liluah, Howrah",
     registrationUrl: "/revealing-soon",
     featured: false,
-    image: "/gallery/25.svg",
+    image: "/images/drive/cosplay-showcase.webp",
   },
   {
     id: "ev-off-3",

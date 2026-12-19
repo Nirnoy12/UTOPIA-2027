@@ -29,16 +29,61 @@ const LINKEDIN_PATH =
 const GITHUB_PATH =
   "M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.338 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.016 10.016 0 0 0 22 12c0-5.525-4.475-10-10-10z";
 
+const CARD_BASE_W = 440;
+const CARD_BASE_H = 570;
+const CARD_CANVAS_W = 560;
+const CARD_CANVAS_H = 725;
+const PORTRAIT_SX = 26;
+const PORTRAIT_SY = 56;
+const PORTRAIT_SW = CARD_BASE_W - 52;
+const PORTRAIT_SH = 340;
+const PORTRAIT_RADIUS = 16;
+
+function resolveSpiralPortraitUrl(src: string): string {
+  if (!src) return "";
+  if (src.startsWith("data:") || src.startsWith("blob:")) return src;
+  return `/_next/image?url=${encodeURIComponent(src)}&w=640&q=75`;
+}
+
+function drawCoverPortrait(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement
+) {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return;
+
+  const scale = Math.max(PORTRAIT_SW / iw, PORTRAIT_SH / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = PORTRAIT_SX + (PORTRAIT_SW - dw) * 0.5;
+  // Bias crop toward top (~18% slack) so faces/heads stay centered in portrait frames
+  const dy = PORTRAIT_SY + (PORTRAIT_SH - dh) * 0.18;
+
+  ctx.save();
+  ctx.scale(CARD_CANVAS_W / CARD_BASE_W, CARD_CANVAS_H / CARD_BASE_H);
+  ctx.beginPath();
+  ctx.roundRect(PORTRAIT_SX, PORTRAIT_SY, PORTRAIT_SW, PORTRAIT_SH, PORTRAIT_RADIUS);
+  ctx.clip();
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+}
+
 function buildMemberCardTexture(
   member: TeamMember,
   idx: number
-): THREE.CanvasTexture {
+): {
+  texture: THREE.CanvasTexture;
+  paintImage: (img: HTMLImageElement) => void;
+} {
   const canvas = document.createElement("canvas");
-  canvas.width = 440;
-  canvas.height = 570;
+  canvas.width = CARD_CANVAS_W;
+  canvas.height = CARD_CANVAS_H;
   const ctx = canvas.getContext("2d");
 
   if (ctx) {
+    ctx.save();
+    ctx.scale(CARD_CANVAS_W / CARD_BASE_W, CARD_CANVAS_H / CARD_BASE_H);
     const isCrimsonVariant = idx % 6 === 2;
     const isInkVariant = idx % 4 === 1;
 
@@ -61,13 +106,13 @@ function buildMemberCardTexture(
     // Card frame
     ctx.fillStyle = bg;
     ctx.beginPath();
-    ctx.roundRect(0, 0, canvas.width, canvas.height, 24);
+    ctx.roundRect(0, 0, CARD_BASE_W, CARD_BASE_H, 24);
     ctx.fill();
 
     ctx.strokeStyle = borderCol;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.roundRect(2, 2, canvas.width - 4, canvas.height - 4, 22);
+    ctx.roundRect(2, 2, CARD_BASE_W - 4, CARD_BASE_H - 4, 22);
     ctx.stroke();
 
     // Header tag
@@ -80,24 +125,20 @@ function buildMemberCardTexture(
       38
     );
 
-    // Empty Studio Photo Frame (intentionally blank until portraits are added)
-    const sx = 26;
-    const sy = 56;
-    const sw = canvas.width - 52;
-    const sh = 340;
+    // Studio Photo Frame (shown immediately and painted over cleanly when portrait loads)
     ctx.fillStyle = slotBg;
     ctx.beginPath();
-    ctx.roundRect(sx, sy, sw, sh, 16);
+    ctx.roundRect(PORTRAIT_SX, PORTRAIT_SY, PORTRAIT_SW, PORTRAIT_SH, PORTRAIT_RADIUS);
     ctx.fill();
 
-    // Subtle viewfinder crop brackets + crosshair inside empty frame
+    // Subtle viewfinder crop brackets + crosshair inside placeholder frame
     ctx.strokeStyle =
       isCrimsonVariant || isInkVariant
         ? "rgba(252, 246, 234, 0.22)"
         : "rgba(17, 18, 23, 0.16)";
     ctx.lineWidth = 1.6;
-    const cx = sx + sw / 2;
-    const cy = sy + sh / 2;
+    const cx = PORTRAIT_SX + PORTRAIT_SW / 2;
+    const cy = PORTRAIT_SY + PORTRAIT_SH / 2;
     ctx.beginPath();
     ctx.arc(cx, cy, 36, 0, Math.PI * 2);
     ctx.stroke();
@@ -115,25 +156,25 @@ function buildMemberCardTexture(
     ctx.fillStyle = muted;
     ctx.textAlign = "center";
     ctx.font = "600 12px ui-monospace, SFMono-Regular, monospace";
-    ctx.fillText("PORTRAIT SLOT READY", cx, cy + 68);
+    ctx.fillText(member.image ? "LOADING PORTRAIT" : "PORTRAIT SLOT READY", cx, cy + 68);
     ctx.textAlign = "left";
 
     // Student Name
     ctx.fillStyle = fg;
     ctx.font = "700 26px system-ui, -apple-system, sans-serif";
-    ctx.fillText(member.name, 26, 438, canvas.width - 52);
+    ctx.fillText(member.name, 26, 438, CARD_BASE_W - 52);
 
     // Role
     ctx.fillStyle = muted;
     ctx.font = "500 16px system-ui, -apple-system, sans-serif";
-    ctx.fillText(member.role, 26, 466, canvas.width - 52);
+    ctx.fillText(member.role, 26, 466, CARD_BASE_W - 52);
 
     // Rule divider
     ctx.strokeStyle = borderCol;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(26, 488);
-    ctx.lineTo(canvas.width - 26, 488);
+    ctx.lineTo(CARD_BASE_W - 26, 488);
     ctx.stroke();
 
     // Interactive Bottom Chips: LinkedIn Icon (left) & GitHub Icon (middle-left)
@@ -170,14 +211,24 @@ function buildMemberCardTexture(
     ctx.fillStyle = isCrimsonVariant ? "#f5b841" : "#d9381e";
     ctx.textAlign = "right";
     ctx.font = "700 13px ui-monospace, SFMono-Regular, monospace";
-    ctx.fillText("FULLSCREEN ↗", canvas.width - 26, 531);
+    ctx.fillText("FULLSCREEN ↗", CARD_BASE_W - 26, 531);
     ctx.textAlign = "left";
+    ctx.restore();
   }
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
-  return texture;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+
+  const paintImage = (img: HTMLImageElement) => {
+    if (!ctx) return;
+    drawCoverPortrait(ctx, img);
+    texture.needsUpdate = true;
+  };
+
+  return { texture, paintImage };
 }
 
 export function TeamSpiralCanvas({
@@ -264,9 +315,14 @@ export function TeamSpiralCanvas({
       [0.4, -3.1, -2.6],
     ];
 
+    const portraitJobs: Array<{ src: string; paintImage: (img: HTMLImageElement) => void }> = [];
+
     const cards: CardNode[] = members.map((member, idx) => {
       const cardHolder = new THREE.Group();
-      const texture = buildMemberCardTexture(member, idx);
+      const { texture, paintImage } = buildMemberCardTexture(member, idx);
+      if (member.image) {
+        portraitJobs.push({ src: member.image, paintImage });
+      }
       const mat = new THREE.MeshStandardMaterial({
         map: texture,
         roughness: 0.42,
@@ -313,6 +369,45 @@ export function TeamSpiralCanvas({
         isHeroFeatured,
       };
     });
+
+    // Queue portrait loads at <=640px wide, max 6 concurrent so 100+ portraits never stall GPU/network
+    if (portraitJobs.length > 0) {
+      let nextJob = 0;
+      const loadOnePortrait = (src: string, paintImage: (img: HTMLImageElement) => void, useRaw = false) =>
+        new Promise<void>((resolve) => {
+          if (disposed) {
+            resolve();
+            return;
+          }
+          const img = new window.Image();
+          img.crossOrigin = "anonymous";
+          img.decoding = "async";
+          img.onload = () => {
+            if (!disposed) paintImage(img);
+            resolve();
+          };
+          img.onerror = () => {
+            if (!useRaw && !disposed) {
+              void loadOnePortrait(src, paintImage, true).then(resolve);
+            } else {
+              resolve();
+            }
+          };
+          img.src = useRaw ? src : resolveSpiralPortraitUrl(src);
+        });
+
+      const worker = async () => {
+        while (!disposed && nextJob < portraitJobs.length) {
+          const job = portraitJobs[nextJob++];
+          await loadOnePortrait(job.src, job.paintImage);
+        }
+      };
+
+      const concurrency = Math.min(6, portraitJobs.length);
+      for (let w = 0; w < concurrency; w++) {
+        void worker();
+      }
+    }
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const raycaster = new THREE.Raycaster();

@@ -289,7 +289,7 @@ export function ContactExperience() {
             {/* Campus Address & Google Maps Espresso Card */}
             <div className="relative flex-1 overflow-hidden rounded-3xl border-2 border-[#18110f] bg-[#1b1514] p-6 text-[#fcf6ea] shadow-[8px_8px_0_#d9381e]">
               <Image
-                src="/gallery/29.svg"
+                src="/images/drive/singing-flute-mckvie.webp"
                 alt="MCKV Institute of Engineering campus courtyard"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"

@@ -25,7 +25,7 @@ const HONEYCOMB_TRACKS: Array<{
     code: "01",
     title: "On-Stage Competitions",
     subtitle: "Octet · Dance · Fashion · Bands",
-    image: "/images/events/dance-group-audition.jpg",
+    image: "/images/drive/dance-classical.webp",
     glow: "rgba(230, 59, 34, 0.34)",
   },
   {
@@ -41,7 +41,7 @@ const HONEYCOMB_TRACKS: Array<{
     code: "03",
     title: "Off-Stage Events",
     subtitle: "Cooking · Cosplay · Art",
-    image: "/gallery/29.svg",
+    image: "/images/drive/cooking-platter.webp",
     glow: "rgba(255, 107, 53, 0.32)",
   },
 ];

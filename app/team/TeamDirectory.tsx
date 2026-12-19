@@ -255,8 +255,9 @@ export function TeamDirectory() {
                       src={member.image}
                       alt={member.name}
                       fill
-                      sizes="90vw"
-                      className="object-cover"
+                      quality={78}
+                      sizes="(max-width: 640px) 88vw, 380px"
+                      className="object-cover object-top"
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
@@ -378,8 +379,9 @@ export function TeamDirectory() {
                     src={fullscreenMember.image}
                     alt={fullscreenMember.name}
                     fill
-                    sizes="(max-width: 768px) 95vw, 450px"
-                    className="object-cover"
+                    quality={85}
+                    sizes="(max-width: 768px) 92vw, 560px"
+                    className="object-cover object-top"
                   />
                 ) : (
                   <div className="flex h-full min-h-[300px] w-full flex-col items-center justify-center p-8 text-center">

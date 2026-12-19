@@ -15,7 +15,7 @@ const HERO_SLIDES = [
     eyebrow: "The Institution",
     title: "About MCKVIE",
     body: "Established in 1999, MCKV Institute of Engineering (MCKVIE) is a top engineering college in West Bengal known for fostering technological learning and application. An autonomous NAAC 'A' Grade accredited institution affiliated with MAKAUT, we offer diverse B.Tech programs including Mechanical, Electrical, Computer Science, and specialized new-age courses in CSE (Data Science) and AI & Machine Learning, alongside M.Tech and MBA programs.",
-    image: "/gallery/29.svg",
+    image: "/images/drive/singing-flute-mckvie.webp",
     location: "MCKV Institute of Engineering · Liluah, Howrah",
   },
   {
@@ -23,7 +23,7 @@ const HERO_SLIDES = [
     eyebrow: "Our Philosophy",
     title: "Holistic Growth",
     body: "Beyond core academics, MCKVIE supports holistic student growth through cultural, technical and creative platforms. Students get opportunities in events, clubs, competitions and innovation activities helping them develop leadership, teamwork and creativity skills.",
-    image: "/gallery/8.svg",
+    image: "/images/drive/dance-lift.webp",
     location: "MCKV Institute of Engineering · Liluah, Howrah",
   },
   {
@@ -31,7 +31,7 @@ const HERO_SLIDES = [
     eyebrow: "The Main Event",
     title: "UTOPIA 2K27",
     body: "UTOPIA 2K27 is the annual cultural program of MCKV Institute of Engineering — celebrating music, dance, art, fashion, creativity, and student talent across on-stage competitions, off-stage events, and upcoming live performances.",
-    image: "/gallery/14.svg",
+    image: "/images/drive/fashion-finale.webp",
     location: "29–30 January 2027 · MCKVIE Campus",
   },
 ] as const;
@@ -518,7 +518,7 @@ export function AboutExperience() {
             <video
               src="/videos/intro.mp4"
               poster="/videos/intro-poster.jpg"
-              preload="auto"
+              preload="metadata"
               className="absolute inset-0 h-full w-full object-cover"
               muted
               loop

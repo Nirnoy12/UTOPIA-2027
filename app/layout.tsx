@@ -28,9 +28,9 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(ENV.siteUrl),
   icons: {
-    icon: [{ url: "/brand/utopia.svg", type: "image/svg+xml" }],
-    shortcut: "/brand/utopia.svg",
-    apple: "/brand/utopia.svg",
+    icon: [{ url: "/brand/favicon.png", type: "image/png" }],
+    shortcut: "/brand/favicon.png",
+    apple: "/brand/utopia-logo.webp",
   },
   title: {
     default: `${SITE_CONFIG.name} — College Cultural, Music & Dance Festival`,

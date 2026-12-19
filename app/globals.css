@@ -550,39 +550,3 @@ html[data-layer-grain="off"] .paper-grain-overlay {
     transform: none !important;
   }
 }
-
-.utopia-volume-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 8px;
-  border-radius: 9999px;
-  outline: none;
-  cursor: pointer;
-}
-
-.utopia-volume-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: #fcf6ea;
-  border: 3px solid #f5b841;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  cursor: grab;
-}
-
-.utopia-volume-slider::-webkit-slider-thumb:active {
-  cursor: grabbing;
-  transform: scale(1.08);
-}
-
-.utopia-volume-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: #fcf6ea;
-  border: 3px solid #f5b841;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  cursor: grab;
-}

@@ -205,11 +205,13 @@ export function HomeHero() {
     const cleanups: Array<() => void> = [];
     const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
-        y: 16,
-        duration: 0.55,
-        stagger: 0.06,
-        ease: skin.motion.easings.gsapSettle,
-        clearProps: "transform",
+        y: 30,
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.72,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
       });
     }, section);
 
