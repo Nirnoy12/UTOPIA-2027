@@ -332,7 +332,7 @@ export function ContactExperience() {
             </div>
 
             {/* Campus Address & Google Maps Espresso Card */}
-            <div className="relative flex-1 overflow-hidden rounded-3xl border-2 border-[#18110f] bg-[#1b1514] p-6 text-[#fcf6ea] shadow-[8px_8px_0_#d9381e]">
+            <div className="relative flex flex-1 flex-col justify-between gap-5 overflow-hidden rounded-3xl border-2 border-[#18110f] bg-[#1b1514] p-6 text-[#fcf6ea] shadow-[8px_8px_0_#d9381e]">
               <Image
                 src="/images/drive/singing-flute-mckvie.webp"
                 alt="MCKV Institute of Engineering campus courtyard"
@@ -384,6 +384,17 @@ export function ContactExperience() {
                     </a>
                   ))}
                 </div>
+              </div>
+
+              <div className="relative z-10 min-h-[240px] w-full flex-1 overflow-hidden rounded-2xl border border-[#fcf6ea]/20 bg-[#120d0c] shadow-inner">
+                <iframe
+                  title="MCKV Institute of Engineering Campus Map"
+                  src="https://maps.google.com/maps?q=MCKV+Institute+of+Engineering,+243+G.T.+Road+(North),+Liluah,+Howrah&ll=22.619495,88.3482356&z=16&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-full min-h-[240px] w-full border-0"
+                  allowFullScreen
+                />
               </div>
             </div>
           </div>

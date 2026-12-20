@@ -862,6 +862,13 @@ export const COORDINATOR_CONTACTS: CoordinatorContact[] = [
     email: "khanratul8777@gmail.com",
     phone: "+91 87775 23220",
   },
+  {
+    id: "cc-5",
+    name: "Mr. Anirudha Patra",
+    role: "Program Coordinator",
+    email: "patraanirudha9@gmail.com",
+    phone: "+91 98749 28126",
+  },
 ];
 
 export const INQUIRY_TOPICS = [
@@ -902,11 +909,11 @@ export const PRODUCTION_QUOTATION = {
     "https://drive.google.com/uc?export=download&id=1Oj5Bgsb1A9VRbUX5nRAWj6G8Gmdeo-Nn",
   documentLabel: "Download Quotation Document",
   email: "utopia@mckvie.edu.in",
-  submissionDeadline: "11:59 PM on 20th December 2026",
+  submissionDeadline: "11:59 PM on 22nd December 2026",
   instructions: [
     "Open and review the official quotation Google Document carefully for complete production requirements and specifications.",
     "Prepare an itemized quotation covering stage, sound, lighting, power/setup, taxes, and on-site technical support.",
-    "Submit your quotation before 11:59 PM on 20th December 2026, and email official correspondence or soft copies to utopia@mckvie.edu.in.",
+    "Submit your quotation before 11:59 PM on 22nd December 2026, and email official correspondence or soft copies to utopia@mckvie.edu.in.",
     "For any technical or site-visit queries, please email utopia@mckvie.edu.in.",
   ],
 } as const;
