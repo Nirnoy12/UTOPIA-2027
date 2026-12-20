@@ -899,8 +899,8 @@ export const PRODUCTION_QUOTATION = {
   subtitle:
     "Event production companies interested in stage, sound, lighting, and event production for UTOPIA 2K27 at MCKV Institute of Engineering may review the quotation document and submit their proposal below.",
   documentUrl:
-    "https://docs.google.com/document/d/1Oj5Bgsb1A9VRbUX5nRAWj6G8Gmdeo-Nn/edit?usp=sharing&ouid=114571292133829455519&rtpof=true&sd=true",
-  documentLabel: "Open Quotation Document (Google Docs)",
+    "https://drive.google.com/uc?export=download&id=1Oj5Bgsb1A9VRbUX5nRAWj6G8Gmdeo-Nn",
+  documentLabel: "Download Quotation Document",
   email: "utopia@mckvie.edu.in",
   submissionDeadline: "11:59 PM on 20th December 2026",
   instructions: [
