@@ -402,40 +402,33 @@ export function ContactExperience() {
           {/* Direct Coordinator Desk */}
           <div className="flex flex-col gap-6 lg:col-span-5">
             <div className="rounded-3xl border-2 border-[#18110f] bg-surface p-6 shadow-[4px_4px_0_#18110f]">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#d9381e]">
-                Direct Partnership Email
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#d9381e]">
+                {officialDesk ? officialDesk.role : "Direct Partnership Email"}
               </p>
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-                <span className="break-all font-display text-lg font-bold text-ink">
-                  {SITE_CONFIG.contactEmail}
-                </span>
+              <h2 className="mt-1 font-display text-xl font-bold text-ink">
+                {officialDesk ? officialDesk.name : "UTOPIA 2K27 Official Desk"}
+              </h2>
+              {officialDesk?.focus && (
+                <p className="mt-1 text-xs text-ink-muted">{officialDesk.focus}</p>
+              )}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href={`mailto:${officialDesk?.email || SITE_CONFIG.contactEmail}`}
+                  className="inline-flex min-w-0 items-center gap-1.5 break-all text-sm font-semibold text-ink transition-colors hover:text-[#d9381e]"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-[#d9381e]" aria-hidden="true" />
+                  <span>{officialDesk?.email || SITE_CONFIG.contactEmail}</span>
+                </a>
                 <button
                   type="button"
                   onClick={() => void copyMainEmail()}
-                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#18110f] bg-bg px-3.5 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0_#18110f] transition-colors hover:bg-[#1b1514] hover:text-[#f5b841]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-[#18110f] bg-bg px-3.5 py-1.5 text-xs font-bold text-ink shadow-[2px_2px_0_#18110f] transition-colors hover:bg-[#1b1514] hover:text-[#f5b841]"
                 >
                   <Copy className="h-3 w-3" aria-hidden="true" />
                   {copied ? "Copied" : "Copy"}
                 </button>
               </div>
             </div>
-
-            {officialDesk && (
-              <div className="rounded-3xl border-2 border-[#18110f] bg-surface p-6 shadow-[4px_4px_0_#18110f]">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#d9381e]">
-                  {officialDesk.role}
-                </p>
-                <h2 className="mt-1 font-display text-xl font-bold text-ink">
-                  {officialDesk.name}
-                </h2>
-                {officialDesk.focus && (
-                  <p className="mt-1 text-xs text-ink-muted">{officialDesk.focus}</p>
-                )}
-                <div className="mt-4">
-                  <ContactChannels contact={officialDesk} />
-                </div>
-              </div>
-            )}
 
             <div className="rounded-3xl border-2 border-[#18110f] bg-surface p-6 shadow-[5px_5px_0_#18110f]">
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#d9381e]">
