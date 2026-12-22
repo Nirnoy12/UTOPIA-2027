@@ -102,13 +102,33 @@ export function CurvedSpatialGallery({
     const ambient = new THREE.AmbientLight(0xffffff, 1.35);
     scene.add(ambient);
 
-    // 1. Preload texture pool (10 unique photographs shared cleanly across clusters)
+    // 1. Preload texture pool (shared cleanly across clusters, preserving aspect ratio without cropping)
     const loader = new THREE.TextureLoader();
     const texCache = new Map<string, THREE.Texture>();
+    const cardAspect = 2.15 / 1.56;
+    const computeFitScale = (img?: { width?: number; height?: number }): [number, number] => {
+      const w = img?.width ?? 0;
+      const h = img?.height ?? 0;
+      if (!w || !h) return [1, 1];
+      const imgAspect = w / h;
+      return imgAspect >= cardAspect
+        ? [1, cardAspect / imgAspect]
+        : [imgAspect / cardAspect, 1];
+    };
     clusters.forEach((c) => {
       c.frames.forEach((f) => {
         if (!texCache.has(f.src)) {
-          const t = loader.load(f.src);
+          const t = loader.load(f.src, (loaded) => {
+            loaded.userData.fitScale = computeFitScale(loaded.image);
+            slots.forEach((slot) => {
+              slot.tiles.forEach((tile) => {
+                if (tile.userData.texSrc === f.src) {
+                  const [fx, fz] = loaded.userData.fitScale as [number, number];
+                  tile.scale.set(fx, 1, fz);
+                }
+              });
+            });
+          });
           t.colorSpace = THREE.SRGBColorSpace;
           t.anisotropy = 4;
           texCache.set(f.src, t);
@@ -344,10 +364,17 @@ export function CurvedSpatialGallery({
               const frame = cl.frames[k % cl.frames.length];
               const tex = frame ? texCache.get(frame.src) : undefined;
               const mat = mesh.material as THREE.MeshBasicMaterial;
+              mesh.userData.texSrc = frame?.src ?? "";
               if (tex && mat.map !== tex) {
                 mat.map = tex;
                 mat.needsUpdate = true;
               }
+              const fit =
+                (tex?.userData?.fitScale as [number, number] | undefined) ??
+                computeFitScale(
+                  tex?.image as { width?: number; height?: number } | undefined
+                );
+              mesh.scale.set(fit[0], 1, fit[1]);
             });
           }
         }

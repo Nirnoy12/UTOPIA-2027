@@ -325,7 +325,7 @@ export function GalleryArchive() {
                         fill
                         unoptimized={frame.src.startsWith("data:")}
                         sizes="30vw"
-                        className="object-cover"
+                        className="object-contain p-0.5"
                       />
                     </div>
                   ))}
@@ -457,7 +457,7 @@ export function GalleryArchive() {
                                 fill
                                 unoptimized={frame.src.startsWith("data:")}
                                 sizes="(max-width: 768px) 100vw, 33vw"
-                                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                className="object-contain p-1 transition-transform duration-700 group-hover:scale-105"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-[#07080d]/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                               <span className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#fcf6ea] opacity-0 transition-opacity duration-300 group-hover:opacity-100">

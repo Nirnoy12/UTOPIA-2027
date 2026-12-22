@@ -93,6 +93,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       data-theme={activeSkin.id}
       data-skin={activeSkin.id}
       className={SKIN_FONT_CLASSES}
@@ -103,7 +104,7 @@ export default function RootLayout({
         "--festival-ember-ink": FESTIVAL_COLORS.emberInk,
       } as CSSProperties}
     >
-      <body className="relative min-h-screen bg-bg text-ink antialiased">
+      <body suppressHydrationWarning className="relative min-h-screen bg-bg text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
