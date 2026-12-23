@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Calendar,
   CheckCircle2,
   ExternalLink,
   FileText,
@@ -48,19 +47,6 @@ export function ProductionQuotationCard({
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
-      </div>
-
-      {/* Key Date */}
-      <div className="mt-5">
-        <div className="rounded-2xl border-2 border-[#18110f]/20 bg-surface p-4">
-          <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#d9381e]">
-            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-            Last Date to Submit Quotation
-          </p>
-          <p className="mt-1 font-display text-lg font-extrabold text-[#18110f]">
-            {PRODUCTION_QUOTATION.submissionDeadline}
-          </p>
-        </div>
       </div>
 
       {/* Primary Actions: Document + Email */}
