@@ -332,21 +332,10 @@ function buildDivisionBannerTexture(
   if (ctx) {
     ctx.clearRect(0, 0, w, h);
 
-    // Subtle crisp pill/rule header matching the warm editorial palette
-    ctx.fillStyle = "#d9381e";
-    ctx.beginPath();
-    ctx.roundRect(0, 18, 128, 38, 19);
-    ctx.fill();
-
-    ctx.fillStyle = "#fcf6ea";
-    ctx.textAlign = "center";
-    ctx.font = "700 20px ui-monospace, SFMono-Regular, monospace";
-    ctx.fillText(`0${sectionIndex} · DIV`, 64, 44);
-
     ctx.fillStyle = "#18110f";
     ctx.textAlign = "left";
     ctx.font = "800 50px system-ui, -apple-system, sans-serif";
-    ctx.fillText(groupName.toUpperCase(), 150, 55);
+    ctx.fillText(groupName.toUpperCase(), 0, 55);
 
     ctx.fillStyle = "rgba(24, 17, 15, 0.72)";
     ctx.textAlign = "right";
