@@ -40,6 +40,14 @@ const GROUP_DESCRIPTIONS: Record<TeamGroup, string> = {
   "Media Team": "Photography, cinematography, reels, and visual coverage across UTOPIA 2K27.",
 };
 
+const GROUP_PASS_DESCRIPTIONS: Record<TeamGroup, string> = {
+  Lead: "Lead Committee pass — steering overall direction and execution for UTOPIA 2K27 at MCKV Institute of Engineering.",
+  Website: "Website Committee pass — crafting the digital stage and interactive experience for UTOPIA 2K27 at MCKV Institute of Engineering.",
+  Organizers: "Organizing Committee pass — coordinating stages, competitions, and operations for UTOPIA 2K27 at MCKV Institute of Engineering.",
+  Volunteers: "Volunteer Committee pass — the on-ground heartbeat powering logistics, check-ins, and crowd flow for UTOPIA 2K27 at MCKV Institute of Engineering.",
+  "Media Team": "Media Committee pass — capturing every spotlight, frame, and story across UTOPIA 2K27 at MCKV Institute of Engineering.",
+};
+
 interface CardTheme {
   card: string;
   frameBg: string;
@@ -698,7 +706,7 @@ export function TeamDirectory() {
                       </p>
 
                       <p className="mt-5 text-sm leading-relaxed text-[#FAF1E8]/75">
-                        Organizing committee pass for UTOPIA 2K27 at MCKV Institute of Engineering.
+                        {GROUP_PASS_DESCRIPTIONS[fullscreenMember.group]}
                       </p>
 
                       <div className="mt-7 flex flex-wrap gap-3">

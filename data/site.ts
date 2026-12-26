@@ -587,7 +587,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · CSE",
     "image": "/images/team/anish-das.webp",
-    "email": "ad9344108@gmail.com",
     "linkedin": "https://www.linkedin.com/in/anish-das-07905b319",
     "instagram": "https://www.instagram.com/bulletproof.anish?bqrl=MW45cDh3b3ZpdXUwNg=="
   },
@@ -910,7 +909,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · ECE",
     "image": "/images/team/shreyanshu-mishra.webp",
-    "email": "shreyanshumishra29@gmail.com",
     "instagram": "https://www.instagram.com/lakshya_cinematics?hvrq=OG4xbDR5OWNldDVs"
   },
   {
@@ -1355,7 +1353,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Media Team",
     "department": "4th Year · ECE",
     "image": "/images/team/shreyanshu-mishra.webp",
-    "email": "shreyanshumishra29@gmail.com",
     "instagram": "https://www.instagram.com/lakshya_cinematics?hvrq=OG4xbDR5OWNldDVs"
   },
   {
@@ -1365,7 +1362,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Media Team",
     "department": "4th Year · CSE",
     "image": "/images/team/anish-das.webp",
-    "email": "ad9344108@gmail.com",
     "linkedin": "https://www.linkedin.com/in/anish-das-07905b319",
     "instagram": "https://www.instagram.com/bulletproof.anish?bqrl=MW45cDh3b3ZpdXUwNg=="
   },
