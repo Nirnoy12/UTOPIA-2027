@@ -214,6 +214,8 @@ export function Preloader() {
             preload="metadata"
             playsInline
             muted
+            disablePictureInPicture
+            onError={triggerGoldenFlashOpen}
             onTimeUpdate={() => {
               if (
                 stage === "playing" &&
