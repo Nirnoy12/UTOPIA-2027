@@ -448,7 +448,7 @@ export const TEAM_DATA: TeamMember[] = [
     "role": "Overall Organizer",
     "group": "Lead",
     "department": "4th Year · CSE",
-    "image": "/images/team/argha-kamal-saha.webp",
+    "image": "/images/team/argha-kamal-saha-v2.webp",
     "email": "arghakamal.527@gmail.com",
     "phone": "+91 78907 35867",
     "instagram": "https://www.instagram.com/pushan_argha/"
@@ -482,7 +482,7 @@ export const TEAM_DATA: TeamMember[] = [
     "role": "Overall Organizer",
     "group": "Lead",
     "department": "4th Year · ECE",
-    "image": "/images/team/anirudha-patra.webp",
+    "image": "/images/team/anirudha-patra-v2.webp",
     "email": "patraanirudha9@gmail.com",
     "phone": "+91 98749 28126",
     "instagram": "https://www.instagram.com/kyzo0.0/?hl=en"
@@ -579,7 +579,7 @@ export const TEAM_DATA: TeamMember[] = [
     "role": "Organizer",
     "group": "Organizers",
     "department": "4th Year · ECE",
-    "image": "/images/team/anirudha-patra.webp",
+    "image": "/images/team/anirudha-patra-v2.webp",
     "email": "patraanirudha9@gmail.com",
     "phone": "+91 98749 28126",
     "instagram": "https://www.instagram.com/kyzo0.0/?hl=en"
@@ -612,7 +612,7 @@ export const TEAM_DATA: TeamMember[] = [
     "role": "Organizer",
     "group": "Organizers",
     "department": "4th Year · CSE",
-    "image": "/images/team/argha-kamal-saha.webp",
+    "image": "/images/team/argha-kamal-saha-v2.webp",
     "email": "arghakamal.527@gmail.com",
     "phone": "+91 78907 35867",
     "instagram": "https://www.instagram.com/pushan_argha/"
@@ -783,6 +783,17 @@ export const TEAM_DATA: TeamMember[] = [
   },
   {
     "id": "tm-33",
+    "name": "Megha Bhattacharjee",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE",
+    "image": "/images/team/megha-bhattacharjee.webp",
+    "email": "studmb5@gmail.com",
+    "phone": "+91 74391 34600",
+    "instagram": "https://www.instagram.com/silencio_txt?gwpx=a20zMXZ6NTk1cTl1"
+  },
+  {
+    "id": "tm-34",
     "name": "Neeraj Kumar Vishwakarma",
     "role": "Organizer",
     "group": "Organizers",
@@ -790,7 +801,7 @@ export const TEAM_DATA: TeamMember[] = [
     "image": "/images/team/neeraj-kumar-vishwakarma.webp"
   },
   {
-    "id": "tm-34",
+    "id": "tm-35",
     "name": "Nirnoy Chatterjee",
     "role": "Organizer",
     "group": "Organizers",
@@ -802,7 +813,7 @@ export const TEAM_DATA: TeamMember[] = [
     "github": "https://github.com/Nirnoy12"
   },
   {
-    "id": "tm-35",
+    "id": "tm-36",
     "name": "Preet Ghosh",
     "role": "Organizer",
     "group": "Organizers",
@@ -811,7 +822,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/notpreet_?jplx=aGJkZHphbTVwd2U0"
   },
   {
-    "id": "tm-36",
+    "id": "tm-37",
     "name": "Pritha Pal",
     "role": "Organizer",
     "group": "Organizers",
@@ -820,7 +831,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/moye_ong?jplx=MW1pMGVrdW5xdHpqYw=="
   },
   {
-    "id": "tm-37",
+    "id": "tm-38",
     "name": "Priyanjan Majumder",
     "role": "Organizer",
     "group": "Organizers",
@@ -829,7 +840,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/_dark_waver?cnvx=MWljMHZsM25nbDhmZQ=="
   },
   {
-    "id": "tm-38",
+    "id": "tm-39",
     "name": "Rajashree Saha",
     "role": "Organizer",
     "group": "Organizers",
@@ -838,7 +849,7 @@ export const TEAM_DATA: TeamMember[] = [
     "linkedin": "https://www.linkedin.com/in/rajashree-saha-a75452248?utm_source=share_via&utm_content=profile&utm_medium=member_android"
   },
   {
-    "id": "tm-39",
+    "id": "tm-40",
     "name": "Rajnish Pandey",
     "role": "Organizer",
     "group": "Organizers",
@@ -848,7 +859,7 @@ export const TEAM_DATA: TeamMember[] = [
     "facebook": "https://www.facebook.com/share/1DDgJtwY5f/"
   },
   {
-    "id": "tm-40",
+    "id": "tm-41",
     "name": "Mr. Ratul Khan",
     "role": "Organizer",
     "group": "Organizers",
@@ -859,7 +870,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/__ratulkhan4?bqrl=MWxqZndwaHNxMGti"
   },
   {
-    "id": "tm-41",
+    "id": "tm-42",
     "name": "Ritika Barui",
     "role": "L'Allure Coordinator",
     "group": "Organizers",
@@ -870,7 +881,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/ayoritikaa?gwpx=YnQ3d3drZmliY3Jn"
   },
   {
-    "id": "tm-42",
+    "id": "tm-43",
     "name": "Ronit Bhattacherjee",
     "role": "Organizer",
     "group": "Organizers",
@@ -879,7 +890,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/_khyapa_?lqvp=MWdwd2E4b3IycDdhNQ=="
   },
   {
-    "id": "tm-43",
+    "id": "tm-44",
     "name": "Saraswat Chatterjee",
     "role": "Organizer",
     "group": "Organizers",
@@ -888,7 +899,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/saraswat.jpg?evlk=NXlraWI5Z3VkZ2U1"
   },
   {
-    "id": "tm-44",
+    "id": "tm-45",
     "name": "Sarnendu Chakraborty",
     "role": "Organizer",
     "group": "Organizers",
@@ -898,7 +909,7 @@ export const TEAM_DATA: TeamMember[] = [
     "facebook": "https://www.facebook.com/share/1AAUz1jwJM/"
   },
   {
-    "id": "tm-45",
+    "id": "tm-46",
     "name": "Sayantika Nayak",
     "role": "Organizer",
     "group": "Organizers",
@@ -907,7 +918,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/sayantika.04?knvt=MXJlaTBsZm40OHV1dA=="
   },
   {
-    "id": "tm-46",
+    "id": "tm-47",
     "name": "Shreyanshu Mishra",
     "role": "Organizer",
     "group": "Organizers",
@@ -918,7 +929,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/lakshya_cinematics?hvrq=OG4xbDR5OWNldDVs"
   },
   {
-    "id": "tm-47",
+    "id": "tm-48",
     "name": "Soham Dasgupta",
     "role": "Organizer",
     "group": "Organizers",
@@ -928,7 +939,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/soham1178?bqrl=MXczNjJzd3hkcTd2Zg=="
   },
   {
-    "id": "tm-48",
+    "id": "tm-49",
     "name": "Soumyajit Chatterjee",
     "role": "Organizer",
     "group": "Organizers",
@@ -939,7 +950,7 @@ export const TEAM_DATA: TeamMember[] = [
     "linkedin": "https://www.linkedin.com/in/soumyajit-chatterjee-ad"
   },
   {
-    "id": "tm-49",
+    "id": "tm-50",
     "name": "Srijanee Manna",
     "role": "Flight of Feet Coordinator",
     "group": "Organizers",
@@ -950,7 +961,7 @@ export const TEAM_DATA: TeamMember[] = [
     "facebook": "https://www.facebook.com/share/1Cr8hC5wbs/"
   },
   {
-    "id": "tm-50",
+    "id": "tm-51",
     "name": "Subhronil Chakraborty",
     "role": "Octet & Band Coordinator",
     "group": "Organizers",
@@ -961,7 +972,7 @@ export const TEAM_DATA: TeamMember[] = [
     "whatsapp": "https://wa.me/918961630142?s=t"
   },
   {
-    "id": "tm-51",
+    "id": "tm-52",
     "name": "Sudipa Acharya",
     "role": "Organizer",
     "group": "Organizers",
@@ -970,7 +981,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/sudixoxo._?dmpr=dmN0Z2pjOWcybGhh"
   },
   {
-    "id": "tm-52",
+    "id": "tm-53",
     "name": "Susmita Sadhu",
     "role": "Organizer",
     "group": "Organizers",
@@ -980,7 +991,7 @@ export const TEAM_DATA: TeamMember[] = [
     "facebook": "https://www.facebook.com/share/19AtAk1btg/"
   },
   {
-    "id": "tm-53",
+    "id": "tm-54",
     "name": "Swapnonil Banerjee",
     "role": "Organizer",
     "group": "Organizers",
@@ -989,7 +1000,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/_swapnoxd_?fqnt=Yml5ZXdiZTUzajA4"
   },
   {
-    "id": "tm-54",
+    "id": "tm-55",
     "name": "Tamojit Hatua",
     "role": "Octet & Band Coordinator",
     "group": "Organizers",
@@ -999,7 +1010,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/aryanwtvr?dmpr=MTFlYzhjeG82anVqbw=="
   },
   {
-    "id": "tm-55",
+    "id": "tm-56",
     "name": "Aarushi Gupta",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1009,7 +1020,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/aarushihihi._?dmpr=bTVlZnBzcndyNjdl"
   },
   {
-    "id": "tm-56",
+    "id": "tm-57",
     "name": "Aditi Datta",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1019,7 +1030,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/aditidatta12?bqrl=aGFpOWsycmJ2b2E2"
   },
   {
-    "id": "tm-57",
+    "id": "tm-58",
     "name": "Akash Dhal",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1028,7 +1039,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/adakash1061/"
   },
   {
-    "id": "tm-58",
+    "id": "tm-59",
     "name": "Amitava Banerjee",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1037,7 +1048,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/_brillo_ilimitado_?fqnt=MW1jazZiNWNxOTdxbw=="
   },
   {
-    "id": "tm-59",
+    "id": "tm-60",
     "name": "Anirban Naskar",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1046,7 +1057,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/darr.ick3352?jplx=MzBxMzdldGZ5cGgy"
   },
   {
-    "id": "tm-60",
+    "id": "tm-61",
     "name": "Ankesha Goswami",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1056,7 +1067,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/purple_orchid_04?knvt=MXJyYXZscHExdmRuMg=="
   },
   {
-    "id": "tm-61",
+    "id": "tm-62",
     "name": "Archishmaan Banerjee",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1065,7 +1076,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/wintersoldier__10?fqnt=MWZyMjl5NDBxOXB3MQ=="
   },
   {
-    "id": "tm-62",
+    "id": "tm-63",
     "name": "Arna Chatterjee",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1075,7 +1086,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/brahmadaitya_?jplx=MWx5NXRtdTZrMTgybA=="
   },
   {
-    "id": "tm-63",
+    "id": "tm-64",
     "name": "Arunima Hazra",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1084,7 +1095,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/hi_its_arunima?hvrq=MXdtbXdxcmExbjlzMw=="
   },
   {
-    "id": "tm-64",
+    "id": "tm-65",
     "name": "Ashmit Pandey",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1093,7 +1104,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/_ashmit._.pandey_/"
   },
   {
-    "id": "tm-65",
+    "id": "tm-66",
     "name": "Asmit Mukherjee",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1102,7 +1113,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/asmit_mukherjee_?lqvp=MW9qeDl0c2kybDRyNQ=="
   },
   {
-    "id": "tm-66",
+    "id": "tm-67",
     "name": "Atmadeep Samadder",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1112,7 +1123,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/atmadeeeep?evlk=Znh2NHF3dzdvdG1m"
   },
   {
-    "id": "tm-67",
+    "id": "tm-68",
     "name": "Atul Kumar Sharma",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1122,7 +1133,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/atul_sensei_?jplx=MmRmMG1qemp1em92"
   },
   {
-    "id": "tm-68",
+    "id": "tm-69",
     "name": "Ayesha Saha",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1132,7 +1143,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/glxsyy.ayesha?dmpr=ZzZwenBibnpuaWd4"
   },
   {
-    "id": "tm-69",
+    "id": "tm-70",
     "name": "Dhiraj Ghosh",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1141,7 +1152,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/dhiraj.ghosh.2006/"
   },
   {
-    "id": "tm-70",
+    "id": "tm-71",
     "name": "Hetabrata Biswas",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1150,7 +1161,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/kazue3_12/"
   },
   {
-    "id": "tm-71",
+    "id": "tm-72",
     "name": "Indrajit Pahari",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1160,7 +1171,7 @@ export const TEAM_DATA: TeamMember[] = [
     "facebook": "https://www.facebook.com/share/1URpZjV3RT/"
   },
   {
-    "id": "tm-72",
+    "id": "tm-73",
     "name": "Ishan Das",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1169,7 +1180,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/vividishan_?knvt=NTY5emI3eWpmZ2s="
   },
   {
-    "id": "tm-73",
+    "id": "tm-74",
     "name": "Jeebak Dho",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1177,17 +1188,6 @@ export const TEAM_DATA: TeamMember[] = [
     "image": "/images/team/jeebak-dho.webp",
     "instagram": "https://www.instagram.com/jeebakdho06?lqvp=ZW1taXZ6cXh2NG00",
     "facebook": "https://www.facebook.com/share/1JdUWSeFkg/"
-  },
-  {
-    "id": "tm-74",
-    "name": "Megha Bhattacharjee",
-    "role": "Volunteer",
-    "group": "Volunteers",
-    "department": "4th Year · CSE",
-    "image": "/images/team/megha-bhattacharjee.webp",
-    "email": "studmb5@gmail.com",
-    "phone": "+91 74391 34600",
-    "instagram": "https://www.instagram.com/silencio_txt?gwpx=a20zMXZ6NTk1cTl1"
   },
   {
     "id": "tm-75",
