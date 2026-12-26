@@ -29,3 +29,7 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Raw team form exports (optimized WebPs live in public/images/team)
+Upload Your Potrait Photograph*/
+*.xlsx

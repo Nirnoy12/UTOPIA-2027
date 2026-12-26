@@ -410,7 +410,12 @@ export const SCHEDULE_SLOTS: ScheduleSlot[] = [];
 // 5. TEAM
 // ============================================================================
 
-export type TeamGroup = "Program Coordinators" | "Event Coordinators";
+export type TeamGroup =
+  | "Lead"
+  | "Website"
+  | "Organizers"
+  | "Media Team"
+  | "Volunteers";
 
 export interface TeamMember {
   id: string;
@@ -423,125 +428,812 @@ export interface TeamMember {
   phone?: string;
   linkedin?: string;
   github?: string;
+  instagram?: string;
 }
 
 export const TEAM_GROUPS: TeamGroup[] = [
-  "Program Coordinators",
-  "Event Coordinators",
+  "Lead",
+  "Website",
+  "Organizers",
+  "Media Team",
+  "Volunteers",
 ];
 
 export const TEAM_DATA: TeamMember[] = [
   {
-    id: "tm-1",
-    name: "Mr. Argha Kamal Saha",
-    role: "Program Coordinator",
-    group: "Program Coordinators",
-    department: "UTOPIA 2K27",
-    image: "",
-    email: "arghakamal.527@gmail.com",
-    phone: "+91 78907 35867",
+    "id": "tm-1",
+    "name": "Argha Kamal Saha",
+    "role": "Overall Organizer",
+    "group": "Lead",
+    "department": "4th Year · CSE",
+    "image": "/images/team/argha-kamal-saha.webp",
+    "email": "arghakamal.527@gmail.com",
+    "phone": "+91 78907 35867",
+    "instagram": "https://www.instagram.com/pushan_argha/"
   },
   {
-    id: "tm-2",
-    name: "Mr. Avinandan Chakraborty",
-    role: "Program Coordinator",
-    group: "Program Coordinators",
-    department: "UTOPIA 2K27",
-    image: "",
-    email: "avinandan011@gmail.com",
-    phone: "+91 91239 80172",
+    "id": "tm-2",
+    "name": "Avinandan Chakraborty",
+    "role": "Overall Organizer",
+    "group": "Lead",
+    "department": "4th Year · IT",
+    "image": "/images/team/avinandan-chakraborty.webp",
+    "email": "avinandan011@gmail.com",
+    "phone": "+91 91239 80172",
+    "instagram": "https://www.instagram.com/avinandan_04?fqnt=bTB3NDRhem9idWc0"
   },
   {
-    id: "tm-3",
-    name: "Mr. Ratul Khan",
-    role: "Program Coordinator",
-    group: "Program Coordinators",
-    department: "UTOPIA 2K27",
-    image: "",
-    email: "khanratul8777@gmail.com",
-    phone: "+91 87775 23220",
+    "id": "tm-3",
+    "name": "Mr. Ratul Khan",
+    "role": "Overall Organizer",
+    "group": "Lead",
+    "department": "2nd Year · MBA",
+    "image": "/images/team/ratul-khan.webp",
+    "email": "khanratul8777@gmail.com",
+    "phone": "+91 87775 23220",
+    "instagram": "https://www.instagram.com/__ratulkhan4?bqrl=MWxqZndwaHNxMGti"
   },
   {
-    id: "tm-4",
-    name: "Debi Naskar",
-    role: "Flight of Feet Coordinator",
-    group: "Event Coordinators",
-    department: "4th Year, IT",
-    image: "",
-    phone: "+91 8100030287",
+    "id": "tm-4",
+    "name": "Anirudha Patra",
+    "role": "Overall Organizer",
+    "group": "Lead",
+    "department": "4th Year · ECE",
+    "image": "/images/team/anirudha-patra.webp",
+    "email": "patraanirudha9@gmail.com",
+    "phone": "+91 98749 28126",
+    "instagram": "https://www.instagram.com/kyzo0.0/?hl=en"
   },
   {
-    id: "tm-5",
-    name: "Kaushani Chandra",
-    role: "Flight of Feet Coordinator",
-    group: "Event Coordinators",
-    department: "4th Year, IT",
-    image: "",
-    phone: "+91 8240362076",
+    "name": "Megha Bhattacharjee",
+    "role": "Overall Organizer",
+    "group": "Lead",
+    "department": "UTOPIA 2K27",
+    "image": "",
+    "email": "studmb5@gmail.com",
+    "phone": "+91 74391 34600",
+    "id": "tm-5"
   },
   {
-    id: "tm-6",
-    name: "Srijani Manna",
-    role: "Flight of Feet Coordinator",
-    group: "Event Coordinators",
-    department: "4th Year, ECE",
-    image: "",
-    phone: "+91 9903990490",
+    "id": "tm-6",
+    "name": "Debayan Ghosh",
+    "role": "Website Team",
+    "group": "Website",
+    "department": "4th Year · CSE-AIML",
+    "image": "/images/team/debayan-ghosh.webp",
+    "email": "2005debayan@gmail.com",
+    "phone": "+91 62918 73010",
+    "linkedin": "https://www.linkedin.com/in/myself-debayan-ghosh/",
+    "github": "https://github.com/Debayan-Ghosh2005"
   },
   {
-    id: "tm-7",
-    name: "Ritika Barui",
-    role: "L'Allure Coordinator",
-    group: "Event Coordinators",
-    department: "Fashion Show",
-    image: "",
-    phone: "+91 78902 52582",
+    "id": "tm-7",
+    "name": "Nirnoy Chatterjee",
+    "role": "Website Team",
+    "group": "Website",
+    "department": "4th Year · CSE-AIML",
+    "image": "/images/team/nirnoy-chatterjee.webp",
+    "email": "nirnoychatterjee2004@gmail.com",
+    "phone": "+91 70448 60121",
+    "linkedin": "https://www.linkedin.com/in/nirnoy-chatterjee-2265a9418",
+    "github": "https://github.com/Nirnoy12"
   },
   {
-    id: "tm-8",
-    name: "Ayush Samanta",
-    role: "L'Allure Coordinator",
-    group: "Event Coordinators",
-    department: "Fashion Show",
-    image: "",
-    phone: "+91 70034 59443",
+    "id": "tm-8",
+    "name": "Indrajit Biswas",
+    "role": "Website Team",
+    "group": "Website",
+    "department": "4th Year · CSE",
+    "image": "/images/team/indrajit-biswas.webp",
+    "email": "indrajit232004@gmail.com",
+    "phone": "+91 86172 04007",
+    "linkedin": "https://www.linkedin.com/in/indrajit-biswas404"
   },
   {
-    id: "tm-9",
-    name: "Hindola Ghosh",
-    role: "Octet & Band Coordinator",
-    group: "Event Coordinators",
-    department: "Music Competition",
-    image: "",
-    phone: "+91 9547096134",
+    "id": "tm-9",
+    "name": "Soumyajit Chatterjee",
+    "role": "Website Team",
+    "group": "Website",
+    "department": "4th Year · CSE-DS",
+    "image": "/images/team/soumyajit-chatterjee.webp",
+    "email": "soumyajitdevelopers@gmail.com",
+    "phone": "+91 89102 29698",
+    "linkedin": "https://www.linkedin.com/in/soumyajit-chatterjee-ad"
   },
   {
-    id: "tm-10",
-    name: "Joyita Chakraborty",
-    role: "Octet & Band Coordinator",
-    group: "Event Coordinators",
-    department: "Music Competition",
-    image: "",
-    phone: "+91 8240688097",
+    "id": "tm-10",
+    "name": "Atul Kumar Sharma",
+    "role": "Website Team",
+    "group": "Website",
+    "department": "3rd Year · CSE",
+    "image": "/images/team/atul-kumar-sharma.webp",
+    "linkedin": "https://www.linkedin.com/in/atul-sharma3982?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/atul_sensei_?jplx=MmRmMG1qemp1em92"
   },
   {
-    id: "tm-11",
-    name: "Subhronil Chakraborty",
-    role: "Octet & Band Coordinator",
-    group: "Event Coordinators",
-    department: "Music Competition",
-    image: "",
-    phone: "+91 8961630142",
+    "id": "tm-11",
+    "name": "Debi Naskar",
+    "role": "Flight of Feet Coordinator",
+    "group": "Organizers",
+    "department": "4th Year · IT",
+    "image": "/images/team/debi-naskar.webp",
+    "phone": "+91 8100030287",
+    "instagram": "https://www.instagram.com/_melloniaa_?jplx=N204YmFieXQ1bnN3"
   },
   {
-    id: "tm-12",
-    name: "Tamojit Hatua",
-    role: "Octet & Band Coordinator",
-    group: "Event Coordinators",
-    department: "Music Competition",
-    image: "",
-    phone: "+91 8420925735",
+    "id": "tm-12",
+    "name": "Kaushani Chandra",
+    "role": "Flight of Feet Coordinator",
+    "group": "Organizers",
+    "department": "4th Year · IT",
+    "image": "/images/team/kaushani-chandra.webp",
+    "phone": "+91 8240362076",
+    "instagram": "https://www.instagram.com/just_kaushani?hvrq=MWd4MzNsemcyOG5yOQ=="
   },
+  {
+    "id": "tm-13",
+    "name": "Srijanee Manna",
+    "role": "Flight of Feet Coordinator",
+    "group": "Organizers",
+    "department": "4th Year · ECE",
+    "image": "/images/team/srijanee-manna.webp",
+    "phone": "+91 9903990490",
+    "instagram": "https://www.instagram.com/__srijanee__?knvt=MWVicmt3d3BlandxcA=="
+  },
+  {
+    "id": "tm-14",
+    "name": "Ritika Barui",
+    "role": "L'Allure Coordinator",
+    "group": "Organizers",
+    "department": "4th Year · IT",
+    "image": "/images/team/ritika-barui.webp",
+    "phone": "+91 78902 52582",
+    "linkedin": "https://www.linkedin.com/in/ritika-barui-bbb11b28b/",
+    "instagram": "https://www.instagram.com/ayoritikaa?gwpx=YnQ3d3drZmliY3Jn"
+  },
+  {
+    "id": "tm-15",
+    "name": "Ayush Samanta",
+    "role": "L'Allure Coordinator",
+    "group": "Organizers",
+    "department": "4th Year · IT",
+    "image": "/images/team/ayush-samanta.webp",
+    "phone": "+91 70034 59443",
+    "instagram": "https://www.instagram.com/turbine_582?lqvp=MWNrM2d6azB4cDgxdQ=="
+  },
+  {
+    "id": "tm-16",
+    "name": "Hindola Ghosh",
+    "role": "Octet & Band Coordinator",
+    "group": "Organizers",
+    "department": "4th Year · CSE",
+    "image": "/images/team/hindola-ghosh.webp",
+    "phone": "+91 9547096134",
+    "instagram": "https://www.instagram.com/ghoshhindrola?gwpx=MWkyejE2amM0cWF2eQ=="
+  },
+  {
+    "id": "tm-17",
+    "name": "Joyita Chakraborty",
+    "role": "Octet & Band Coordinator",
+    "group": "Organizers",
+    "department": "4th Year · CSE-AIML",
+    "image": "/images/team/joyita-chakraborty.webp",
+    "phone": "+91 8240688097",
+    "instagram": "https://www.instagram.com/miss_jc_25?evlk=MXJncDVpdzk3M2Z0dQ=="
+  },
+  {
+    "id": "tm-18",
+    "name": "Subhronil Chakraborty",
+    "role": "Octet & Band Coordinator",
+    "group": "Organizers",
+    "department": "4th Year · EE",
+    "image": "/images/team/subhronil-chakraborty.webp",
+    "phone": "+91 8961630142",
+    "instagram": "https://www.instagram.com/subhronil12?hvrq=cmxpNWg4OTlrOXJr"
+  },
+  {
+    "id": "tm-19",
+    "name": "Tamojit Hatua",
+    "role": "Octet & Band Coordinator",
+    "group": "Organizers",
+    "department": "4th Year · ECE",
+    "image": "/images/team/tamojit-hatua.webp",
+    "phone": "+91 8420925735",
+    "instagram": "https://www.instagram.com/aryanwtvr?dmpr=MTFlYzhjeG82anVqbw=="
+  },
+  {
+    "id": "tm-20",
+    "name": "Abhishekh Pathak",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "2nd Year · MBA",
+    "image": "/images/team/abhishekh-pathak.webp",
+    "linkedin": "https://www.linkedin.com/in/abhishekh-pathak-944526282?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/abhishekhpathakk?knvt=MTk0anNyOG5xZjhlZg=="
+  },
+  {
+    "id": "tm-21",
+    "name": "Abhrojit Sarkar",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE-DS",
+    "image": "/images/team/abhrojit-sarkar.webp",
+    "instagram": "https://www.instagram.com/as_official.05?dmpr=Yzk0dGppZTY3dnhk"
+  },
+  {
+    "id": "tm-22",
+    "name": "Arfa Ahmed Ansari",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · IT",
+    "image": "/images/team/arfa-ahmed-ansari.webp",
+    "linkedin": "https://www.linkedin.com/in/arfaahmedansari/",
+    "instagram": "https://www.instagram.com/arfaliebe/"
+  },
+  {
+    "id": "tm-23",
+    "name": "Aritra Chattopadhyay",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · EE",
+    "image": "/images/team/aritra-chattopadhyay.webp",
+    "github": "https://github.com/Ari200506"
+  },
+  {
+    "id": "tm-24",
+    "name": "Arunanshu Paul",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE",
+    "image": "/images/team/arunanshu-paul.webp",
+    "instagram": "https://www.instagram.com/paularunanshu?avpt=MWhpa2NyajFtNHp0aQ=="
+  },
+  {
+    "id": "tm-25",
+    "name": "Asim Dasgupta",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE",
+    "image": "/images/team/asim-dasgupta.webp",
+    "linkedin": "https://www.linkedin.com/in/asim-dasgupta-975131303",
+    "instagram": "https://www.instagram.com/wish_master_ash?avpt=MTVhYncxdjRxeTBmNg=="
+  },
+  {
+    "id": "tm-26",
+    "name": "Bhargab Banerjee",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE-AIML",
+    "image": "/images/team/bhargab-banerjee.webp",
+    "linkedin": "https://www.linkedin.com/in/bhargab-banerjee-45b0b62b5?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/bhargab9192?lqvp=eWtibjVnOGR3NTZq"
+  },
+  {
+    "id": "tm-27",
+    "name": "Biswajit Roy",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "2nd Year · MBA",
+    "image": "/images/team/biswajit-roy.webp",
+    "instagram": "https://www.instagram.com/roybiswajit02?lqvp=aXVuYWt1eHQ1ajl5"
+  },
+  {
+    "id": "tm-28",
+    "name": "Kevin Steve Domingo",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE-AIML",
+    "image": "/images/team/kevin-steve-domingo.webp",
+    "instagram": "https://www.instagram.com/kevindomingo1800?knvt=a3RwOWtxZnQxeXV5"
+  },
+  {
+    "id": "tm-29",
+    "name": "Khaunish Mitra",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · EE",
+    "image": "/images/team/khaunish-mitra.webp",
+    "linkedin": "https://www.linkedin.com/in/khaunish-mitra-1a0824283?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+  },
+  {
+    "id": "tm-30",
+    "name": "Kishalay Das",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE",
+    "image": "/images/team/kishalay-das.webp",
+    "linkedin": "https://www.linkedin.com/in/kishalay-das-4937a5324",
+    "instagram": "https://www.instagram.com/itz_kishalay?fqnt=MWJ4dzR3YzJ3dXdmaw=="
+  },
+  {
+    "id": "tm-31",
+    "name": "Neeraj Kumar Vishwakarma",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · AUE",
+    "image": "/images/team/neeraj-kumar-vishwakarma.webp"
+  },
+  {
+    "id": "tm-32",
+    "name": "Preet Ghosh",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE-DS",
+    "image": "/images/team/preet-ghosh.webp",
+    "instagram": "https://www.instagram.com/notpreet_?jplx=aGJkZHphbTVwd2U0"
+  },
+  {
+    "id": "tm-33",
+    "name": "Pritha Pal",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE-DS",
+    "image": "/images/team/pritha-pal.webp",
+    "instagram": "https://www.instagram.com/moye_ong?jplx=MW1pMGVrdW5xdHpqYw=="
+  },
+  {
+    "id": "tm-34",
+    "name": "Priyanjan Majumder",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · AUE",
+    "image": "/images/team/priyanjan-majumder.webp",
+    "instagram": "https://www.instagram.com/_dark_waver?cnvx=MWljMHZsM25nbDhmZQ=="
+  },
+  {
+    "id": "tm-35",
+    "name": "Rajashree Saha",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE-DS",
+    "image": "/images/team/rajashree-saha.webp",
+    "linkedin": "https://www.linkedin.com/in/rajashree-saha-a75452248?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+  },
+  {
+    "id": "tm-36",
+    "name": "Rajnish Pandey",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE",
+    "image": "/images/team/rajnish-pandey.webp",
+    "instagram": "https://www.instagram.com/mr.rajnish_garg?evlk=MWtwMzhyOWQ4cjF3aw=="
+  },
+  {
+    "id": "tm-37",
+    "name": "Ronit Bhattacherjee",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · ECE",
+    "image": "/images/team/ronit-bhattacherjee.webp",
+    "instagram": "https://www.instagram.com/_khyapa_?lqvp=MWdwd2E4b3IycDdhNQ=="
+  },
+  {
+    "id": "tm-38",
+    "name": "Saraswat Chatterjee",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · ECE",
+    "image": "/images/team/saraswat-chatterjee.webp",
+    "instagram": "https://www.instagram.com/saraswat.jpg?evlk=NXlraWI5Z3VkZ2U1"
+  },
+  {
+    "id": "tm-39",
+    "name": "Sarnendu Chakraborty",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · EE",
+    "image": "/images/team/sarnendu-chakraborty.webp",
+    "instagram": "https://www.instagram.com/cool_sarnendu007?evlk=Yml0ODVtMnlsOGZz"
+  },
+  {
+    "id": "tm-40",
+    "name": "Sayantika Nayak",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE-DS",
+    "image": "/images/team/sayantika-nayak.webp",
+    "instagram": "https://www.instagram.com/sayantika.04?knvt=MXJlaTBsZm40OHV1dA=="
+  },
+  {
+    "id": "tm-41",
+    "name": "Soham Dasgupta",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · ECE",
+    "image": "/images/team/soham-dasgupta.webp",
+    "linkedin": "https://www.linkedin.com/in/soham-dasgupta-688a922b4?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/soham1178?bqrl=MXczNjJzd3hkcTd2Zg=="
+  },
+  {
+    "id": "tm-42",
+    "name": "Sudipa Acharya",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · CSE",
+    "image": "/images/team/sudipa-acharya.webp",
+    "instagram": "https://www.instagram.com/sudixoxo._?dmpr=dmN0Z2pjOWcybGhh"
+  },
+  {
+    "id": "tm-43",
+    "name": "Susmita Sadhu",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "2nd Year · MBA",
+    "image": "/images/team/susmita-sadhu.webp",
+    "instagram": "https://www.instagram.com/shining_sus.04?lqvp=aWE5dGRybmFvYWxk"
+  },
+  {
+    "id": "tm-44",
+    "name": "Swapnonil Banerjee",
+    "role": "Organizer",
+    "group": "Organizers",
+    "department": "4th Year · ECE",
+    "image": "/images/team/swapnonil-banerjee.webp",
+    "instagram": "https://www.instagram.com/_swapnoxd_?fqnt=Yml5ZXdiZTUzajA4"
+  },
+  {
+    "id": "tm-45",
+    "name": "Shreyanshu Mishra",
+    "role": "Media Team",
+    "group": "Media Team",
+    "department": "4th Year · ECE",
+    "image": "/images/team/shreyanshu-mishra.webp",
+    "email": "shreyanshumishra29@gmail.com",
+    "phone": "+91 62909 97980",
+    "instagram": "https://www.instagram.com/lakshya_cinematics?hvrq=OG4xbDR5OWNldDVs"
+  },
+  {
+    "id": "tm-46",
+    "name": "Anish Das",
+    "role": "Media Team",
+    "group": "Media Team",
+    "department": "4th Year · CSE",
+    "image": "/images/team/anish-das.webp",
+    "email": "ad9344108@gmail.com",
+    "phone": "+91 62893 23434",
+    "linkedin": "https://www.linkedin.com/in/anish-das-07905b319",
+    "instagram": "https://www.instagram.com/bulletproof.anish?bqrl=MW45cDh3b3ZpdXUwNg=="
+  },
+  {
+    "id": "tm-47",
+    "name": "Anirban Naskar",
+    "role": "Media Team",
+    "group": "Media Team",
+    "department": "3rd Year · IT",
+    "image": "/images/team/anirban-naskar.webp",
+    "instagram": "https://www.instagram.com/darr.ick3352?jplx=MzBxMzdldGZ5cGgy"
+  },
+  {
+    "id": "tm-48",
+    "name": "Trisa Deshmukh",
+    "role": "Media Team",
+    "group": "Media Team",
+    "department": "3rd Year · CSE",
+    "image": "/images/team/trisa-deshmukh.webp",
+    "instagram": "https://www.instagram.com/trisadeshmukh?hvrq=Y3FhZGF2YWhmajBy"
+  },
+  {
+    "id": "tm-49",
+    "name": "Jeebak Dho",
+    "role": "Media Team",
+    "group": "Media Team",
+    "department": "3rd Year · AUE",
+    "image": "/images/team/jeebak-dho.webp",
+    "instagram": "https://www.instagram.com/jeebakdho06?lqvp=ZW1taXZ6cXh2NG00"
+  },
+  {
+    "id": "tm-50",
+    "name": "Snehamoy Dinda",
+    "role": "Media Team",
+    "group": "Media Team",
+    "department": "3rd Year · CSE-DS",
+    "image": "/images/team/snehamoy-dinda.webp",
+    "instagram": "https://www.instagram.com/snehamoy_005?hvrq=MWdqdjJlb2s4cDBtaA=="
+  },
+  {
+    "id": "tm-51",
+    "name": "Ritambhar Roy",
+    "role": "Media Team",
+    "group": "Media Team",
+    "department": "3rd Year · AUE",
+    "image": "/images/team/ritambhar-roy.webp",
+    "linkedin": "https://www.linkedin.com/in/ritambhar-roy-engg"
+  },
+  {
+    "id": "tm-52",
+    "name": "Aarushi Gupta",
+    "role": "Media Team",
+    "group": "Media Team",
+    "department": "3rd Year · ECE",
+    "image": "/images/team/aarushi-gupta.webp",
+    "linkedin": "https://www.linkedin.com/in/aarushi-gupta-b33468325/",
+    "instagram": "https://www.instagram.com/aarushihihi._?dmpr=bTVlZnBzcndyNjdl"
+  },
+  {
+    "id": "tm-53",
+    "name": "Aditi Datta",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE-DS",
+    "image": "/images/team/aditi-datta.webp",
+    "linkedin": "https://www.linkedin.com/in/aditi-datta-a43a2a382?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/aditidatta12?bqrl=aGFpOWsycmJ2b2E2"
+  },
+  {
+    "id": "tm-54",
+    "name": "Akash Dhal",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ME",
+    "image": "/images/team/akash-dhal.webp"
+  },
+  {
+    "id": "tm-55",
+    "name": "Amitava Banerjee",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ECE",
+    "image": "/images/team/amitava-banerjee.webp",
+    "instagram": "https://www.instagram.com/_brillo_ilimitado_?fqnt=MW1jazZiNWNxOTdxbw=="
+  },
+  {
+    "id": "tm-56",
+    "name": "Ankesha Goswami",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE",
+    "image": "/images/team/ankesha-goswami.webp",
+    "linkedin": "https://www.linkedin.com/in/ankesha-goswami-09778433b?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/purple_orchid_04?knvt=MXJyYXZscHExdmRuMg=="
+  },
+  {
+    "id": "tm-57",
+    "name": "Archishmaan Banerjee",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ECE",
+    "image": "/images/team/archishmaan-banerjee.webp",
+    "instagram": "https://www.instagram.com/wintersoldier__10?fqnt=MWZyMjl5NDBxOXB3MQ=="
+  },
+  {
+    "id": "tm-58",
+    "name": "Arna Chatterjee",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ECE",
+    "image": "/images/team/arna-chatterjee.webp",
+    "linkedin": "https://www.linkedin.com/in/arna-chatterjee-25a92a373?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/brahmadaitya_?jplx=MWx5NXRtdTZrMTgybA=="
+  },
+  {
+    "id": "tm-59",
+    "name": "Arunima Hazra",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · IT",
+    "image": "/images/team/arunima-hazra.webp",
+    "instagram": "https://www.instagram.com/hi_its_arunima?hvrq=MXdtbXdxcmExbjlzMw=="
+  },
+  {
+    "id": "tm-60",
+    "name": "Ashmit Pandey",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · EE",
+    "image": "/images/team/ashmit-pandey.webp",
+    "instagram": "https://www.instagram.com/_ashmit._.pandey_/"
+  },
+  {
+    "id": "tm-61",
+    "name": "Asmit Mukherjee",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE-AIML",
+    "image": "/images/team/asmit-mukherjee.webp",
+    "instagram": "https://www.instagram.com/asmit_mukherjee_?lqvp=MW9qeDl0c2kybDRyNQ=="
+  },
+  {
+    "id": "tm-62",
+    "name": "Atmadeep Samadder",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE-AIML",
+    "image": "/images/team/atmadeep-samadder.webp",
+    "linkedin": "https://www.linkedin.com/in/atmadeep-samadder-11b291302?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/atmadeeeep?evlk=Znh2NHF3dzdvdG1m"
+  },
+  {
+    "id": "tm-63",
+    "name": "Ayesha Saha",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE-DS",
+    "image": "/images/team/ayesha-saha.webp",
+    "linkedin": "https://www.linkedin.com/in/ayesha-saha-a22821457?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/glxsyy.ayesha?dmpr=ZzZwenBibnpuaWd4"
+  },
+  {
+    "id": "tm-64",
+    "name": "Dhiraj Ghosh",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · IT",
+    "image": "/images/team/dhiraj-ghosh.webp",
+    "instagram": "https://www.instagram.com/dhiraj.ghosh.2006/"
+  },
+  {
+    "id": "tm-65",
+    "name": "Hetabrata Biswas",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · IT",
+    "image": "/images/team/hetabrata-biswas.webp",
+    "instagram": "https://www.instagram.com/kazue3_12/"
+  },
+  {
+    "id": "tm-66",
+    "name": "Indrajit Pahari",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE",
+    "image": "/images/team/indrajit-pahari.webp",
+    "instagram": "https://www.instagram.com/indrajit3434?evlk=aDN2aDBua2JneXRl"
+  },
+  {
+    "id": "tm-67",
+    "name": "Ishan Das",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ECE",
+    "image": "/images/team/ishan-das.webp",
+    "instagram": "https://www.instagram.com/vividishan_?knvt=NTY5emI3eWpmZ2s="
+  },
+  {
+    "id": "tm-68",
+    "name": "Pabitra Jana",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE",
+    "image": "/images/team/pabitra-jana.webp",
+    "linkedin": "https://www.linkedin.com/in/pabitra-jana-058929324?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/yaa.itz_sjplyr?lqvp=MjR0ZnR1ZWlrN2Mw"
+  },
+  {
+    "id": "tm-69",
+    "name": "Pritam Khanra",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · IT",
+    "image": "/images/team/pritam-khanra.webp",
+    "instagram": "https://www.instagram.com/preetkhanra2005?dmpr=eHp0MmdkMXgyMGJi"
+  },
+  {
+    "id": "tm-70",
+    "name": "Prithwijit Pal",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE-DS",
+    "image": "/images/team/prithwijit-pal.webp",
+    "instagram": "https://www.instagram.com/jeet__prithvi?utm_source=qr&bqrl=cWs2NWFuODJzbmU0"
+  },
+  {
+    "id": "tm-71",
+    "name": "Priyashree Purakayet",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ECE",
+    "image": "/images/team/priyashree-purakayet.webp",
+    "instagram": "https://www.instagram.com/___pistachio_06?avpt=MWU1a3EzemRrbWdodg=="
+  },
+  {
+    "id": "tm-72",
+    "name": "Rai Dalui",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE-AIML",
+    "image": "/images/team/rai-dalui.webp",
+    "linkedin": "https://www.linkedin.com/in/rai-dalui-334122325?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/rai_648?hvrq=NjkxaXpwNmg4cm5m"
+  },
+  {
+    "id": "tm-73",
+    "name": "Rohit Patra",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ME",
+    "image": "/images/team/rohit-patra.webp",
+    "instagram": "https://www.instagram.com/r_o_h_i_t__p_a_t_r_a?dmpr=MWs3c3VienE5bTZsOA=="
+  },
+  {
+    "id": "tm-74",
+    "name": "Rongit Paul",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ME",
+    "image": "/images/team/rongit-paul.webp",
+    "linkedin": "https://www.linkedin.com/in/rongit-paul-2002rp"
+  },
+  {
+    "id": "tm-75",
+    "name": "Ronit Chakraborty",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ME",
+    "image": "/images/team/ronit-chakraborty.webp",
+    "instagram": "https://www.instagram.com/ronitchakraborty4?dmpr=ZW1ucDgydnl4MDZ2"
+  },
+  {
+    "id": "tm-76",
+    "name": "Sayantani Ghosal",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ECE",
+    "image": "/images/team/sayantani-ghosal.webp",
+    "instagram": "https://www.instagram.com/l_amour_de_ma.vie?fqnt=bGFvbGNpeDNwcXZm"
+  },
+  {
+    "id": "tm-77",
+    "name": "Sharanya Ghosh",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE",
+    "image": "/images/team/sharanya-ghosh.webp",
+    "linkedin": "https://www.linkedin.com/in/espressodrivendevelopment56?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "instagram": "https://www.instagram.com/shaaranyaa_?fqnt=d2duMzQ2cTVsYWI4"
+  },
+  {
+    "id": "tm-78",
+    "name": "Shilpa Sanki",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · IT",
+    "image": "/images/team/shilpa-sanki.webp",
+    "instagram": "https://www.instagram.com/shilpa.sanki_05?lqvp=cGloaTFqZmprd2Yz"
+  },
+  {
+    "id": "tm-79",
+    "name": "Sijha Das",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · EE",
+    "image": "/images/team/sijha-das.webp"
+  },
+  {
+    "id": "tm-80",
+    "name": "Srestha Ghosh",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ECE",
+    "image": "/images/team/srestha-ghosh.webp",
+    "instagram": "https://www.instagram.com/sreg1047"
+  },
+  {
+    "id": "tm-81",
+    "name": "Swapnaneel Chakrabarty",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · CSE-AIML",
+    "image": "/images/team/swapnaneel-chakrabarty.webp",
+    "instagram": "https://www.instagram.com/rick.x_.x?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw=="
+  },
+  {
+    "id": "tm-82",
+    "name": "Swarnavo Maji",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · ME",
+    "image": "/images/team/swarnavo-maji.webp",
+    "instagram": "https://www.instagram.com/ss_1952022?lqvp=MXA0dzhxdmY2MHI3bw=="
+  },
+  {
+    "id": "tm-83",
+    "name": "Viraj Gupta",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "3rd Year · EE",
+    "image": "/images/team/viraj-gupta.webp",
+    "instagram": "https://www.instagram.com/guptaviraj93?fqnt=MXFtZ3Bwend0OWxlZA=="
+  }
 ];
 
 // ============================================================================
