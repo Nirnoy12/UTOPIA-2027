@@ -506,7 +506,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE-AIML",
     "image": "/images/team/debayan-ghosh.webp",
     "email": "2005debayan@gmail.com",
-    "phone": "+91 62918 73010",
     "linkedin": "https://www.linkedin.com/in/myself-debayan-ghosh/",
     "github": "https://github.com/Debayan-Ghosh2005"
   },
@@ -518,7 +517,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE-AIML",
     "image": "/images/team/nirnoy-chatterjee.webp",
     "email": "nirnoychatterjee2004@gmail.com",
-    "phone": "+91 70448 60121",
     "linkedin": "https://www.linkedin.com/in/nirnoy-chatterjee-2265a9418",
     "github": "https://github.com/Nirnoy12"
   },
@@ -530,7 +528,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE",
     "image": "/images/team/indrajit-biswas.webp",
     "email": "indrajit232004@gmail.com",
-    "phone": "+91 86172 04007",
     "linkedin": "https://www.linkedin.com/in/indrajit-biswas404"
   },
   {
@@ -541,7 +538,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE-DS",
     "image": "/images/team/soumyajit-chatterjee.webp",
     "email": "soumyajitdevelopers@gmail.com",
-    "phone": "+91 89102 29698",
     "linkedin": "https://www.linkedin.com/in/soumyajit-chatterjee-ad"
   },
   {
@@ -592,7 +588,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE",
     "image": "/images/team/anish-das.webp",
     "email": "ad9344108@gmail.com",
-    "phone": "+91 62893 23434",
     "linkedin": "https://www.linkedin.com/in/anish-das-07905b319",
     "instagram": "https://www.instagram.com/bulletproof.anish?bqrl=MW45cDh3b3ZpdXUwNg=="
   },
@@ -665,7 +660,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · IT",
     "image": "/images/team/ayush-samanta.webp",
-    "phone": "+91 70034 59443",
     "instagram": "https://www.instagram.com/turbine_582?lqvp=MWNrM2d6azB4cDgxdQ=="
   },
   {
@@ -695,7 +689,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE-AIML",
     "image": "/images/team/debayan-ghosh.webp",
     "email": "2005debayan@gmail.com",
-    "phone": "+91 62918 73010",
     "linkedin": "https://www.linkedin.com/in/myself-debayan-ghosh/",
     "github": "https://github.com/Debayan-Ghosh2005"
   },
@@ -706,7 +699,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · IT",
     "image": "/images/team/debi-naskar.webp",
-    "phone": "+91 8100030287",
     "instagram": "https://www.instagram.com/_melloniaa_?jplx=N204YmFieXQ1bnN3",
     "facebook": "https://www.facebook.com/share/1CULS6b6Us/"
   },
@@ -717,7 +709,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · CSE",
     "image": "/images/team/hindola-ghosh.webp",
-    "phone": "+91 9547096134",
     "instagram": "https://www.instagram.com/ghoshhindrola?gwpx=MWkyejE2amM0cWF2eQ==",
     "facebook": "https://www.facebook.com/share/1CxdBQ4Ai3/"
   },
@@ -729,7 +720,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE",
     "image": "/images/team/indrajit-biswas.webp",
     "email": "indrajit232004@gmail.com",
-    "phone": "+91 86172 04007",
     "linkedin": "https://www.linkedin.com/in/indrajit-biswas404"
   },
   {
@@ -739,7 +729,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · CSE-AIML",
     "image": "/images/team/joyita-chakraborty.webp",
-    "phone": "+91 8240688097",
     "instagram": "https://www.instagram.com/miss_jc_25?evlk=MXJncDVpdzk3M2Z0dQ=="
   },
   {
@@ -749,7 +738,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · IT",
     "image": "/images/team/kaushani-chandra.webp",
-    "phone": "+91 8240362076",
     "instagram": "https://www.instagram.com/just_kaushani?hvrq=MWd4MzNsemcyOG5yOQ==",
     "facebook": "https://www.facebook.com/share/1HrQHhWTVW/"
   },
@@ -808,7 +796,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE-AIML",
     "image": "/images/team/nirnoy-chatterjee.webp",
     "email": "nirnoychatterjee2004@gmail.com",
-    "phone": "+91 70448 60121",
     "linkedin": "https://www.linkedin.com/in/nirnoy-chatterjee-2265a9418",
     "github": "https://github.com/Nirnoy12"
   },
@@ -876,7 +863,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · IT",
     "image": "/images/team/ritika-barui.webp",
-    "phone": "+91 78902 52582",
     "linkedin": "https://www.linkedin.com/in/ritika-barui-bbb11b28b/",
     "instagram": "https://www.instagram.com/ayoritikaa?gwpx=YnQ3d3drZmliY3Jn"
   },
@@ -925,7 +911,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · ECE",
     "image": "/images/team/shreyanshu-mishra.webp",
     "email": "shreyanshumishra29@gmail.com",
-    "phone": "+91 62909 97980",
     "instagram": "https://www.instagram.com/lakshya_cinematics?hvrq=OG4xbDR5OWNldDVs"
   },
   {
@@ -946,7 +931,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE-DS",
     "image": "/images/team/soumyajit-chatterjee.webp",
     "email": "soumyajitdevelopers@gmail.com",
-    "phone": "+91 89102 29698",
     "linkedin": "https://www.linkedin.com/in/soumyajit-chatterjee-ad"
   },
   {
@@ -956,7 +940,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · ECE",
     "image": "/images/team/srijanee-manna.webp",
-    "phone": "+91 9903990490",
     "instagram": "https://www.instagram.com/__srijanee__?knvt=MWVicmt3d3BlandxcA==",
     "facebook": "https://www.facebook.com/share/1Cr8hC5wbs/"
   },
@@ -967,7 +950,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · EE",
     "image": "/images/team/subhronil-chakraborty.webp",
-    "phone": "+91 8961630142",
     "instagram": "https://www.instagram.com/subhronil12?hvrq=cmxpNWg4OTlrOXJr",
     "whatsapp": "https://wa.me/918961630142?s=t"
   },
@@ -1006,7 +988,6 @@ export const TEAM_DATA: TeamMember[] = [
     "group": "Organizers",
     "department": "4th Year · ECE",
     "image": "/images/team/tamojit-hatua.webp",
-    "phone": "+91 8420925735",
     "instagram": "https://www.instagram.com/aryanwtvr?dmpr=MTFlYzhjeG82anVqbw=="
   },
   {
@@ -1375,7 +1356,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · ECE",
     "image": "/images/team/shreyanshu-mishra.webp",
     "email": "shreyanshumishra29@gmail.com",
-    "phone": "+91 62909 97980",
     "instagram": "https://www.instagram.com/lakshya_cinematics?hvrq=OG4xbDR5OWNldDVs"
   },
   {
@@ -1386,7 +1366,6 @@ export const TEAM_DATA: TeamMember[] = [
     "department": "4th Year · CSE",
     "image": "/images/team/anish-das.webp",
     "email": "ad9344108@gmail.com",
-    "phone": "+91 62893 23434",
     "linkedin": "https://www.linkedin.com/in/anish-das-07905b319",
     "instagram": "https://www.instagram.com/bulletproof.anish?bqrl=MW45cDh3b3ZpdXUwNg=="
   },
