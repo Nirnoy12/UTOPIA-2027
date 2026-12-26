@@ -576,7 +576,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-13",
     "name": "Anirudha Patra",
-    "role": "Organizer",
+    "role": "Lead Organizer",
     "group": "Organizers",
     "department": "4th Year · ECE",
     "image": "/images/team/anirudha-patra-v2.webp",
@@ -587,7 +587,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-14",
     "name": "Anish Das",
-    "role": "Organizer",
+    "role": "Media Team - Organizer",
     "group": "Organizers",
     "department": "4th Year · CSE",
     "image": "/images/team/anish-das.webp",
@@ -609,7 +609,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-16",
     "name": "Argha Kamal Saha",
-    "role": "Organizer",
+    "role": "Lead Organizer",
     "group": "Organizers",
     "department": "4th Year · CSE",
     "image": "/images/team/argha-kamal-saha-v2.webp",
@@ -649,7 +649,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-20",
     "name": "Avinandan Chakraborty",
-    "role": "Organizer",
+    "role": "Lead Organizer",
     "group": "Organizers",
     "department": "4th Year · IT",
     "image": "/images/team/avinandan-chakraborty.webp",
@@ -690,7 +690,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-24",
     "name": "Debayan Ghosh",
-    "role": "Organizer",
+    "role": "Website Team - Organizer",
     "group": "Organizers",
     "department": "4th Year · CSE-AIML",
     "image": "/images/team/debayan-ghosh.webp",
@@ -724,7 +724,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-27",
     "name": "Indrajit Biswas",
-    "role": "Organizer",
+    "role": "Website Team - Organizer",
     "group": "Organizers",
     "department": "4th Year · CSE",
     "image": "/images/team/indrajit-biswas.webp",
@@ -784,7 +784,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-33",
     "name": "Megha Bhattacharjee",
-    "role": "Organizer",
+    "role": "Lead Organizer",
     "group": "Organizers",
     "department": "4th Year · CSE",
     "image": "/images/team/megha-bhattacharjee.webp",
@@ -803,7 +803,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-35",
     "name": "Nirnoy Chatterjee",
-    "role": "Organizer",
+    "role": "Website Team - Organizer",
     "group": "Organizers",
     "department": "4th Year · CSE-AIML",
     "image": "/images/team/nirnoy-chatterjee.webp",
@@ -861,7 +861,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-41",
     "name": "Mr. Ratul Khan",
-    "role": "Organizer",
+    "role": "Lead Organizer",
     "group": "Organizers",
     "department": "2nd Year · MBA",
     "image": "/images/team/ratul-khan.webp",
@@ -920,7 +920,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-47",
     "name": "Shreyanshu Mishra",
-    "role": "Organizer",
+    "role": "Media Team - Organizer",
     "group": "Organizers",
     "department": "4th Year · ECE",
     "image": "/images/team/shreyanshu-mishra.webp",
@@ -941,7 +941,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-49",
     "name": "Soumyajit Chatterjee",
-    "role": "Organizer",
+    "role": "Website Team - Organizer",
     "group": "Organizers",
     "department": "4th Year · CSE-DS",
     "image": "/images/team/soumyajit-chatterjee.webp",
@@ -1012,7 +1012,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-56",
     "name": "Aarushi Gupta",
-    "role": "Volunteer",
+    "role": "Media Team - Volunteer",
     "group": "Volunteers",
     "department": "3rd Year · ECE",
     "image": "/images/team/aarushi-gupta.webp",
@@ -1050,7 +1050,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-60",
     "name": "Anirban Naskar",
-    "role": "Volunteer",
+    "role": "Media Team - Volunteer",
     "group": "Volunteers",
     "department": "3rd Year · IT",
     "image": "/images/team/anirban-naskar.webp",
@@ -1125,7 +1125,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-68",
     "name": "Atul Kumar Sharma",
-    "role": "Volunteer",
+    "role": "Website Team - Volunteer",
     "group": "Volunteers",
     "department": "3rd Year · CSE",
     "image": "/images/team/atul-kumar-sharma.webp",
@@ -1182,7 +1182,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-74",
     "name": "Jeebak Dho",
-    "role": "Volunteer",
+    "role": "Media Team - Volunteer",
     "group": "Volunteers",
     "department": "3rd Year · AUE",
     "image": "/images/team/jeebak-dho.webp",
@@ -1239,7 +1239,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-80",
     "name": "Ritambhar Roy",
-    "role": "Volunteer",
+    "role": "Media Team - Volunteer",
     "group": "Volunteers",
     "department": "3rd Year · AUE",
     "image": "/images/team/ritambhar-roy.webp",
@@ -1315,7 +1315,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-88",
     "name": "Snehamoy Dinda",
-    "role": "Volunteer",
+    "role": "Media Team - Volunteer",
     "group": "Volunteers",
     "department": "3rd Year · CSE-DS",
     "image": "/images/team/snehamoy-dinda.webp",
@@ -1352,7 +1352,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-92",
     "name": "Trisa Deshmukh",
-    "role": "Volunteer",
+    "role": "Media Team - Volunteer",
     "group": "Volunteers",
     "department": "3rd Year · CSE",
     "image": "/images/team/trisa-deshmukh.webp",
