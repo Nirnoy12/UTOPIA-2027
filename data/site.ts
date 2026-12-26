@@ -869,6 +869,13 @@ export const COORDINATOR_CONTACTS: CoordinatorContact[] = [
     email: "patraanirudha9@gmail.com",
     phone: "+91 98749 28126",
   },
+  {
+    id: "cc-6",
+    name: "Ms. Megha Bhattacharjee",
+    role: "Program Coordinator",
+    email: "studmb5@gmail.com",
+    phone: "+91 74391 34600",
+  },
 ];
 
 export const INQUIRY_TOPICS = [
