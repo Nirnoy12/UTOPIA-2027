@@ -491,11 +491,12 @@ export const TEAM_DATA: TeamMember[] = [
     "name": "Megha Bhattacharjee",
     "role": "Overall Organizer",
     "group": "Lead",
-    "department": "UTOPIA 2K27",
-    "image": "",
+    "department": "4th Year · CSE",
+    "image": "/images/team/megha-bhattacharjee.webp",
     "email": "studmb5@gmail.com",
     "phone": "+91 74391 34600",
-    "id": "tm-5"
+    "id": "tm-5",
+    "instagram": "https://www.instagram.com/silencio_txt?gwpx=a20zMXZ6NTk1cTl1"
   },
   {
     "id": "tm-6",
@@ -1179,6 +1180,17 @@ export const TEAM_DATA: TeamMember[] = [
   },
   {
     "id": "tm-74",
+    "name": "Megha Bhattacharjee",
+    "role": "Volunteer",
+    "group": "Volunteers",
+    "department": "4th Year · CSE",
+    "image": "/images/team/megha-bhattacharjee.webp",
+    "email": "studmb5@gmail.com",
+    "phone": "+91 74391 34600",
+    "instagram": "https://www.instagram.com/silencio_txt?gwpx=a20zMXZ6NTk1cTl1"
+  },
+  {
+    "id": "tm-75",
     "name": "Pabitra Jana",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1188,7 +1200,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/yaa.itz_sjplyr?lqvp=MjR0ZnR1ZWlrN2Mw"
   },
   {
-    "id": "tm-75",
+    "id": "tm-76",
     "name": "Pritam Khanra",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1197,7 +1209,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/preetkhanra2005?dmpr=eHp0MmdkMXgyMGJi"
   },
   {
-    "id": "tm-76",
+    "id": "tm-77",
     "name": "Prithwijit Pal",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1206,7 +1218,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/jeet__prithvi?utm_source=qr&bqrl=cWs2NWFuODJzbmU0"
   },
   {
-    "id": "tm-77",
+    "id": "tm-78",
     "name": "Priyashree Purakayet",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1215,7 +1227,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/___pistachio_06?avpt=MWU1a3EzemRrbWdodg=="
   },
   {
-    "id": "tm-78",
+    "id": "tm-79",
     "name": "Rai Dalui",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1225,7 +1237,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/rai_648?hvrq=NjkxaXpwNmg4cm5m"
   },
   {
-    "id": "tm-79",
+    "id": "tm-80",
     "name": "Ritambhar Roy",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1234,7 +1246,7 @@ export const TEAM_DATA: TeamMember[] = [
     "linkedin": "https://www.linkedin.com/in/ritambhar-roy-engg"
   },
   {
-    "id": "tm-80",
+    "id": "tm-81",
     "name": "Rohit Patra",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1244,7 +1256,7 @@ export const TEAM_DATA: TeamMember[] = [
     "facebook": "https://www.facebook.com/share/1CeA9KeRSX/"
   },
   {
-    "id": "tm-81",
+    "id": "tm-82",
     "name": "Rongit Paul",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1254,7 +1266,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/irongitpaul/"
   },
   {
-    "id": "tm-82",
+    "id": "tm-83",
     "name": "Ronit Chakraborty",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1264,7 +1276,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/ronitchakraborty4?dmpr=ZW1ucDgydnl4MDZ2"
   },
   {
-    "id": "tm-83",
+    "id": "tm-84",
     "name": "Sayantani Ghosal",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1273,7 +1285,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/l_amour_de_ma.vie?fqnt=bGFvbGNpeDNwcXZm"
   },
   {
-    "id": "tm-84",
+    "id": "tm-85",
     "name": "Sharanya Ghosh",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1283,7 +1295,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/shaaranyaa_?fqnt=d2duMzQ2cTVsYWI4"
   },
   {
-    "id": "tm-85",
+    "id": "tm-86",
     "name": "Shilpa Sanki",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1292,7 +1304,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/shilpa.sanki_05?lqvp=cGloaTFqZmprd2Yz"
   },
   {
-    "id": "tm-86",
+    "id": "tm-87",
     "name": "Sijha Das",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1301,7 +1313,7 @@ export const TEAM_DATA: TeamMember[] = [
     "facebook": "https://www.facebook.com/share/1FdwUdzsgA/"
   },
   {
-    "id": "tm-87",
+    "id": "tm-88",
     "name": "Snehamoy Dinda",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1310,7 +1322,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/snehamoy_005?hvrq=MWdqdjJlb2s4cDBtaA=="
   },
   {
-    "id": "tm-88",
+    "id": "tm-89",
     "name": "Srestha Ghosh",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1319,7 +1331,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/sreg1047"
   },
   {
-    "id": "tm-89",
+    "id": "tm-90",
     "name": "Swapnaneel Chakrabarty",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1328,7 +1340,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/rick.x_.x?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw=="
   },
   {
-    "id": "tm-90",
+    "id": "tm-91",
     "name": "Swarnavo Maji",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1338,7 +1350,7 @@ export const TEAM_DATA: TeamMember[] = [
     "facebook": "https://www.facebook.com/share/1MZW8aq4Lu/"
   },
   {
-    "id": "tm-91",
+    "id": "tm-92",
     "name": "Trisa Deshmukh",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1347,7 +1359,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/trisadeshmukh?hvrq=Y3FhZGF2YWhmajBy"
   },
   {
-    "id": "tm-92",
+    "id": "tm-93",
     "name": "Viraj Gupta",
     "role": "Volunteer",
     "group": "Volunteers",
@@ -1356,7 +1368,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/guptaviraj93?fqnt=MXFtZ3Bwend0OWxlZA=="
   },
   {
-    "id": "tm-93",
+    "id": "tm-94",
     "name": "Shreyanshu Mishra",
     "role": "Media Team",
     "group": "Media Team",
@@ -1367,7 +1379,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/lakshya_cinematics?hvrq=OG4xbDR5OWNldDVs"
   },
   {
-    "id": "tm-94",
+    "id": "tm-95",
     "name": "Anish Das",
     "role": "Media Team",
     "group": "Media Team",
@@ -1379,7 +1391,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/bulletproof.anish?bqrl=MW45cDh3b3ZpdXUwNg=="
   },
   {
-    "id": "tm-95",
+    "id": "tm-96",
     "name": "Anirban Naskar",
     "role": "Media Team",
     "group": "Media Team",
@@ -1388,7 +1400,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/darr.ick3352?jplx=MzBxMzdldGZ5cGgy"
   },
   {
-    "id": "tm-96",
+    "id": "tm-97",
     "name": "Trisa Deshmukh",
     "role": "Media Team",
     "group": "Media Team",
@@ -1397,7 +1409,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/trisadeshmukh?hvrq=Y3FhZGF2YWhmajBy"
   },
   {
-    "id": "tm-97",
+    "id": "tm-98",
     "name": "Jeebak Dho",
     "role": "Media Team",
     "group": "Media Team",
@@ -1407,7 +1419,7 @@ export const TEAM_DATA: TeamMember[] = [
     "facebook": "https://www.facebook.com/share/1JdUWSeFkg/"
   },
   {
-    "id": "tm-98",
+    "id": "tm-99",
     "name": "Snehamoy Dinda",
     "role": "Media Team",
     "group": "Media Team",
@@ -1416,7 +1428,7 @@ export const TEAM_DATA: TeamMember[] = [
     "instagram": "https://www.instagram.com/snehamoy_005?hvrq=MWdqdjJlb2s4cDBtaA=="
   },
   {
-    "id": "tm-99",
+    "id": "tm-100",
     "name": "Ritambhar Roy",
     "role": "Media Team",
     "group": "Media Team",
@@ -1425,7 +1437,7 @@ export const TEAM_DATA: TeamMember[] = [
     "linkedin": "https://www.linkedin.com/in/ritambhar-roy-engg"
   },
   {
-    "id": "tm-100",
+    "id": "tm-101",
     "name": "Aarushi Gupta",
     "role": "Media Team",
     "group": "Media Team",
