@@ -798,13 +798,13 @@ export function AboutExperience() {
       <div
         ref={introSectionRef}
         className={cn(
-          "relative bg-[#0B0B0C]",
+          "relative bg-bg",
           noMotion ? "h-auto" : "h-[155svh]"
         )}
       >
         <section
           className={cn(
-            "w-full overflow-hidden bg-[#0B0B0C]",
+            "w-full overflow-hidden bg-bg",
             noMotion ? "relative min-h-[58svh]" : "sticky top-0 h-[100svh]"
           )}
         >
