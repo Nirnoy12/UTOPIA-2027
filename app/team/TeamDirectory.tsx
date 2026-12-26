@@ -248,7 +248,7 @@ export function TeamDirectory() {
               fill
               quality={78}
               sizes="(max-width: 640px) 88vw, 380px"
-              className="object-cover object-top"
+              className="object-cover object-[50%_12%]"
             />
           ) : (
             <div

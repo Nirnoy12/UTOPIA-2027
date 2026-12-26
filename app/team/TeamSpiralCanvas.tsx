@@ -118,10 +118,10 @@ const CARD_BASE_W = 440;
 const CARD_BASE_H = 570;
 const CARD_CANVAS_W = 880;
 const CARD_CANVAS_H = 1140;
-const PORTRAIT_SX = 20;
-const PORTRAIT_SY = 48;
-const PORTRAIT_SW = CARD_BASE_W - 40;
-const PORTRAIT_SH = 368;
+const PORTRAIT_SX = 18;
+const PORTRAIT_SY = 44;
+const PORTRAIT_SW = CARD_BASE_W - 36;
+const PORTRAIT_SH = 386;
 const PORTRAIT_RADIUS = 14;
 
 function resolveSpiralPortraitUrl(src: string): string {
@@ -144,8 +144,9 @@ function drawCoverPortrait(
   const dw = iw * scale;
   const dh = ih * scale;
   const dx = PORTRAIT_SX + (PORTRAIT_SW - dw) * 0.5;
-  // Bias crop toward top (~12% slack) so faces/heads stay centered in portrait frames
-  const dy = PORTRAIT_SY + (PORTRAIT_SH - dh) * 0.12;
+  // Tighter top bias on tall portraits so heads/hair are never clipped
+  const yBias = ih / iw > 1.35 ? 0.05 : 0.14;
+  const dy = PORTRAIT_SY + (PORTRAIT_SH - dh) * yBias;
 
   ctx.save();
   ctx.scale(CARD_CANVAS_W / CARD_BASE_W, CARD_CANVAS_H / CARD_BASE_H);
@@ -246,20 +247,20 @@ function buildMemberCardTexture(
     // Student Name
     ctx.fillStyle = fg;
     ctx.font = "700 25px system-ui, -apple-system, sans-serif";
-    ctx.fillText(member.name, 22, 454, CARD_BASE_W - 44);
+    ctx.fillText(member.name, 22, 462, CARD_BASE_W - 44);
 
     // Role & Department
     ctx.fillStyle = muted;
     ctx.font = "500 14px system-ui, -apple-system, sans-serif";
     const roleLine = member.department ? `${member.role} · ${member.department}` : member.role;
-    ctx.fillText(roleLine, 22, 480, CARD_BASE_W - 44);
+    ctx.fillText(roleLine, 22, 486, CARD_BASE_W - 44);
 
     // Rule divider
     ctx.strokeStyle = borderCol;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(22, 498);
-    ctx.lineTo(CARD_BASE_W - 22, 498);
+    ctx.moveTo(22, 502);
+    ctx.lineTo(CARD_BASE_W - 22, 502);
     ctx.stroke();
 
     // Interactive Bottom Chips: LinkedIn, GitHub, Instagram, Facebook & WhatsApp
@@ -290,14 +291,14 @@ function buildMemberCardTexture(
     ].filter((v): v is string => Boolean(v));
 
     socialBadges.slice(0, 4).forEach((iconPath, bIdx) => {
-      drawIconBadge(22 + bIdx * 48, 512, iconPath);
+      drawIconBadge(22 + bIdx * 48, 514, iconPath);
     });
 
     // Right Fullscreen hint
     ctx.fillStyle = palette.accent;
     ctx.textAlign = "right";
     ctx.font = "700 13px ui-monospace, SFMono-Regular, monospace";
-    ctx.fillText("VIEW FULL ↗", CARD_BASE_W - 22, 536);
+    ctx.fillText("VIEW FULL ↗", CARD_BASE_W - 22, 538);
     ctx.textAlign = "left";
     ctx.restore();
   }
