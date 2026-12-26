@@ -248,7 +248,7 @@ export function TeamDirectory() {
               fill
               quality={78}
               sizes="(max-width: 640px) 88vw, 380px"
-              className="object-cover object-[50%_12%]"
+              className="object-contain"
             />
           ) : (
             <div
@@ -451,8 +451,8 @@ export function TeamDirectory() {
                   className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#18110f]"
                   style={{ fontSize: "clamp(3rem, 6.2vw, 5.6rem)" }}
                 >
-                  {TEAM_DATA.length} Minds.
-                  <span className="block text-[#d9381e]">One Program.</span>
+                  100 Minds.
+                  <span className="block text-[#d9381e]">One Event.</span>
                 </h1>
                 <p
                   className="text-right font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[#18110f]"

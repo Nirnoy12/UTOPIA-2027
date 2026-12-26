@@ -140,14 +140,6 @@ function drawCoverPortrait(
   const ih = img.naturalHeight || img.height;
   if (!iw || !ih) return;
 
-  const scale = Math.max(PORTRAIT_SW / iw, PORTRAIT_SH / ih);
-  const dw = iw * scale;
-  const dh = ih * scale;
-  const dx = PORTRAIT_SX + (PORTRAIT_SW - dw) * 0.5;
-  // Tighter top bias on tall portraits so heads/hair are never clipped
-  const yBias = ih / iw > 1.35 ? 0.05 : 0.14;
-  const dy = PORTRAIT_SY + (PORTRAIT_SH - dh) * yBias;
-
   ctx.save();
   ctx.scale(CARD_CANVAS_W / CARD_BASE_W, CARD_CANVAS_H / CARD_BASE_H);
   ctx.imageSmoothingEnabled = true;
@@ -155,7 +147,26 @@ function drawCoverPortrait(
   ctx.beginPath();
   ctx.roundRect(PORTRAIT_SX, PORTRAIT_SY, PORTRAIT_SW, PORTRAIT_SH, PORTRAIT_RADIUS);
   ctx.clip();
+
+  // Soft blurred cover backdrop so side/top letterbox margins blend naturally
+  const coverScale = Math.max(PORTRAIT_SW / iw, PORTRAIT_SH / ih);
+  const cw = iw * coverScale;
+  const ch = ih * coverScale;
+  const cx = PORTRAIT_SX + (PORTRAIT_SW - cw) * 0.5;
+  const cy = PORTRAIT_SY + (PORTRAIT_SH - ch) * 0.5;
+  ctx.save();
+  ctx.filter = "blur(16px) brightness(0.68)";
+  ctx.drawImage(img, cx - 12, cy - 12, cw + 24, ch + 24);
+  ctx.restore();
+
+  // Crisp full uncropped portrait centered at its exact natural aspect ratio
+  const containScale = Math.min(PORTRAIT_SW / iw, PORTRAIT_SH / ih);
+  const dw = iw * containScale;
+  const dh = ih * containScale;
+  const dx = PORTRAIT_SX + (PORTRAIT_SW - dw) * 0.5;
+  const dy = PORTRAIT_SY + (PORTRAIT_SH - dh) * 0.5;
   ctx.drawImage(img, dx, dy, dw, dh);
+
   ctx.strokeStyle = "rgba(24, 17, 15, 0.14)";
   ctx.lineWidth = 1.5;
   ctx.strokeRect(PORTRAIT_SX, PORTRAIT_SY, PORTRAIT_SW, PORTRAIT_SH);
