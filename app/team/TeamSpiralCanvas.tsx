@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { TeamMember } from "@/data/site";
+import { TeamGroup, TeamMember } from "@/data/site";
 import { canCreateWebGLContext, markWebGLUnavailable } from "@/lib/motion";
 
 interface TeamSpiralCanvasProps {
@@ -33,6 +33,86 @@ const GITHUB_PATH =
 
 const INSTAGRAM_PATH =
   "M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z";
+const FACEBOOK_PATH =
+  "M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z";
+const WHATSAPP_PATH =
+  "M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m5.81 14.08c-.24.69-1.42 1.32-1.97 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.22-1.62-1.22-3.1 0-1.47.77-2.2 1.05-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.75.83 2.05.98.3.15.5.23.57.35.08.13.08.73-.17 1.42z";
+
+interface SpiralCardPalette {
+  bg: string;
+  fg: string;
+  muted: string;
+  slotBg: string;
+  borderCol: string;
+  frameStroke: string;
+  accent: string;
+  ring: string;
+  badgeBg: string;
+  backHex: number;
+}
+
+const SPIRAL_CARD_PALETTES: Record<TeamGroup, SpiralCardPalette> = {
+  Lead: {
+    bg: "#18110f",
+    fg: "#FAF1E8",
+    muted: "rgba(250, 241, 232, 0.74)",
+    slotBg: "#241b19",
+    borderCol: "rgba(245, 184, 65, 0.3)",
+    frameStroke: "rgba(245, 184, 65, 0.35)",
+    accent: "#f5b841",
+    ring: "rgba(245, 184, 65, 0.42)",
+    badgeBg: "rgba(252,246,234,0.14)",
+    backHex: 0x18110f,
+  },
+  Website: {
+    bg: "#fcf6ea",
+    fg: "#18110f",
+    muted: "rgba(24, 17, 15, 0.65)",
+    slotBg: "#ede3d2",
+    borderCol: "rgba(24, 17, 15, 0.16)",
+    frameStroke: "rgba(24, 17, 15, 0.28)",
+    accent: "#d9381e",
+    ring: "rgba(217, 56, 30, 0.32)",
+    badgeBg: "rgba(24,17,15,0.08)",
+    backHex: 0xede3d2,
+  },
+  Organizers: {
+    bg: "#261814",
+    fg: "#FAF1E8",
+    muted: "rgba(250, 241, 232, 0.72)",
+    slotBg: "#33211b",
+    borderCol: "rgba(245, 184, 65, 0.28)",
+    frameStroke: "rgba(245, 184, 65, 0.45)",
+    accent: "#f5b841",
+    ring: "rgba(245, 184, 65, 0.38)",
+    badgeBg: "rgba(245,184,65,0.16)",
+    backHex: 0x261814,
+  },
+  Volunteers: {
+    bg: "#f4ece0",
+    fg: "#102626",
+    muted: "rgba(16, 38, 38, 0.68)",
+    slotBg: "#e3dacb",
+    borderCol: "rgba(15, 92, 92, 0.22)",
+    frameStroke: "rgba(15, 92, 92, 0.42)",
+    accent: "#0f5c5c",
+    ring: "rgba(15, 92, 92, 0.34)",
+    badgeBg: "rgba(15,92,92,0.1)",
+    backHex: 0xdce7e2,
+  },
+  "Media Team": {
+    bg: "#171221",
+    fg: "#FAF1E8",
+    muted: "rgba(250, 241, 232, 0.72)",
+    slotBg: "#231b32",
+    borderCol: "rgba(225, 48, 108, 0.3)",
+    frameStroke: "rgba(225, 48, 108, 0.5)",
+    accent: "#ff7a59",
+    ring: "rgba(255, 122, 89, 0.4)",
+    badgeBg: "rgba(225,48,108,0.16)",
+    backHex: 0x171221,
+  },
+};
 
 const CARD_BASE_W = 440;
 const CARD_BASE_H = 570;
@@ -97,17 +177,13 @@ function buildMemberCardTexture(
   if (ctx) {
     ctx.save();
     ctx.scale(CARD_CANVAS_W / CARD_BASE_W, CARD_CANVAS_H / CARD_BASE_H);
-    const isInkVariant = member.group === "Lead" || idx % 4 === 1;
+    const palette = SPIRAL_CARD_PALETTES[member.group];
 
-    const bg = isInkVariant ? "#181312" : "#fffdf8";
-    const fg = isInkVariant ? "#FAF1E8" : "#18110f";
-    const muted = isInkVariant
-      ? "rgba(250, 241, 232, 0.72)"
-      : "rgba(24, 17, 15, 0.62)";
-    const slotBg = isInkVariant ? "#241b19" : "#ede6db";
-    const borderCol = isInkVariant
-      ? "rgba(245, 184, 65, 0.28)"
-      : "rgba(24, 17, 15, 0.16)";
+    const bg = palette.bg;
+    const fg = palette.fg;
+    const muted = palette.muted;
+    const slotBg = palette.slotBg;
+    const borderCol = palette.borderCol;
 
     ctx.clearRect(0, 0, CARD_BASE_W, CARD_BASE_H);
 
@@ -117,14 +193,14 @@ function buildMemberCardTexture(
     ctx.roundRect(2, 2, CARD_BASE_W - 4, CARD_BASE_H - 4, 24);
     ctx.fill();
 
-    ctx.strokeStyle = isInkVariant ? "rgba(250, 241, 232, 0.16)" : "rgba(24, 17, 15, 0.22)";
+    ctx.strokeStyle = palette.frameStroke;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.roundRect(3, 3, CARD_BASE_W - 6, CARD_BASE_H - 6, 23);
     ctx.stroke();
 
     // Header tag + subtle group accent dot
-    ctx.fillStyle = "#d9381e";
+    ctx.fillStyle = palette.accent;
     ctx.beginPath();
     ctx.arc(27, 29, 3.5, 0, Math.PI * 2);
     ctx.fill();
@@ -151,9 +227,7 @@ function buildMemberCardTexture(
       .join("")
       .toUpperCase();
 
-    ctx.strokeStyle = isInkVariant
-      ? "rgba(245, 184, 65, 0.38)"
-      : "rgba(217, 56, 30, 0.28)";
+    ctx.strokeStyle = palette.ring;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(cx, cy - 12, 52, 0, Math.PI * 2);
@@ -188,11 +262,9 @@ function buildMemberCardTexture(
     ctx.lineTo(CARD_BASE_W - 22, 498);
     ctx.stroke();
 
-    // Interactive Bottom Chips: LinkedIn, GitHub & Instagram
+    // Interactive Bottom Chips: LinkedIn, GitHub, Instagram, Facebook & WhatsApp
     const drawIconBadge = (x: number, y: number, svgPath: string) => {
-      ctx.fillStyle = isInkVariant
-        ? "rgba(252,246,234,0.14)"
-        : "rgba(24,17,15,0.08)";
+      ctx.fillStyle = palette.badgeBg;
       ctx.beginPath();
       ctx.arc(x + 19, y + 19, 19, 0, Math.PI * 2);
       ctx.fill();
@@ -213,14 +285,16 @@ function buildMemberCardTexture(
       member.linkedin ? LINKEDIN_PATH : null,
       member.github ? GITHUB_PATH : null,
       member.instagram ? INSTAGRAM_PATH : null,
+      member.facebook ? FACEBOOK_PATH : null,
+      member.whatsapp ? WHATSAPP_PATH : null,
     ].filter((v): v is string => Boolean(v));
 
-    socialBadges.slice(0, 3).forEach((iconPath, bIdx) => {
+    socialBadges.slice(0, 4).forEach((iconPath, bIdx) => {
       drawIconBadge(22 + bIdx * 48, 512, iconPath);
     });
 
     // Right Fullscreen hint
-    ctx.fillStyle = isInkVariant ? "#f5b841" : "#d9381e";
+    ctx.fillStyle = palette.accent;
     ctx.textAlign = "right";
     ctx.font = "700 13px ui-monospace, SFMono-Regular, monospace";
     ctx.fillText("VIEW FULL ↗", CARD_BASE_W - 22, 536);
@@ -474,9 +548,8 @@ export function TeamSpiralCanvas({
       mesh.userData = { memberIndex: idx };
       cardHolder.add(mesh);
 
-      const isInkCard = member.group === "Lead" || idx % 4 === 1;
       const backMat = new THREE.MeshBasicMaterial({
-        color: isInkCard ? 0x181312 : 0xebe4d8,
+        color: SPIRAL_CARD_PALETTES[member.group].backHex,
         side: THREE.FrontSide,
       });
       const backMesh = new THREE.Mesh(backGeom, backMat);

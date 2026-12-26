@@ -8,11 +8,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
+  Facebook,
   Github,
   Instagram,
   Linkedin,
   Mail,
   Maximize2,
+  MessageCircle,
   Phone,
   X,
 } from "lucide-react";
@@ -34,8 +36,78 @@ const GROUP_DESCRIPTIONS: Record<TeamGroup, string> = {
   Lead: "Overall fest organizers guiding UTOPIA 2K27 across every stage and committee.",
   Website: "Design, engineering, and interactive web experience behind UTOPIA 2K27.",
   Organizers: "Stage, event, hospitality, and operations organizers managing the fest.",
-  "Media Team": "Photography, cinematography, reels, and visual coverage across UTOPIA 2K27.",
   Volunteers: "On-ground student volunteers powering logistics, check-ins, and event execution.",
+  "Media Team": "Photography, cinematography, reels, and visual coverage across UTOPIA 2K27.",
+};
+
+interface CardTheme {
+  card: string;
+  frameBg: string;
+  fallbackBg: string;
+  initialsRing: string;
+  tag: string;
+  subtext: string;
+  divider: string;
+  iconBtn: string;
+  hint: string;
+}
+
+const GROUP_CARD_THEMES: Record<TeamGroup, CardTheme> = {
+  Lead: {
+    card: "border-[#18110f] bg-[#18110f] text-[#fcf6ea] shadow-[6px_6px_0_#d9381e]",
+    frameBg: "bg-[#241a17]",
+    fallbackBg: "from-[#2c1914] via-[#1b1210] to-[#110b0a]",
+    initialsRing: "border-[#f5b841]/55 bg-[#d9381e]/20 text-[#fcf6ea]",
+    tag: "text-[#f5b841]",
+    subtext: "text-[#fcf6ea]/75",
+    divider: "border-[#fcf6ea]/15",
+    iconBtn: "border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]",
+    hint: "text-[#f5b841]",
+  },
+  Website: {
+    card: "border-[#18110f] bg-[#fcf6ea] text-[#18110f] shadow-[6px_6px_0_#18110f]",
+    frameBg: "bg-[#ede3d2]",
+    fallbackBg: "from-[#f3eadc] via-[#e7dac5] to-[#dccab0]",
+    initialsRing: "border-[#d9381e]/45 bg-[#d9381e]/10 text-[#18110f]",
+    tag: "text-[#d9381e]",
+    subtext: "text-[#18110f]/70",
+    divider: "border-[#18110f]/15",
+    iconBtn: "border-[#18110f]/25 bg-[#fffdf8] text-[#18110f] hover:border-[#d9381e] hover:text-[#d9381e]",
+    hint: "text-[#d9381e]",
+  },
+  Organizers: {
+    card: "border-[#f5b841]/70 bg-[#261814] text-[#fcf6ea] shadow-[6px_6px_0_#f5b841]",
+    frameBg: "bg-[#33211b]",
+    fallbackBg: "from-[#3a231b] via-[#261814] to-[#190f0c]",
+    initialsRing: "border-[#f5b841]/50 bg-[#f5b841]/15 text-[#fcf6ea]",
+    tag: "text-[#f5b841]",
+    subtext: "text-[#fcf6ea]/75",
+    divider: "border-[#f5b841]/20",
+    iconBtn: "border-[#f5b841]/30 bg-[#1a100d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]",
+    hint: "text-[#f5b841]",
+  },
+  Volunteers: {
+    card: "border-[#0f5c5c] bg-[#f4ece0] text-[#102626] shadow-[6px_6px_0_#0f5c5c]",
+    frameBg: "bg-[#e3dacb]",
+    fallbackBg: "from-[#eaf1ee] via-[#dce7e2] to-[#cddcd6]",
+    initialsRing: "border-[#0f5c5c]/45 bg-[#0f5c5c]/10 text-[#102626]",
+    tag: "text-[#0f5c5c]",
+    subtext: "text-[#102626]/75",
+    divider: "border-[#0f5c5c]/20",
+    iconBtn: "border-[#0f5c5c]/30 bg-[#fffcf7] text-[#102626] hover:border-[#0f5c5c] hover:text-[#0f5c5c]",
+    hint: "text-[#0f5c5c]",
+  },
+  "Media Team": {
+    card: "border-[#e1306c]/70 bg-[#171221] text-[#fcf6ea] shadow-[6px_6px_0_#e1306c]",
+    frameBg: "bg-[#231b32]",
+    fallbackBg: "from-[#2a1d3d] via-[#171221] to-[#0f0b17]",
+    initialsRing: "border-[#ff7a59]/55 bg-[#e1306c]/20 text-[#fcf6ea]",
+    tag: "text-[#ff7a59]",
+    subtext: "text-[#fcf6ea]/75",
+    divider: "border-[#fcf6ea]/15",
+    iconBtn: "border-[#fcf6ea]/25 bg-[#110d19] text-[#fcf6ea] hover:border-[#ff7a59] hover:text-[#ff7a59]",
+    hint: "text-[#ff7a59]",
+  },
 };
 
 export function TeamDirectory() {
@@ -61,8 +133,8 @@ export function TeamDirectory() {
       Lead: 0,
       Website: 0,
       Organizers: 0,
-      "Media Team": 0,
       Volunteers: 0,
+      "Media Team": 0,
     };
     for (const m of TEAM_DATA) {
       counts[m.group] = (counts[m.group] ?? 0) + 1;
@@ -140,125 +212,182 @@ export function TeamDirectory() {
   const useDesktopSpiral =
     isDesktopPointer && enableWebGL && !prefersReducedMotion && !webglFailed && desktopMode === "spiral";
 
-  const renderMemberCard = (member: TeamMember) => (
-    <article
-      key={member.id}
-      onClick={() => setFullscreenMember(member)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          setFullscreenMember(member);
-        }
-      }}
-      tabIndex={0}
-      role="button"
-      aria-label={`Open ${member.name} card fullscreen`}
-      className="flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border-2 border-[#18110f] bg-[#1b1514] p-4 text-[#fcf6ea] shadow-[6px_6px_0_#d9381e] transition-transform hover:-translate-y-0.5"
-    >
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#221a18]">
-        {member.image ? (
-          <Image
-            src={member.image}
-            alt={member.name}
-            fill
-            quality={78}
-            sizes="(max-width: 640px) 88vw, 380px"
-            className="object-cover object-top"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#2a1f1b] via-[#1c1412] to-[#120d0c] p-4 text-center">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[#f5b841]/45 bg-[#d9381e]/15 font-display text-2xl font-extrabold tracking-tight text-[#fcf6ea]">
-              {member.name
-                .split(/\s+/)
-                .filter(Boolean)
-                .slice(0, 2)
-                .map((p) => p[0])
-                .join("")
-                .toUpperCase()}
-            </div>
-            <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#f5b841]/85">
-              {member.group}
-            </span>
-          </div>
+  const renderMemberCard = (member: TeamMember) => {
+    const theme = GROUP_CARD_THEMES[member.group];
+    return (
+      <article
+        key={member.id}
+        onClick={() => setFullscreenMember(member)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setFullscreenMember(member);
+          }
+        }}
+        tabIndex={0}
+        role="button"
+        aria-label={`Open ${member.name} card fullscreen`}
+        className={cn(
+          "flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border-2 p-4 transition-transform hover:-translate-y-0.5",
+          theme.card
         )}
-        <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#18110f]/85 text-[#fcf6ea]">
-          <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
-      </div>
-
-      <div className="mt-4">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#f5b841]">
-          {member.group}
-          {member.department ? ` · ${member.department}` : ""}
-        </span>
-        <h3 className="mt-0.5 font-display text-xl font-bold text-[#fcf6ea]">
-          {member.name}
-        </h3>
-        <p className="mt-0.5 text-xs font-medium text-[#fcf6ea]/75">{member.role}</p>
-      </div>
-
-      <div className="mt-4 flex items-center justify-between border-t border-[#fcf6ea]/15 pt-3">
-        <div className="flex flex-wrap items-center gap-2">
-          {member.phone && (
-            <a
-              href={`tel:${member.phone.replace(/\s+/g, "")}`}
-              onClick={(e) => e.stopPropagation()}
-              aria-label={`Call ${member.name}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]"
+      >
+        <div className={cn("relative aspect-[4/5] w-full overflow-hidden rounded-2xl", theme.frameBg)}>
+          {member.image ? (
+            <Image
+              src={member.image}
+              alt={member.name}
+              fill
+              quality={78}
+              sizes="(max-width: 640px) 88vw, 380px"
+              className="object-cover object-top"
+            />
+          ) : (
+            <div
+              className={cn(
+                "flex h-full w-full flex-col items-center justify-center bg-gradient-to-br p-4 text-center",
+                theme.fallbackBg
+              )}
             >
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+              <div
+                className={cn(
+                  "flex h-20 w-20 items-center justify-center rounded-full border font-display text-2xl font-extrabold tracking-tight",
+                  theme.initialsRing
+                )}
+              >
+                {member.name
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .map((p) => p[0])
+                  .join("")
+                  .toUpperCase()}
+              </div>
+              <span className={cn("mt-3 font-mono text-[10px] uppercase tracking-[0.2em]", theme.tag)}>
+                {member.group}
+              </span>
+            </div>
           )}
-          {member.email && (
-            <a
-              href={`mailto:${member.email}`}
-              onClick={(e) => e.stopPropagation()}
-              aria-label={`Email ${member.name}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]"
-            >
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          )}
-          {member.linkedin && (
-            <a
-              href={member.linkedin}
-              {...EXTERNAL_LINK_PROPS}
-              onClick={(e) => e.stopPropagation()}
-              aria-label={`${member.name} LinkedIn`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]"
-            >
-              <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          )}
-          {member.github && (
-            <a
-              href={member.github}
-              {...EXTERNAL_LINK_PROPS}
-              onClick={(e) => e.stopPropagation()}
-              aria-label={`${member.name} GitHub`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]"
-            >
-              <Github className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          )}
-          {member.instagram && (
-            <a
-              href={member.instagram}
-              {...EXTERNAL_LINK_PROPS}
-              onClick={(e) => e.stopPropagation()}
-              aria-label={`${member.name} Instagram`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#fcf6ea]/25 bg-[#120e0d] text-[#fcf6ea] hover:border-[#f5b841] hover:text-[#f5b841]"
-            >
-              <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          )}
+          <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#18110f]/85 text-[#fcf6ea]">
+            <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
         </div>
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#f5b841]">
-          Fullscreen ↗
-        </span>
-      </div>
-    </article>
-  );
+
+        <div className="mt-4">
+          <span className={cn("font-mono text-[10px] uppercase tracking-[0.16em]", theme.tag)}>
+            {member.group}
+            {member.department ? ` · ${member.department}` : ""}
+          </span>
+          <h3 className="mt-0.5 font-display text-xl font-bold">{member.name}</h3>
+          <p className={cn("mt-0.5 text-xs font-medium", theme.subtext)}>{member.role}</p>
+        </div>
+
+        <div className={cn("mt-4 flex items-center justify-between border-t pt-3", theme.divider)}>
+          <div className="flex flex-wrap items-center gap-2">
+            {member.phone && (
+              <a
+                href={`tel:${member.phone.replace(/\s+/g, "")}`}
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`Call ${member.name}`}
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors",
+                  theme.iconBtn
+                )}
+              >
+                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {member.email && (
+              <a
+                href={`mailto:${member.email}`}
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`Email ${member.name}`}
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors",
+                  theme.iconBtn
+                )}
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {member.linkedin && (
+              <a
+                href={member.linkedin}
+                {...EXTERNAL_LINK_PROPS}
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${member.name} LinkedIn`}
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors",
+                  theme.iconBtn
+                )}
+              >
+                <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {member.github && (
+              <a
+                href={member.github}
+                {...EXTERNAL_LINK_PROPS}
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${member.name} GitHub`}
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors",
+                  theme.iconBtn
+                )}
+              >
+                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {member.instagram && (
+              <a
+                href={member.instagram}
+                {...EXTERNAL_LINK_PROPS}
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${member.name} Instagram`}
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors",
+                  theme.iconBtn
+                )}
+              >
+                <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {member.facebook && (
+              <a
+                href={member.facebook}
+                {...EXTERNAL_LINK_PROPS}
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${member.name} Facebook`}
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors",
+                  theme.iconBtn
+                )}
+              >
+                <Facebook className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {member.whatsapp && (
+              <a
+                href={member.whatsapp}
+                {...EXTERNAL_LINK_PROPS}
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${member.name} WhatsApp`}
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors",
+                  theme.iconBtn
+                )}
+              >
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+          <span className={cn("font-mono text-[10px] font-semibold uppercase tracking-wider", theme.hint)}>
+            Fullscreen ↗
+          </span>
+        </div>
+      </article>
+    );
+  };
 
   return (
     <div className="overflow-x-clip bg-bg text-ink">
@@ -327,7 +456,7 @@ export function TeamDirectory() {
               </div>
 
               <p className="max-w-sm text-sm leading-relaxed text-[#18110f]/75">
-                Lead organizers, website builders, event organizers, media crew, and student volunteers powering UTOPIA 2K27. Scroll gently to spiral, straighten, and inspect any pass fullscreen.
+                Lead organizers, website builders, event organizers, student volunteers, and media crew powering UTOPIA 2K27. Scroll gently to spiral, straighten, and inspect any pass fullscreen.
               </p>
             </div>
 
@@ -349,7 +478,7 @@ export function TeamDirectory() {
               </h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[#18110f]/75">
                 {activeGroup === "All"
-                  ? "Lead organizers, Website team, Organizers, Media Team, and Volunteers behind UTOPIA 2K27 at MCKV Institute of Engineering."
+                  ? "Lead organizers, Website team, Organizers, Volunteers, and Media Team behind UTOPIA 2K27 at MCKV Institute of Engineering."
                   : GROUP_DESCRIPTIONS[activeGroup]}
               </p>
             </div>
@@ -423,7 +552,7 @@ export function TeamDirectory() {
               Our Team
             </h1>
             <p className="mx-auto mt-2 max-w-2xl text-sm text-[#18110f]/75 sm:mx-0">
-              Lead organizers, Website team, Event Organizers, Media Team, and Volunteers of UTOPIA 2K27 at MCKV Institute of Engineering.
+              Lead organizers, Website team, Event Organizers, Volunteers, and Media Team of UTOPIA 2K27 at MCKV Institute of Engineering.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
@@ -619,6 +748,26 @@ export function TeamDirectory() {
                           >
                             <Instagram className="h-4 w-4" aria-hidden="true" />
                             Instagram
+                          </a>
+                        )}
+                        {fullscreenMember.facebook && (
+                          <a
+                            href={fullscreenMember.facebook}
+                            {...EXTERNAL_LINK_PROPS}
+                            className="inline-flex items-center gap-2 rounded-full bg-[#1877f2] px-5 py-2.5 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
+                          >
+                            <Facebook className="h-4 w-4" aria-hidden="true" />
+                            Facebook
+                          </a>
+                        )}
+                        {fullscreenMember.whatsapp && (
+                          <a
+                            href={fullscreenMember.whatsapp}
+                            {...EXTERNAL_LINK_PROPS}
+                            className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-2.5 text-xs font-semibold text-[#0b1f13] transition-transform hover:-translate-y-0.5"
+                          >
+                            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                            WhatsApp
                           </a>
                         )}
                       </div>
