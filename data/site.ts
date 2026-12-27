@@ -445,7 +445,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-1",
     "name": "Argha Kamal Saha",
-    "role": "Overall Organizer",
+    "role": "Lead Organizer",
     "group": "Lead",
     "department": "4th Year · CSE",
     "image": "/images/team/argha-kamal-saha-v2.webp",
@@ -456,7 +456,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-2",
     "name": "Avinandan Chakraborty",
-    "role": "Overall Organizer",
+    "role": "Lead Organizer",
     "group": "Lead",
     "department": "4th Year · IT",
     "image": "/images/team/avinandan-chakraborty.webp",
@@ -468,7 +468,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-3",
     "name": "Mr. Ratul Khan",
-    "role": "Overall Organizer",
+    "role": "Lead Organizer",
     "group": "Lead",
     "department": "2nd Year · MBA",
     "image": "/images/team/ratul-khan.webp",
@@ -479,7 +479,7 @@ export const TEAM_DATA: TeamMember[] = [
   {
     "id": "tm-4",
     "name": "Anirudha Patra",
-    "role": "Overall Organizer",
+    "role": "Lead Organizer",
     "group": "Lead",
     "department": "4th Year · ECE",
     "image": "/images/team/anirudha-patra-v2.webp",
@@ -489,7 +489,7 @@ export const TEAM_DATA: TeamMember[] = [
   },
   {
     "name": "Megha Bhattacharjee",
-    "role": "Overall Organizer",
+    "role": "Lead Organizer",
     "group": "Lead",
     "department": "4th Year · CSE",
     "image": "/images/team/megha-bhattacharjee.webp",
