@@ -533,6 +533,21 @@ export function TeamSpiralCanvas({
 
     const portraitJobs: Array<{ src: string; paintImage: (img: HTMLImageElement) => void }> = [];
 
+    // Pick up to 12 unique-name members for the opening scatter slots
+    const heroSlotMap = new Map<number, [number, number, number]>();
+    const usedHeroNames = new Set<string>();
+    for (let s = 0, candidate = 0; s < HERO_SLOTS.length && candidate < members.length; s++) {
+      let pick = candidate;
+      while (pick < members.length && usedHeroNames.has(members[pick].name)) {
+        pick++;
+      }
+      if (pick < members.length) {
+        usedHeroNames.add(members[pick].name);
+        heroSlotMap.set(pick, HERO_SLOTS[s]);
+      }
+      candidate = Math.max(candidate + 5, pick + 1);
+    }
+
     const cards: CardNode[] = members.map((member, idx) => {
       const cardHolder = new THREE.Group();
       const { texture, paintImage } = buildMemberCardTexture(member, idx, maxAnisotropy);
@@ -561,8 +576,8 @@ export function TeamSpiralCanvas({
 
       masterGroup.add(cardHolder);
 
-      const isHeroFeatured = idx % 5 === 0 && Math.floor(idx / 5) < HERO_SLOTS.length;
-      const slot = isHeroFeatured ? HERO_SLOTS[Math.floor(idx / 5)] : null;
+      const slot = heroSlotMap.get(idx) ?? null;
+      const isHeroFeatured = slot !== null;
 
       // Non-featured cards start deep behind/inside origin until scroll opens Cylinder
       const sx = slot ? slot[0] : Math.cos(idx) * 1.4;

@@ -135,21 +135,6 @@ export function TeamDirectory() {
 
   const { isDesktopPointer, prefersReducedMotion, enableWebGL } = useDeviceCapabilities();
 
-  const groupCounts = useMemo(() => {
-    const counts: Record<FilterGroup, number> = {
-      All: TEAM_DATA.length,
-      Lead: 0,
-      Website: 0,
-      Organizers: 0,
-      Volunteers: 0,
-      "Media Team": 0,
-    };
-    for (const m of TEAM_DATA) {
-      counts[m.group] = (counts[m.group] ?? 0) + 1;
-    }
-    return counts;
-  }, []);
-
   const spiralMembers = useMemo<TeamMember[]>(
     () =>
       activeGroup === "All"
@@ -517,7 +502,7 @@ export function TeamDirectory() {
                         : "text-[#18110f]/75 hover:bg-[#18110f]/10 hover:text-[#18110f]"
                     )}
                   >
-                    {group} ({groupCounts[group]})
+                    {group}
                   </button>
                 );
               })}
@@ -578,7 +563,7 @@ export function TeamDirectory() {
                         : "border-[#18110f]/20 bg-[#fcf6ea] text-[#18110f]/80 hover:border-[#18110f]/50"
                     )}
                   >
-                    {group} ({groupCounts[group]})
+                    {group}
                   </button>
                 );
               })}
